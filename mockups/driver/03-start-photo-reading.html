@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>SCR-D03 출발 계기판 · 읽는 중</title>
+    <link rel="stylesheet" href="../../web/node_modules/pretendard/dist/web/variable/pretendardvariable-dynamic-subset.css" />
+    <link rel="stylesheet" href="../../web/src/styles/tokens.css" />
+    <link rel="stylesheet" href="../../web/src/styles/base.css" />
+    <link rel="stylesheet" href="../../web/src/styles/components.css" />
+    <link rel="stylesheet" href="../_kit/mock.css" />
+    <link rel="stylesheet" href="screen.css" />
+  </head>
+  <body>
+    <div class="drv-shell">
+      <header class="topbar drv-topbar">
+        <div class="drv-topbar-left"><span class="drv-brand">법인차량 운행일지</span>
+          <nav class="nav" aria-label="주 메뉴"><a href="#" class="active" aria-current="page">운행 기록</a><a href="#">예약</a><a href="#">내 기록</a></nav>
+        </div>
+        <span class="drv-topbar-user">김하늘 · 영업1팀</span>
+      </header>
+      <main class="mobile drv bar-hint-2">
+        <header class="appbar">
+          <button type="button" class="appbar-back" aria-label="뒤로"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M15 5l-7 7 7 7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" /></svg></button>
+          <h1>출발 계기판</h1>
+        </header>
+        <div class="stack">
+          <p class="reason-line">직전 도착 뒤 15시간이 지났습니다. 출발 계기판을 찍어 주세요.</p>
+          <div class="vehicle-block">
+            <img class="car-thumb" src="../../web/public/cars/carnival.jpg" alt="" />
+            <div class="vehicle-id"><span class="vehicle-model">카니발</span><span class="vehicle-plate">12가 3456</span></div>
+          </div>
+          <section class="panel odo-panel">
+            <button type="button" class="photo photo-shot" aria-label="출발 계기판 사진 크게 보기"><span class="photo-ph">계기판 사진</span><span class="photo-expand"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M14 4h6v6M10 20H4v-6M20 4l-7 7M4 20l7-7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" /></svg></span></button>
+            <div class="odo-panel-fields">
+              <div class="field">
+                <span class="field-label">출발 누적 주행거리</span>
+                <div class="input input-reading input-pending" id="odo" aria-busy="true" aria-describedby="odo-line"><span class="spinner" aria-hidden="true"></span>읽는 중</div>
+              </div>
+              <div class="hint-row"><p class="field-hint" id="odo-line">직전 도착 51,728km</p></div>
+            </div>
+          </section>
+        </div>
+        <div class="action-bar"><div class="action-bar-inner">
+          <p class="action-hint" id="bar-why">읽기를 기다리지 않고 저장해도 됩니다. 숫자는 정리하기에서 확인합니다.</p>
+          <button type="button" class="btn btn-primary btn-block">출발 저장</button>
+          <button type="button" class="btn btn-tertiary btn-block">다시 찍기</button>
+        </div></div>
+      </main>
+    </div>
+  </body>
+</html>

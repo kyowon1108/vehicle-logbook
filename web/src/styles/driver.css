@@ -1,0 +1,777 @@
+/* 운전자 흐름 전용 (kyowon). 공용 클래스는 components.css */
+.driver-label {
+  font: 500 16px/24px var(--font);
+  color: var(--text-title);
+}
+.field-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+.segmented {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: 1fr;
+  gap: 4px;
+  padding: 4px;
+  border-radius: var(--radius-control);
+  background: var(--blue-100);
+}
+.segmented > button {
+  height: calc(var(--input-height) - 8px);
+  border: 0;
+  border-radius: var(--radius-tab);
+  background: transparent;
+  color: var(--text-body);
+  font: 500 14px/20px var(--font);
+  white-space: nowrap;
+  cursor: pointer;
+}
+.segmented > button.active,
+.segmented > button[aria-checked='true'] {
+  background: var(--brand);
+  color: var(--white);
+  font-weight: 650;
+}
+.segmented > button:focus-visible {
+  outline: none;
+  box-shadow: var(--focus-ring);
+}
+.kv dd strong {
+  font-weight: 600;
+  color: var(--text-title);
+}
+
+/* 홈 */
+.home {
+  padding-top: 32px;
+}
+.home-trips {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.home-trip {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 8px;
+  border-top: 1px solid var(--blue-100);
+}
+.home-trip:first-child {
+  border-top: 0;
+}
+.home-trip.is-new {
+  border-radius: var(--radius-control);
+  background: var(--info-bg);
+}
+.home-trip-main {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+  font: 400 14px/20px var(--font);
+}
+.home-trip-car {
+  font: 500 16px/24px var(--font);
+  color: var(--text-title);
+}
+.home-trip-side {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 4px;
+  flex-shrink: 0;
+}
+.home-trip-km {
+  font: 600 18px/26px var(--font);
+  color: var(--text-title);
+  font-variant-numeric: tabular-nums;
+}
+
+/* "(선택)" 같은 보조 표시는 제목·라벨 안에서도 400 (ui-conventions 3.1) */
+.field > label .t-muted,
+.t-sub .t-muted,
+.t-section .t-muted {
+  font-weight: 400;
+}
+
+/* 차량 선택: 정비 중은 고를 수 없음, 다른 사람이 운행 중이면 한 줄 안내만 (13:10 결정 7) */
+.choice:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+.choice:disabled:hover {
+  background: var(--input-bg);
+}
+.vehicle-note {
+  display: block;
+  font: 400 14px/20px var(--font);
+  color: var(--text-muted);
+}
+.home-trip.is-cancelled {
+  opacity: 0.55;
+}
+
+/* ───────── 운전자 화면 틀: 화면 폭에 따라 (ui-conventions 10장·10.1) ─────────
+   640px 미만: 휴대폰 한 열 + 아래 고정 버튼(지금 그대로)
+   640~1023px: 상단 메뉴, 내용 최대 720px, 목록 2열, 버튼은 내용 끝 오른쪽
+   1024px 이상: 상단 메뉴, 내용 최대 1120px, 목록 격자, 출발·도착은 사진 왼쪽·입력 오른쪽 두 단 */
+.drv-shell {
+  word-break: keep-all;
+}
+/* 직원 화면의 큰 문장: 낱말 단위로 줄을 바꾸고(keep-all), 마지막 줄에 한 낱말만 남지 않게 */
+.drv-shell :is(h1, h2) {
+  overflow-wrap: break-word;
+  text-wrap: pretty;
+}
+.drv-topbar {
+  display: none;
+}
+.drv-topbar-left {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  min-width: 0;
+}
+.drv-brand {
+  font: 600 18px/26px var(--font);
+  color: var(--text-title);
+  letter-spacing: -0.02em;
+  white-space: nowrap;
+}
+.drv-topbar-user {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  font: 500 14px/20px var(--font);
+  color: var(--text-muted);
+  white-space: nowrap;
+}
+.drv-topbar-out {
+  color: var(--text-muted);
+  text-decoration: none;
+}
+.drv-topbar-out:hover {
+  color: var(--text-title);
+  text-decoration: underline;
+}
+.drv-split,
+.drv-split > div {
+  display: flex;
+  flex-direction: column;
+  gap: var(--section-gap);
+  min-width: 0;
+}
+.drv-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.home-active,
+.home-active > div,
+.home-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.dept-group + .dept-group {
+  margin-top: 8px;
+}
+.dept-group > h3 {
+  margin-bottom: 8px;
+  font: 500 14px/20px var(--font);
+  color: var(--text-muted);
+}
+
+@media (min-width: 640px) {
+  .drv-only-mobile {
+    display: none !important;
+  }
+  .drv-topbar {
+    display: flex;
+  }
+  .mobile.drv {
+    max-width: 720px;
+    min-height: 0;
+    padding: 0 var(--page-pad) 48px;
+  }
+  /* 상단 메뉴가 있으니 모바일 상단 바는 화면 제목 줄로 */
+  .drv .appbar {
+    position: static;
+    min-height: 0;
+    margin: 0;
+    padding: 16px 0 24px;
+    background: transparent;
+  }
+  .drv .appbar h1 {
+    font: 600 30px/38px var(--font);
+  }
+  /* 아래 고정 버튼 대신 내용 끝 오른쪽(ui-conventions 4장) */
+  .drv .action-bar {
+    position: static;
+    padding: var(--section-gap) 0 0;
+    background: transparent;
+  }
+  .drv .action-bar-inner {
+    flex-direction: row-reverse;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: flex-start;
+    max-width: none;
+  }
+  .drv .action-bar-inner > .btn-primary {
+    order: -1;
+  }
+  .drv .action-bar-inner > .btn-block {
+    width: auto;
+    min-width: 168px;
+  }
+  .drv-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+  }
+  .home.drv {
+    padding-top: 24px;
+  }
+  .home > .btn-primary.btn-block {
+    align-self: flex-start;
+    width: auto;
+    min-width: 168px;
+  }
+  /* 최근 운행: 칸 하나하나를 카드처럼 */
+  .home-trips.drv-grid .home-trip,
+  .home-trips.drv-grid .home-trip:first-child {
+    padding: 16px;
+    border: 1px solid var(--blue-100);
+    border-radius: var(--radius-control);
+    background: var(--input-bg);
+  }
+  .home-trips.drv-grid .home-trip.is-new {
+    background: var(--info-bg);
+  }
+}
+
+@media (min-width: 1024px) {
+  .mobile.drv {
+    --button-height: 38px;
+    --button-pad-x: 14px;
+    --button-font: 650 14px/20px var(--font);
+    --input-height: 40px;
+    --input-pad-x: 12px;
+    --card-padding: 24px;
+    max-width: 1120px;
+  }
+  .drv-grid {
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  }
+  .drv-split {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    align-items: start;
+    gap: 32px;
+  }
+  .drv-split-media {
+    position: sticky;
+    top: 24px;
+  }
+  .drv .photo-capture,
+  .drv .photo-thumb {
+    aspect-ratio: 4 / 3;
+  }
+  /* 운행 중 카드: 차 사진 왼쪽, 정보·버튼 오른쪽 */
+  .home-active {
+    display: grid;
+    grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+    align-items: start;
+    gap: 24px;
+  }
+  .home-active > div {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+  .home-actions {
+    flex-direction: row-reverse;
+    align-items: center;
+    justify-content: flex-start;
+  }
+  .home-actions > .btn-block {
+    width: auto;
+    min-width: 168px;
+  }
+}
+
+/* 차량 선택: 회사 차량 / 내 차 묶음, 내 차 등록 */
+.vehicle-group-title {
+  margin-top: 4px;
+  font: 500 14px/20px var(--font);
+  color: var(--text-muted);
+}
+.choice-add {
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 2px;
+  height: 100%;
+  border-style: dashed;
+}
+.register-car {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 16px;
+  border: 1px solid var(--brand);
+  border-radius: var(--radius-control);
+  background: var(--input-bg);
+}
+.register-car-actions {
+  flex-direction: row-reverse;
+  justify-content: flex-start;
+}
+/* 모바일에서는 차 그림을 줄여 한 화면에 더 많이 */
+@media (max-width: 639px) {
+  .choice .car-thumb {
+    width: 64px;
+  }
+  .choice {
+    min-height: 48px;
+    padding-top: 8px;
+    padding-bottom: 8px;
+  }
+}
+
+/* 홈: 인사 + 운행(또는 시작) + 최근 운행 | 다음 예약 + 쓸 수 있는 차 */
+.home-grid,
+.home-main,
+.home-side {
+  display: flex;
+  flex-direction: column;
+  gap: var(--section-gap);
+  min-width: 0;
+}
+.home-greet {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin-bottom: var(--section-gap);
+}
+.home-cta {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+.home-cta p {
+  margin-top: 4px;
+  font: 400 15px/22px var(--font);
+}
+.home-empty {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 8px 0;
+  font: 400 16px/24px var(--font);
+}
+.home-rsv {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 12px 16px;
+  border: 1px solid var(--blue-100);
+  border-radius: var(--radius-control);
+  background: var(--input-bg);
+  font: 400 15px/22px var(--font);
+  transition: background var(--ease);
+}
+.home-rsv:hover {
+  background: var(--table-hover);
+}
+.home-stat {
+  font: 400 16px/24px var(--font);
+}
+.home-stat strong {
+  font: 600 30px/38px var(--font);
+  color: var(--text-title);
+}
+
+/* 휴대폰 아래 탭(홈 · 예약 · 내 기록): 데스크톱 상단 메뉴와 같은 자리들 */
+.tabbar {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 5;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  padding: 4px 8px calc(4px + env(safe-area-inset-bottom));
+  border-top: 1px solid var(--blue-100);
+  background: var(--page-bg);
+}
+.tabbar a {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  min-height: 52px;
+  border-radius: var(--radius-control);
+  font: 500 12px/16px var(--font);
+  color: var(--text-muted);
+}
+.tabbar a.active {
+  background: var(--blue-100); /* 디자인 가이드: 하단 탭 선택 표시는 연한 배경 + 회사 색 아이콘 */
+  color: var(--brand);
+  font-weight: 650;
+}
+@media (max-width: 639px) {
+  .mobile.drv.has-tabs {
+    padding-bottom: calc(96px + env(safe-area-inset-bottom));
+  }
+}
+@media (min-width: 1024px) {
+  .home-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 2fr) minmax(280px, 1fr);
+    align-items: start;
+    gap: 24px;
+  }
+  .home-cta {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .home-cta .btn-block {
+    width: auto;
+    min-width: 168px;
+  }
+}
+
+/* ───────── 홈(2차): 위 가운데 브랜드·마스코트·인사 → 주요 카드 하나 → 타일 두 칸 → 최근 운행 2건 ─────────
+   휴대폰 375×812에서 아래 탭까지 스크롤 없이 들어가야 한다(블록 사이 12~16px, 카드 안쪽 16px). */
+.home.drv {
+  padding-top: 12px;
+}
+.home .panel {
+  --card-padding: 20px;
+  padding: var(--card-padding);
+}
+.home-head {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  margin-bottom: 16px;
+  text-align: center;
+}
+.home-brand {
+  font: 600 18px/26px var(--font);
+  color: var(--text-title);
+  letter-spacing: -0.02em;
+}
+
+.home-hello {
+  font: 600 24px/32px var(--font);
+  color: var(--text-title);
+  letter-spacing: -0.02em;
+}
+.home-date {
+  font: 400 14px/20px var(--font);
+  color: var(--text-muted);
+}
+.home-grid,
+.home-main {
+  gap: 12px;
+}
+.home-start {
+  width: 100%;
+}
+.home-card {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.home-active-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.home-active-media {
+  --media-w: 64px;
+  --media-h: 48px;
+  flex: none;
+}
+.home-active-text {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+.home-active-when {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font: 400 14px/20px var(--font);
+  color: var(--text-body);
+}
+.home-actions {
+  gap: 4px;
+}
+.home-tiles {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+.home-tile {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+.home-tile-link {
+  transition: background var(--ease);
+}
+.home-tile-link:active {
+  background: var(--blue-100);
+}
+@media (hover: hover) {
+  .home-tile-link:hover {
+    background: var(--table-hover);
+  }
+}
+.home-tile-label {
+  font: 500 14px/20px var(--font);
+  color: var(--text-muted);
+}
+.home-tile-value {
+  font: 600 20px/28px var(--font);
+  color: var(--text-title);
+  font-variant-numeric: tabular-nums;
+}
+.home-tile-value small {
+  font: 400 14px/20px var(--font);
+  color: var(--text-muted);
+}
+.home-tile-sub {
+  font: 400 14px/20px var(--font);
+  color: var(--text-muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  align-self: flex-start;
+}
+.home-tile .btn-link {
+  min-height: 0;
+  padding: 0;
+}
+.home-recent {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding-bottom: 4px;
+}
+.home-recent-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+.home-recent-head .btn-link {
+  min-height: 0;
+  padding: 0;
+}
+.home-recent .lrow {
+  min-height: 60px;
+  padding-top: 8px;
+  padding-bottom: 8px;
+}
+.home-recent .lpanel-flush {
+  margin: 0 calc(-1 * var(--card-padding));
+}
+.home-empty {
+  padding: 8px 0;
+}
+@media (min-width: 640px) {
+  .home-head {
+    margin: 8px 0 24px;
+  }
+  .home-hello {
+    font: 600 30px/38px var(--font);
+  }
+  .home .panel {
+    --card-padding: 24px;
+  }
+  .home-start {
+    align-self: stretch;
+  }
+}
+@media (min-width: 1024px) {
+  .home-grid {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 24px;
+  }
+  .home-main {
+    gap: 16px;
+  }
+  .home-actions > .btn-block {
+    width: auto;
+    min-width: 168px;
+  }
+}
+.home-tile .btn-link {
+  color: var(--brand);
+}
+.home-recent-head .btn-link,
+.home-tile .btn-link {
+  min-height: 32px;
+  display: inline-flex;
+  align-items: center;
+}
+
+/* ───────── 모바일 홈 배치(ui-conventions 10.4) ─────────
+   상단 바 56(+안전 영역) · 좌우 20 · 묶음 사이 16 · 패널 안 20 · 인사 26/34 · 주요 카드 앞 24.
+   내용이 화면보다 짧으면 위쪽(마스코트·인사)이 남는 높이를 가져 세로 가운데에 놓인다. */
+.home-head .mascot {
+  margin-top: 8px;
+  margin-bottom: 12px;
+}
+.home-tile {
+  height: 100%;
+}
+.home-tiles {
+  align-items: stretch;
+}
+.home-tile .home-tile-sub {
+  margin-top: auto;
+  padding-top: 4px;
+}
+@media (max-width: 639px) {
+  .mobile.drv.home {
+    display: flex;
+    flex-direction: column;
+    padding-top: 0;
+  }
+  .home-topbar {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: calc(56px + env(safe-area-inset-top));
+    padding-top: env(safe-area-inset-top);
+    flex: none;
+  }
+  .home-topbar .home-brand {
+    font: 600 16px/24px var(--font);
+    color: var(--text-title);
+    letter-spacing: -0.02em;
+  }
+  /* 남는 높이를 다 가져가면 위아래가 비므로, 위쪽 여백만 화면 높이에 맞춰 조금 늘린다 */
+  .home-head {
+    flex: 0 0 auto;
+    justify-content: flex-start;
+    gap: 0;
+    margin: 0 0 24px;
+    padding-top: clamp(0px, 2dvh, 24px);
+  }
+  .home-hello {
+    font: 600 26px/34px var(--font);
+  }
+  .home-date {
+    margin-top: 4px;
+  }
+  .home-grid,
+  .home-main {
+    gap: 16px;
+    flex: none;
+  }
+  .mobile.drv.home.has-tabs {
+    padding-bottom: calc(61px + 16px + env(safe-area-inset-bottom));
+  }
+  .home-recent {
+    gap: 4px;
+    padding-bottom: 8px;
+  }
+  .home-recent .lrow {
+    min-height: 64px;
+    padding-top: 10px;
+    padding-bottom: 10px;
+  }
+}
+.home-cancel {
+  margin-left: auto;
+  flex: none;
+}
+@media (max-width: 639px) {
+  .home-card {
+    gap: 12px;
+  }
+}
+.home-card .home-actions {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 8px;
+}
+.home-card .home-actions > .btn-block {
+  flex: 1;
+  width: auto;
+}
+@media (min-width: 1024px) {
+  .home-card .home-actions {
+    flex-direction: row-reverse;
+    justify-content: flex-start;
+  }
+  .home-card .home-actions > .btn-block {
+    flex: none;
+    min-width: 168px;
+  }
+  .home-cancel {
+    margin-left: 0;
+  }
+}
+@media (max-width: 639px) {
+  .home-tile .btn-link,
+  .home-recent-head .btn-link {
+    min-height: 24px;
+  }
+  .home-recent {
+    gap: 0;
+    padding-bottom: 4px;
+  }
+  .home-recent-head {
+    min-height: 32px;
+  }
+}
+@media (max-width: 639px) {
+  .home-tile .home-tile-sub {
+    padding-top: 0;
+  }
+  .home-recent-head {
+    min-height: 28px;
+  }
+}
+@media (max-width: 639px) {
+  .mobile.drv.home.has-tabs {
+    padding-bottom: calc(61px + 12px + env(safe-area-inset-bottom));
+  }
+}
+
+/* 홈 최근 운행 아래 이번 달 요약 한 줄 */
+.home-month {
+  margin: 12px 0 0;
+  padding-top: 12px;
+  border-top: 1px solid var(--line);
+  font: 400 14px/20px var(--font);
+  color: var(--text-muted);
+}
+.home-month b { color: var(--text-title); font-weight: 600; }
+.home-month-check { color: var(--warning-fg); }
+/* 최근 운행은 탭 화면 묶음(제목 줄 + 패널, 10.5) */
+.home-recent.tab-section {
+  padding-bottom: 0;
+  gap: 8px;
+}
+
+/* 홈 인사가 상황 문장일 때(10.6): 두 줄까지 고르게 줄바꿈, 경고면 보조 줄을 경고색 */
+.home-hello { text-wrap: balance; word-break: keep-all; }
+.home-date { text-wrap: balance; word-break: keep-all; }
+.home-date-warn { color: var(--warning-fg); }

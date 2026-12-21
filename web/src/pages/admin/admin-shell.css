@@ -1,0 +1,327 @@
+/* 관리자 틀(목업 work-site 공통): 왼쪽 메뉴 224px + 작업 영역 */
+.ws-shell {
+  --admin-side-w: 0px;
+}
+.ws-shell .side-count {
+  margin-left: auto;
+  min-width: 22px;
+  padding: 0 7px;
+  border-radius: var(--radius-pill);
+  background: var(--warning-bg);
+  color: var(--warning-fg);
+  font: 650 12px/20px var(--font);
+  font-variant-numeric: tabular-nums;
+  text-align: center;
+}
+.ws-shell .side-link {
+  gap: 10px;
+  min-height: 40px;
+  padding: 0 12px;
+  font: 500 15px/20px var(--font);
+  color: var(--text-body);
+}
+.ws-shell .side-link:hover {
+  background: var(--blue-100);
+}
+.ws-shell .side-link.active {
+  background: var(--brand);
+  color: var(--white);
+  font-weight: 500;
+}
+.ws-shell .side-link.active .side-count {
+  background: var(--white);
+  color: var(--brand);
+}
+.ws-shell .side-util {
+  gap: 0;
+  margin-top: auto;
+  padding-top: 0;
+  border-top: 0;
+}
+.ws-shell .side-util .side-link {
+  min-height: 36px;
+  font: 500 14px/20px var(--font);
+}
+.ws-shell .side-foot {
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-top: 8px;
+  padding: 12px 12px 0;
+  border-top: 1px solid var(--blue-200);
+}
+.ws-shell .side-user {
+  flex-direction: row;
+  align-items: baseline;
+  gap: 6px;
+  min-width: 0;
+}
+.ws-shell .side-user-name {
+  font: 500 14px/20px var(--font);
+  color: var(--text-body);
+}
+.ws-shell .side-user-team {
+  font: 400 13px/18px var(--font);
+  color: var(--text-muted);
+}
+.ws-shell .side-out {
+  min-height: 0;
+  font: 400 13px/18px var(--font);
+  color: var(--text-muted);
+}
+.ws-shell .brand-mark-title {
+  font: 650 15px/20px var(--font);
+  letter-spacing: 0;
+}
+.ws-shell .brand-mark-sub {
+  font: 500 12px/16px var(--font);
+}
+
+@media (min-width: 1024px) {
+  .ws-shell {
+    --admin-side-w: 84px;
+  }
+}
+/* 1024~1279px 아이콘 메뉴: 아래 이름·로그아웃은 세로로 */
+@media (min-width: 1024px) and (max-width: 1279px) {
+  .ws-shell .side-foot {
+    flex-direction: column;
+    align-items: center;
+    padding: 12px 0 0;
+  }
+  .ws-shell .side-user-team {
+    display: none;
+  }
+  .ws-shell .side-link.active {
+    color: var(--white);
+  }
+  /* 접힌 메뉴도 이름을 줄이지 않는다(두 줄까지), 배지는 아이콘 오른쪽 위 바깥에 */
+  .ws-shell {
+    --admin-side-w: 84px;
+    grid-template-columns: 84px minmax(0, 1fr);
+  }
+  .ws-shell .admin-side {
+    padding: 16px 6px;
+  }
+  .ws-shell .admin-side .side-link {
+    position: relative;
+    flex-direction: column;
+    justify-content: center;
+    gap: 4px;
+    min-height: 60px;
+    padding: 8px 2px;
+  }
+  .ws-shell .admin-side .side-short {
+    display: none;
+  }
+  .ws-shell .admin-side .side-label {
+    display: block;
+    font: 600 12px/15px var(--font);
+    text-align: center;
+    white-space: normal;
+    word-break: keep-all;
+  }
+  .ws-shell .admin-side .side-count {
+    position: absolute;
+    top: 4px;
+    left: calc(50% + 12px);
+    right: auto;
+    min-width: 18px;
+    height: 18px;
+    margin: 0;
+    padding: 0 4px;
+    font: 650 11px/18px var(--font);
+  }
+}
+@media (min-width: 1280px) {
+  .ws-shell {
+    --admin-side-w: 224px;
+    grid-template-columns: 224px minmax(0, 1fr);
+  }
+  .ws-shell .admin-side {
+    gap: 4px;
+    padding: 20px 12px 16px;
+    background: var(--surface-soft);
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+    border-right: 1px solid var(--blue-200);
+    box-shadow: none;
+  }
+  .ws-shell .side-brand {
+    padding: 0 8px 18px;
+  }
+  .ws-shell .side-nav {
+    gap: 4px;
+  }
+  .ws-shell .admin-main {
+    padding: 24px 32px 32px;
+  }
+}
+
+/* 작업 영역 공통(목업 ws.css의 .head · .bar) */
+.ws-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  min-height: 40px;
+}
+.ws-head h1 {
+  font: 600 26px/34px var(--font);
+  color: var(--text-title);
+}
+.ws-head .ws-act {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.ws-bar {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 16px;
+  flex-wrap: wrap;
+}
+.ws-bar .ws-sp {
+  flex: 1;
+}
+.ws-bar + .gt-wrap,
+.ws-bar + .ws-body {
+  margin-top: 16px;
+}
+.ws-tabs {
+  display: inline-flex;
+  gap: 2px;
+  padding: 3px;
+  border-radius: var(--radius-control);
+  background: var(--blue-100);
+}
+.ws-tabs button {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 32px;
+  padding: 0 14px;
+  border: 0;
+  border-radius: var(--radius-tab);
+  background: transparent;
+  font: 500 14px/20px var(--font);
+  color: var(--text-title);
+  white-space: nowrap;
+  cursor: pointer;
+}
+.ws-tabs button[aria-selected='true'] {
+  background: var(--brand);
+  color: var(--white);
+}
+.ws-tabs button b {
+  font-weight: 650;
+  font-variant-numeric: tabular-nums;
+}
+.ws-tabs button:focus-visible,
+.ws-field:focus-visible,
+.ws-shell .btn:focus-visible {
+  outline: none;
+  box-shadow: var(--focus-ring);
+}
+.ws-field {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 36px;
+  padding: 0 12px;
+  border: 1px solid var(--input-border);
+  border-radius: var(--radius-control);
+  background: var(--input-bg);
+  font: 400 14px/20px var(--font);
+  color: var(--text-body);
+  white-space: nowrap;
+}
+.ws-field::placeholder {
+  color: var(--text-muted);
+}
+.ws-select {
+  position: relative;
+  display: inline-flex;
+}
+.ws-select > select.ws-field {
+  appearance: none;
+  padding-right: 34px;
+  cursor: pointer;
+}
+.ws-select > svg {
+  position: absolute;
+  right: 10px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--text-muted);
+  pointer-events: none;
+}
+input.ws-field {
+  width: 150px;
+}
+.ws-select > select.ws-field {
+  width: 168px;
+  text-overflow: ellipsis;
+}
+@media (max-width: 1439px) {
+  .ws-bar {
+    gap: 10px;
+  }
+  input.ws-field {
+    width: 108px;
+  }
+  .ws-select > select.ws-field {
+    width: 128px;
+  }
+  .ws-bar .cp-btn {
+    min-width: 176px;
+  }
+  .ws-bar.is-tight {
+    gap: 8px;
+  }
+  .ws-bar.is-tight .ws-tabs button {
+    padding: 0 8px;
+  }
+  .ws-bar.is-tight .pp-mon > span {
+    min-width: 84px;
+  }
+  .ws-bar.is-tight .cp-step > .cp-pos {
+    min-width: 44px;
+  }
+  .ws-bar.is-tight .pp-range {
+    padding: 0 8px;
+  }
+}
+.ws-btn-sm {
+  min-height: 30px;
+  height: 30px;
+  padding: 0 10px;
+  font: 650 13px/18px var(--font);
+}
+.ws-shell .t-danger-txt {
+  color: var(--danger-fg);
+}
+.ws-shell .t-warn-txt {
+  color: var(--warning-fg);
+}
+.ws-shell .t-muted-txt {
+  color: var(--text-muted);
+}
+
+/* 작은 상태 알약(패널·상세 제목 옆) */
+.ws-shell .chip {
+  display: inline-flex;
+  align-items: center;
+  height: 22px;
+  padding: 0 8px;
+  border-radius: var(--radius-pill);
+  font: 650 12px/22px var(--font);
+  white-space: nowrap;
+}
+.ws-shell .chip-w { background: var(--warning-bg); color: var(--warning-fg); }
+.ws-shell .chip-d { background: var(--danger-bg); color: var(--danger-fg); }
+.ws-shell .chip-i { background: var(--info-bg); color: var(--info-fg); }
+.ws-shell .chip-ok { background: var(--success-bg); color: var(--success-fg); }
+.ws-shell .chip-n { background: var(--surface-soft); color: var(--text-muted); box-shadow: inset 0 0 0 1px var(--blue-200); }

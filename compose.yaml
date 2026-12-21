@@ -1,0 +1,22 @@
+# 서버의 docker-compose가 1.29라서 1.29에서도 되는 문법만 씁니다(docs/deploy.md).
+version: "3.8"
+services:
+  app:
+    build: .
+    ports:
+      - "127.0.0.1:${APP_PORT:-8080}:8080"
+    env_file:
+      - ${ENV_FILE:-.env}
+    environment:
+      - APP_ENV=${APP_ENV:-local}
+      - DATA_DIR=/data
+      - UPLOAD_DIR=/uploads
+    volumes:
+      - ${DATA_DIR:-./.data}:/data
+      - ${UPLOAD_DIR:-./.uploads}:/uploads
+    healthcheck:
+      test: ["CMD", "wget", "-qO-", "http://127.0.0.1:8080/api/health"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+    restart: unless-stopped

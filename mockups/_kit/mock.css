@@ -1,0 +1,92 @@
+/* 목업 전용 보조 스타일. 색·크기는 web/src/styles/tokens.css 변수만 쓴다. */
+.toast {
+  position: fixed;
+  left: 50%;
+  transform: translateX(-50%);
+  bottom: 96px;
+  z-index: 20;
+  padding: 10px 16px;
+  border-radius: var(--radius-control);
+  background: var(--text-title);
+  color: var(--white);
+  font: 500 14px/20px var(--font);
+  white-space: nowrap;
+}
+.toast-web {
+  left: auto;
+  right: 32px;
+  bottom: 32px;
+  transform: none;
+}
+.backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 30;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  background: var(--modal-backdrop);
+}
+.modal {
+  width: 100%;
+  max-width: 520px;
+  padding: 32px;
+  border-radius: var(--radius-control);
+  background: var(--modal-bg);
+  box-shadow: var(--modal-shadow);
+}
+.modal-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 12px;
+  margin-top: 24px;
+}
+.tabs {
+  display: inline-flex;
+  gap: 2px;
+  padding: 3px;
+  border-radius: var(--radius-control);
+  background: var(--blue-100);
+}
+.tabs button {
+  min-height: 32px;
+  padding: 0 14px;
+  border: 0;
+  border-radius: var(--radius-tab);
+  background: transparent;
+  font: 500 13px/20px var(--font);
+  color: var(--text-title);
+}
+.tabs button[aria-selected='true'] {
+  background: var(--brand);
+  color: var(--white);
+}
+.topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  max-width: var(--page-max);
+  margin: 0 auto;
+  padding: 16px var(--page-pad);
+}
+.input-unit {
+  position: relative;
+}
+.input-unit .input {
+  padding-right: 44px;
+}
+.input-unit > span {
+  position: absolute;
+  right: 14px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--text-muted);
+  font: 500 14px/20px var(--font);
+}
+.skeleton {
+  height: 16px;
+  border-radius: 6px;
+  background: var(--blue-100);
+}

@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>운행 중 · 며칠짜리 출장</title>
+    <link rel="stylesheet" href="../../web/node_modules/pretendard/dist/web/variable/pretendardvariable-dynamic-subset.css" />
+    <link rel="stylesheet" href="../../web/src/styles/tokens.css" />
+    <link rel="stylesheet" href="../../web/src/styles/base.css" />
+    <link rel="stylesheet" href="../../web/src/styles/components.css" />
+    <link rel="stylesheet" href="../_kit/mock.css" />
+    <link rel="stylesheet" href="screen.css" />
+  </head>
+  <body>
+    <div class="topbar v2-topbar">
+      <span class="brand">법인차량 운행일지</span>
+      <nav class="nav" aria-label="주 메뉴"><a href="#" class="active" aria-current="page">홈</a><a href="#">예약</a><a href="#">내 기록</a></nav>
+      <span class="topbar-user">김하늘 · 영업1팀</span>
+    </div>
+    <main class="mobile v2">
+      <header class="appbar">
+        <button type="button" class="appbar-back" aria-label="뒤로"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M15 5l-7 7 7 7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" /></svg></button>
+        <h1>운행 중</h1>
+      </header>
+      <div class="cols">
+        <div class="stack">
+        <section class="panel stack-md" aria-label="지금 운행">
+          <div class="vehicle-block">
+          <img class="car-thumb" src="../../web/public/cars/grandeur.jpg" alt="" />
+          <div class="vehicle-id"><span class="vehicle-model">그랜저</span><span class="vehicle-plate">23라 4471</span></div>
+        </div>
+          <dl class="kv">
+            <dt>출발</dt><dd>12/16(수) 08:30 · 본사</dd>
+            <dt>출발 누적 주행거리</dt><dd class="kv-strong">28,415km</dd>
+            <dt>돌아오는 날</dt><dd class="kv-action"><span>12/18(금) · 오늘</span><button type="button" class="btn btn-tertiary btn-sm">바꾸기</button></dd>
+          </dl>
+        </section>
+        </div>
+        <div class="stack">
+        <section class="panel stack-sm" aria-labelledby="s-stops">
+          <div class="panel-head"><h2 class="panel-title" id="s-stops">들른 곳<span class="count">3곳</span></h2><button type="button" class="btn btn-secondary btn-sm"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="2" stroke-linecap="round" /></svg>들른 곳 추가</button></div>
+          <ol class="plain-rows" aria-label="들른 곳 순서">
+            <li><span class="stop-no" aria-hidden="true">1</span><span class="row-text"><span class="row-main">천안 협력사</span></span></li>
+            <li><span class="stop-no" aria-hidden="true">2</span><span class="row-text"><span class="row-main">대전 고객사</span></span></li>
+            <li><span class="stop-no" aria-hidden="true">3</span><span class="row-text"><span class="row-main">세종 현장사무소</span></span></li>
+          </ol>
+        </section>
+        <section class="panel stack-sm" aria-labelledby="s-fuel">
+          <div class="panel-head"><h2 class="panel-title" id="s-fuel">주유<span class="count">2건</span></h2><button type="button" class="btn btn-secondary btn-sm"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="2" stroke-linecap="round" /></svg>주유 기록</button></div>
+          <ul class="plain-rows">
+            <li><span class="row-text"><span class="row-main">45.0ℓ · 법인카드</span><span class="row-sub">12/16 19:40</span></span><span class="row-value">76,500원</span></li>
+            <li><span class="row-text"><span class="row-main">30.6ℓ · 법인카드</span><span class="row-sub">12/17 18:05</span></span><span class="row-value">52,000원</span></li>
+          </ul>
+        </section>
+        </div>
+      </div>
+      <div class="action-bar"><div class="action-bar-inner">
+        <button type="button" class="btn btn-primary btn-block">도착 기록</button>
+        <button type="button" class="btn btn-tertiary btn-block">운행 취소</button>
+      </div></div>
+    </main>
+  </body>
+</html>

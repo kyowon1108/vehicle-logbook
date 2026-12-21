@@ -1,0 +1,227 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>관리자 · 사진 일괄 가져오기</title>
+    <link rel="stylesheet" href="../../web/node_modules/pretendard/dist/web/variable/pretendardvariable-dynamic-subset.css" />
+    <link rel="stylesheet" href="../../web/src/styles/tokens.css" />
+    <link rel="stylesheet" href="../../web/src/styles/base.css" />
+    <link rel="stylesheet" href="../../web/src/styles/components.css" />
+    <link rel="stylesheet" href="../_kit/mock.css" />
+    <link rel="stylesheet" href="screen.css" />
+  </head>
+  <body>
+    <div class="topbar">
+      <div class="topbar-left">
+        <strong class="brand-name">차량 운행일지</strong>
+        <nav class="nav" aria-label="관리자 메뉴">
+          <a href="01-trips.html" class="active" aria-current="page">운행 기록</a>
+          <a href="05-reservations.html">예약</a>
+          <a href="04-vehicles.html">차량</a>
+          <a href="06-settings.html">설정</a>
+        </nav>
+      </div>
+      <span class="topbar-user">최서연 · P&amp;C팀</span>
+    </div>
+    <main class="page">
+      <div class="page-head">
+        <div><a class="back-link" href="01-trips.html"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M15 5l-7 7 7 7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" /></svg>운행 기록</a><h1 class="t-page">사진 일괄 가져오기</h1></div>
+      </div>
+      <div class="stack">
+        <section class="panel panel-table" aria-labelledby="h-files">
+          <div class="panel-bar">
+            <h2 class="t-sub" id="h-files">올린 사진 <span class="tnum">24</span>장</h2>
+          </div>
+          <div class="stack-sm panel-pad">
+            <div class="drop">
+              <span>계기판 사진을 여기에 끌어다 놓으세요</span>
+              <button type="button" class="btn btn-secondary">파일 선택</button>
+              <p class="field-hint">출발·도착 사진을 파일 이름 순서대로 짝짓습니다.</p>
+            </div>
+            <div class="progress-line" role="status">
+              <span class="progress-text">누적 주행거리를 읽는 중입니다</span>
+              <div class="progress" role="progressbar" aria-valuemin="0" aria-valuemax="24" aria-valuenow="9" aria-label="분석 진행률"><span style="width:37.5%"></span></div>
+              <span class="progress-text">9/24</span>
+            </div>
+          </div>
+          <div class="table-wrap">
+            <table class="table">
+              <thead><tr><th>파일 이름</th><th>구분</th><th>상태</th><th class="num">누적 주행거리</th><th>메모</th></tr></thead>
+              <tbody>
+            <tr>
+              <td class="tnum">IMG_4101.jpg</td>
+              <td>출발</td>
+              <td><span class="badge badge-success">완료</span></td>
+              <td class="num">32,335km</td>
+              <td class="cell-reason"><span class="cell-sub">—</span></td>
+            </tr>
+            <tr>
+              <td class="tnum">IMG_4102.jpg</td>
+              <td>도착</td>
+              <td><span class="badge badge-success">완료</span></td>
+              <td class="num">32,412km</td>
+              <td class="cell-reason"><span class="cell-sub">—</span></td>
+            </tr>
+            <tr>
+              <td class="tnum">IMG_4103.jpg</td>
+              <td>출발</td>
+              <td><span class="badge badge-success">완료</span></td>
+              <td class="num">51,728km</td>
+              <td class="cell-reason"><span class="cell-sub">—</span></td>
+            </tr>
+            <tr>
+              <td class="tnum">IMG_4104.jpg</td>
+              <td>도착</td>
+              <td><span class="badge badge-success">완료</span></td>
+              <td class="num">51,846km</td>
+              <td class="cell-reason"><span class="cell-sub">—</span></td>
+            </tr>
+            <tr>
+              <td class="tnum">IMG_4105.jpg</td>
+              <td>출발</td>
+              <td><span class="badge badge-success">완료</span></td>
+              <td class="num">18,204km</td>
+              <td class="cell-reason"><span class="cell-sub">—</span></td>
+            </tr>
+            <tr>
+              <td class="tnum">IMG_4106.jpg</td>
+              <td>도착</td>
+              <td><span class="badge badge-danger">실패</span></td>
+              <td class="num"><span class="cell-sub">—</span></td>
+              <td class="cell-reason"><span class="t-danger">누적 주행거리를 찾지 못했습니다.</span></td>
+            </tr>
+            <tr>
+              <td class="tnum">IMG_4107.jpg</td>
+              <td>출발</td>
+              <td><span class="badge badge-success">완료</span></td>
+              <td class="num">45,950km</td>
+              <td class="cell-reason"><span class="cell-sub">—</span></td>
+            </tr>
+            <tr>
+              <td class="tnum">IMG_4108.jpg</td>
+              <td>도착</td>
+              <td><span class="badge badge-success">완료</span></td>
+              <td class="num">46,038km</td>
+              <td class="cell-reason"><span class="cell-sub">—</span></td>
+            </tr>
+            <tr>
+              <td class="tnum">IMG_4109.jpg</td>
+              <td>출발</td>
+              <td><span class="badge badge-success">완료</span></td>
+              <td class="num">61,204km</td>
+              <td class="cell-reason"><span class="cell-sub">—</span></td>
+            </tr>
+            <tr>
+              <td class="tnum">IMG_4110.jpg</td>
+              <td>도착</td>
+              <td><span class="status-cell"><span class="spinner spinner-sm" aria-hidden="true"></span>읽는 중</span></td>
+              <td class="num"><span class="cell-sub">—</span></td>
+              <td class="cell-reason"><span class="cell-sub">—</span></td>
+            </tr>
+            <tr>
+              <td class="tnum">IMG_4111.jpg</td>
+              <td>출발</td>
+              <td><span class="badge badge-neutral">대기</span></td>
+              <td class="num"><span class="cell-sub">—</span></td>
+              <td class="cell-reason"><span class="cell-sub">—</span></td>
+            </tr>
+            <tr>
+              <td class="tnum">IMG_4112.jpg</td>
+              <td>도착</td>
+              <td><span class="badge badge-neutral">대기</span></td>
+              <td class="num"><span class="cell-sub">—</span></td>
+              <td class="cell-reason"><span class="cell-sub">—</span></td>
+            </tr>
+            <tr>
+              <td class="tnum">IMG_4113.jpg</td>
+              <td>출발</td>
+              <td><span class="badge badge-neutral">대기</span></td>
+              <td class="num"><span class="cell-sub">—</span></td>
+              <td class="cell-reason"><span class="cell-sub">—</span></td>
+            </tr>
+            <tr>
+              <td class="tnum">IMG_4114.jpg</td>
+              <td>도착</td>
+              <td><span class="badge badge-neutral">대기</span></td>
+              <td class="num"><span class="cell-sub">—</span></td>
+              <td class="cell-reason"><span class="cell-sub">—</span></td>
+            </tr>
+            <tr>
+              <td class="tnum">IMG_4115.jpg</td>
+              <td>출발</td>
+              <td><span class="badge badge-neutral">대기</span></td>
+              <td class="num"><span class="cell-sub">—</span></td>
+              <td class="cell-reason"><span class="cell-sub">—</span></td>
+            </tr>
+            <tr>
+              <td class="tnum">IMG_4116.jpg</td>
+              <td>도착</td>
+              <td><span class="badge badge-neutral">대기</span></td>
+              <td class="num"><span class="cell-sub">—</span></td>
+              <td class="cell-reason"><span class="cell-sub">—</span></td>
+            </tr>
+            <tr>
+              <td class="tnum">IMG_4117.jpg</td>
+              <td>출발</td>
+              <td><span class="badge badge-neutral">대기</span></td>
+              <td class="num"><span class="cell-sub">—</span></td>
+              <td class="cell-reason"><span class="cell-sub">—</span></td>
+            </tr>
+            <tr>
+              <td class="tnum">IMG_4118.jpg</td>
+              <td>도착</td>
+              <td><span class="badge badge-neutral">대기</span></td>
+              <td class="num"><span class="cell-sub">—</span></td>
+              <td class="cell-reason"><span class="cell-sub">—</span></td>
+            </tr>
+            <tr>
+              <td class="tnum">IMG_4119.jpg</td>
+              <td>출발</td>
+              <td><span class="badge badge-neutral">대기</span></td>
+              <td class="num"><span class="cell-sub">—</span></td>
+              <td class="cell-reason"><span class="cell-sub">—</span></td>
+            </tr>
+            <tr>
+              <td class="tnum">IMG_4120.jpg</td>
+              <td>도착</td>
+              <td><span class="badge badge-neutral">대기</span></td>
+              <td class="num"><span class="cell-sub">—</span></td>
+              <td class="cell-reason"><span class="cell-sub">—</span></td>
+            </tr>
+            <tr>
+              <td class="tnum">IMG_4121.jpg</td>
+              <td>출발</td>
+              <td><span class="badge badge-neutral">대기</span></td>
+              <td class="num"><span class="cell-sub">—</span></td>
+              <td class="cell-reason"><span class="cell-sub">—</span></td>
+            </tr>
+            <tr>
+              <td class="tnum">IMG_4122.jpg</td>
+              <td>도착</td>
+              <td><span class="badge badge-neutral">대기</span></td>
+              <td class="num"><span class="cell-sub">—</span></td>
+              <td class="cell-reason"><span class="cell-sub">—</span></td>
+            </tr>
+            <tr>
+              <td class="tnum">IMG_4123.jpg</td>
+              <td>출발</td>
+              <td><span class="badge badge-neutral">대기</span></td>
+              <td class="num"><span class="cell-sub">—</span></td>
+              <td class="cell-reason"><span class="cell-sub">—</span></td>
+            </tr>
+            <tr>
+              <td class="tnum">IMG_4124.jpg</td>
+              <td>도착</td>
+              <td><span class="badge badge-neutral">대기</span></td>
+              <td class="num"><span class="cell-sub">—</span></td>
+              <td class="cell-reason"><span class="cell-sub">—</span></td>
+            </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+      </div>
+    </main>
+  </body>
+</html>

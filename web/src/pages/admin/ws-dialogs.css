@@ -1,0 +1,218 @@
+/* 운전자 찾기(a7)·설정(a8) 창. 값은 mockups/work-site/ws.css 의 .dim/.modal/.form 그대로 */
+.wsd-dim {
+  position: fixed;
+  inset: 0;
+  z-index: 40;
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  padding: 96px 16px 24px;
+  overflow: auto;
+  background: var(--modal-backdrop);
+}
+.wsd {
+  max-width: 100%;
+  padding: 28px 32px 32px;
+  border-radius: var(--radius-control);
+  background: var(--modal-bg);
+  box-shadow: var(--modal-shadow);
+  outline: none;
+}
+.wsd-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.wsd-head h2 {
+  font: 600 20px/28px var(--font);
+  color: var(--text-title);
+}
+.wsd-x {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  margin-right: -6px;
+  border: 0;
+  border-radius: 8px;
+  background: none;
+  color: var(--text-muted);
+  cursor: pointer;
+}
+.wsd-x:hover {
+  background: var(--blue-100);
+}
+
+.wsd-form {
+  display: grid;
+  gap: 16px;
+  margin-top: 20px;
+}
+.wsd-form label,
+.wsd-label {
+  display: grid;
+  gap: 6px;
+  font: 500 14px/20px var(--font);
+  color: var(--text-title);
+}
+.wsd-in {
+  width: 100%;
+  height: 40px;
+  padding: 0 12px;
+  border: 1px solid var(--input-border);
+  border-radius: var(--radius-control);
+  background: var(--white);
+  font: 400 15px/20px var(--font);
+  color: var(--text-body);
+  font-variant-numeric: tabular-nums;
+}
+.wsd-in:focus {
+  outline: none;
+  border-color: var(--accent);
+  box-shadow: var(--focus-ring);
+}
+.wsd-in[aria-invalid='true'] {
+  border-color: var(--danger-button);
+}
+.wsd-num {
+  width: 200px;
+}
+.wsd-help {
+  font: 400 13px/18px var(--font);
+  color: var(--text-muted);
+}
+.wsd-err {
+  font: 400 13px/18px var(--font);
+  color: var(--danger-fg);
+}
+.wsd-foot {
+  display: flex;
+  justify-content: flex-end;
+  gap: 12px;
+  margin-top: 24px;
+}
+
+/* 운전자 찾기 */
+/* 칸 합계 = 창 안쪽 576px(640 - 좌우 32): 날짜 칸은 날짜 입력 최소 폭(146px)보다 넓게 남아 [찾기]가 아래 표 오른쪽 선에 맞는다 */
+.wsd-who {
+  grid-template-columns: 220px minmax(0, 1fr) 88px 84px;
+  align-items: start;
+  column-gap: 12px;
+}
+.wsd-who .date-input-wrap {
+  width: 100%;
+}
+.wsd-who .btn {
+  height: 40px;
+  margin-top: 26px;
+}
+.wsd-who .input {
+  height: 40px;
+  font-size: 15px;
+}
+.wsd-who-err {
+  grid-column: 1 / -1;
+  margin-top: -8px;
+}
+.wsd-label > span:first-child,
+.wsd-label > label {
+  font: 500 14px/20px var(--font);
+  color: var(--text-title);
+}
+.wsd-kv {
+  width: 100%;
+  margin-top: 20px;
+  border: 1px solid var(--blue-200);
+  border-radius: var(--radius-control);
+  border-collapse: separate;
+  border-spacing: 0;
+  overflow: hidden;
+  background: var(--input-bg);
+  font: 400 13.5px/20px var(--font);
+  color: var(--text-body);
+}
+.wsd-kv th,
+.wsd-kv td {
+  height: 36px;
+  padding: 0 8px;
+  border-top: 1px solid var(--blue-200);
+  text-align: left;
+  white-space: nowrap;
+}
+.wsd-kv tr:first-child > * {
+  border-top: 0;
+}
+.wsd-kv th {
+  width: 96px;
+  border-right: 1px solid var(--blue-200);
+  font-weight: 400;
+  color: var(--text-muted);
+}
+.wsd-kv td b {
+  font-weight: 600;
+  color: var(--text-title);
+}
+.wsd-kv .num {
+  font-variant-numeric: tabular-nums;
+}
+.wsd-none {
+  margin-top: 20px;
+  font: 600 15px/22px var(--font);
+  color: var(--text-title);
+}
+.wsd-side th {
+  width: 72px;
+}
+.wsd-side td.act {
+  width: 1%;
+  border-left: 1px solid var(--blue-200);
+  text-align: center;
+}
+.wsd-side td + td {
+  border-left: 1px solid var(--blue-200);
+}
+.wsd-cellbtn {
+  height: 24px;
+  padding: 0 8px;
+  border: 0;
+  border-radius: 8px;
+  background: var(--blue-100);
+  font: 650 12px/24px var(--font);
+  color: var(--text-title);
+  cursor: pointer;
+}
+.wsd-cellbtn:hover {
+  background: var(--blue-200);
+}
+
+/* 설정 */
+.wsd-seg {
+  display: inline-flex;
+  gap: 2px;
+  margin-top: 8px;
+  padding: 3px;
+  border-radius: var(--radius-control);
+  background: var(--blue-100);
+}
+.wsd-seg button {
+  height: 32px;
+  padding: 0 14px;
+  border: 0;
+  border-radius: var(--radius-tab);
+  background: none;
+  font: 500 14px/20px var(--font);
+  color: var(--text-title);
+  cursor: pointer;
+}
+.wsd-seg button[aria-checked='true'] {
+  background: var(--brand);
+  color: var(--white);
+}
+.wsd-seg + .wsd-help {
+  margin-top: 6px;
+}
+.wsd-legend {
+  font: 500 14px/20px var(--font);
+  color: var(--text-title);
+}

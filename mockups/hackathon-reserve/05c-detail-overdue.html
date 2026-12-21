@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>예약 상세 · 반납 지연</title>
+    <link rel="stylesheet" href="../../web/node_modules/pretendard/dist/web/variable/pretendardvariable-dynamic-subset.css" />
+    <link rel="stylesheet" href="../../web/src/styles/tokens.css" />
+    <link rel="stylesheet" href="../../web/src/styles/base.css" />
+    <link rel="stylesheet" href="../../web/src/styles/components.css" />
+    <link rel="stylesheet" href="../_kit/mock.css" />
+    <link rel="stylesheet" href="screen.css" />
+  </head>
+  <body>
+    <div class="topbar rsv-topbar">
+      <span class="brand">법인차량 운행일지</span>
+      <nav class="nav" aria-label="주 메뉴">
+        <a href="../hackathon-employee/01-my-trips.html">운행 기록</a>
+        <a href="../hackathon-employee/03-personal-expense.html">개인차량 정산</a>
+        <a href="01-list.html" class="active" aria-current="page">예약</a>
+      </nav>
+      <div class="topbar-right"><span class="topbar-user">김하늘 · 영업1팀</span></div>
+    </div>
+    <main class="mobile rsv bar-2 rsv-narrow">
+      <header class="appbar">
+        <button type="button" class="appbar-back" aria-label="뒤로"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M15 5l-7 7 7 7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" /></svg></button>
+        <h1>예약 상세</h1>
+      </header>
+      <div class="section-head page-head only-desktop">
+        <div class="head-title"><a class="back-link" href="01-list.html" aria-label="예약 목록으로"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M15 5l-7 7 7 7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" /></svg></a><h1 class="t-page">예약 상세</h1></div>
+        <div class="actions"><button type="button" class="btn btn-secondary">예약 변경</button><button type="button" class="btn btn-primary">도착 기록</button></div>
+      </div>
+      <div class="stack narrow">
+        <p class="notice notice-warning">반납 예정 시각 12:00이 지났습니다.</p>
+        <section class="panel" aria-labelledby="s-veh">
+          <div class="detail-grid">
+            <div class="veh-block">
+              <img class="car-hero" src="../../web/public/cars/carnival.jpg" alt="" />
+              <div class="veh-name">
+                <div><h2 id="s-veh">카니발</h2><span class="plate">12가 3456</span></div>
+                <span class="badge badge-info">운행 중</span>
+              </div>
+              <p class="veh-num">출발 누적 주행거리<strong>32,335km</strong></p>
+            </div>
+            <dl class="kv-rsv">
+            <dt>출발</dt><dd class="kv-strong">2026-12-19 09:00</dd>
+            <dt>반납 예정</dt><dd class="kv-strong">2026-12-19 12:00</dd>
+            <dt>목적</dt><dd>일반업무</dd>
+            <dt>행선지</dt><dd>평택 고객사</dd>
+            <dt>다음 예약</dt><dd>13:30 · 정민아</dd>
+            <dt>사용자</dt><dd>김하늘 · 영업1팀</dd>
+            </dl>
+          </div>
+        </section>
+      </div>
+      <div class="action-bar"><div class="action-bar-inner">
+        <button type="button" class="btn btn-primary btn-block">도착 기록</button>
+        <button type="button" class="btn btn-secondary btn-block">예약 변경</button>
+      </div></div>
+    </main>
+  </body>
+</html>

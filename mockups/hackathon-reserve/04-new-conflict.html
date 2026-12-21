@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>새 예약 · 시간 겹침</title>
+    <link rel="stylesheet" href="../../web/node_modules/pretendard/dist/web/variable/pretendardvariable-dynamic-subset.css" />
+    <link rel="stylesheet" href="../../web/src/styles/tokens.css" />
+    <link rel="stylesheet" href="../../web/src/styles/base.css" />
+    <link rel="stylesheet" href="../../web/src/styles/components.css" />
+    <link rel="stylesheet" href="../_kit/mock.css" />
+    <link rel="stylesheet" href="screen.css" />
+  </head>
+  <body>
+    <div class="topbar rsv-topbar">
+      <span class="brand">법인차량 운행일지</span>
+      <nav class="nav" aria-label="주 메뉴">
+        <a href="../hackathon-employee/01-my-trips.html">운행 기록</a>
+        <a href="../hackathon-employee/03-personal-expense.html">개인차량 정산</a>
+        <a href="01-list.html" class="active" aria-current="page">예약</a>
+      </nav>
+      <div class="topbar-right"><span class="topbar-user">김하늘 · 영업1팀</span></div>
+    </div>
+    <main class="mobile rsv">
+      <header class="appbar">
+        <button type="button" class="appbar-back" aria-label="뒤로"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M15 5l-7 7 7 7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" /></svg></button>
+        <h1>새 예약</h1>
+      </header>
+      <div class="section-head page-head only-desktop">
+        <div class="head-title"><a class="back-link" href="01-list.html" aria-label="예약 목록으로"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M15 5l-7 7 7 7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" /></svg></a><h1 class="t-page">새 예약</h1></div>
+        <div class="actions"><a class="btn btn-secondary" href="02-availability.html">닫기</a><button type="button" class="btn btn-primary">예약하기</button></div>
+      </div>
+      <div class="cols-2">
+      <section class="panel stack" aria-labelledby="s-form">
+        <h2 class="sr-only" id="s-form">예약 내용</h2>
+          <div class="form-grid">
+            <div class="field span-2">
+              <label for="car">차량</label>
+              <div class="vehicle-pick">
+                <img class="car-thumb" src="../../web/public/cars/k5.jpg" alt="" />
+                <div class="select-wrap">
+                  <select id="car" class="input"><option>K5 · 56다 7890</option><option>카니발 · 12가 3456</option><option>아반떼 · 34나 1209</option><option>그랜저 · 23라 4471</option></select>
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" /></svg>
+                </div>
+              </div>
+            </div>
+            <div class="field">
+              <span class="field-label" id="start-l">출발 일시</span>
+              <div class="dt-pair" role="group" aria-labelledby="start-l">
+                <input class="input" value="2026-12-22" aria-label="출발 일시 날짜" inputmode="numeric" aria-invalid="true" aria-describedby="start-e" />
+                <input class="input" value="10:00" aria-label="출발 일시 시각" inputmode="numeric" aria-invalid="true" aria-describedby="start-e" />
+              </div>
+              <p class="field-error" id="start-e">K5 · 56다 7890은 09:00~11:00에 박지훈님 예약이 있습니다. 다른 시간이나 차량을 골라 주세요.</p>
+              <div class="suggest">
+                <span>가장 가까운 빈 시간<strong>12/22 11:00~15:00</strong></span>
+                <button type="button" class="btn btn-secondary">이 시간으로</button>
+              </div>
+            </div>
+            <div class="field">
+              <span class="field-label" id="end-l">반납 일시</span>
+              <div class="dt-pair" role="group" aria-labelledby="end-l">
+                <input class="input" value="2026-12-22" aria-label="반납 일시 날짜" inputmode="numeric" />
+                <input class="input" value="14:00" aria-label="반납 일시 시각" inputmode="numeric" />
+              </div>
+            </div>
+            <div class="field">
+              <span class="field-label" id="purpose-l">목적</span>
+              <div class="tabs tabs-block" role="tablist" aria-labelledby="purpose-l">
+                <button type="button" role="tab" aria-selected="true">일반업무</button>
+                <button type="button" role="tab" aria-selected="false">출퇴근</button>
+              </div>
+            </div>
+            <div class="field">
+              <label for="dest">행선지</label>
+              <input id="dest" class="input" value="강남 고객사" placeholder="예: 평택 고객사" />
+            </div>
+            <div class="field">
+              <label for="proj">프로젝트 <span class="field-optional">(선택)</span></label>
+              <div class="select-wrap">
+                <select id="proj" class="input is-empty"><option>고르지 않음</option><option>P-2412 강남 사옥 리뉴얼</option></select>
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" /></svg>
+              </div>
+            </div>
+            <div class="field">
+              <span class="field-label">사용자</span>
+              <p class="static-value">김하늘 · 영업1팀</p>
+            </div>
+          </div>
+      </section>
+      <section class="panel stack-sm" aria-labelledby="s-side">
+        <h2 class="t-sub" id="s-side">12/22 K5 · 56다 7890 예약</h2>
+        <div class="tl tl-compact">
+          <div class="tl-row">
+            <div class="tl-main">
+              <div class="tl-axis" aria-hidden="true"><span style="--h:0">8</span><span style="--h:2">10</span><span style="--h:4">12</span><span style="--h:6">14</span><span style="--h:8">16</span><span style="--h:10">18</span><span style="--h:12">20</span></div>
+              <div class="tl-track"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><button type="button" class="tl-free" style="--s:0;--e:1" aria-pressed="false" aria-label="08:00~09:00 비어 있음"></button><span class="tl-block conflict" style="--s:1;--e:3"><span class="tl-name">박지훈</span><span class="tl-time">09:00~11:00</span></span><button type="button" class="tl-free" style="--s:3;--e:7" aria-pressed="false" aria-label="11:00~15:00 비어 있음"></button><span class="tl-block" style="--s:7;--e:10"><span class="tl-name">이서준</span><span class="tl-time">15:00~18:00</span></span><button type="button" class="tl-free" style="--s:10;--e:12" aria-pressed="false" aria-label="18:00~20:00 비어 있음"></button></div>
+              <p class="tl-list"><b>박지훈</b> 09:00~11:00 · <b>이서준</b> 15:00~18:00</p>
+            </div>
+          </div>
+        </div>
+      </section>
+      </div>
+      <div class="action-bar"><div class="action-bar-inner">
+        <button type="button" class="btn btn-primary btn-block">예약하기</button>
+      </div></div>
+    </main>
+  </body>
+</html>

@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>출발 기록 · 촬영</title>
+    <link rel="stylesheet" href="../../web/node_modules/pretendard/dist/web/variable/pretendardvariable-dynamic-subset.css" />
+    <link rel="stylesheet" href="../../web/src/styles/tokens.css" />
+    <link rel="stylesheet" href="../../web/src/styles/base.css" />
+    <link rel="stylesheet" href="../../web/src/styles/components.css" />
+    <link rel="stylesheet" href="../_kit/mock.css" />
+    <link rel="stylesheet" href="screen.css" />
+  </head>
+  <body>
+    <main class="mobile">
+      <header class="appbar">
+        <button type="button" class="appbar-back" aria-label="뒤로"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M15 5l-7 7 7 7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" /></svg></button>
+        <h1>출발 기록</h1>
+        <button type="button" class="btn btn-tertiary btn-sm appbar-end">사진 없이 입력</button>
+      </header>
+      <ol class="steps" aria-label="3단계 중 2단계">
+        <li class="done">차량 선택</li><li aria-current="step">출발 기록</li><li>도착 기록</li>
+      </ol>
+      <div class="stack">
+        <div class="vehicle-block">
+          <img class="car-thumb" src="../../web/public/cars/carnival.jpg" alt="" />
+          <div class="vehicle-id"><span class="vehicle-model">카니발</span><span class="vehicle-plate">12가 3456</span></div>
+        </div>
+        <div class="camera" role="img" aria-label="카메라 화면">
+          <p class="camera-guide">누적 주행거리(ODO) 숫자가 틀 안에 오게 찍어 주세요</p>
+          <div class="camera-frame" aria-hidden="true"></div>
+        </div>
+      </div>
+      <div class="action-bar"><div class="action-bar-inner">
+        <button type="button" class="btn btn-primary btn-block">계기판 찍기</button>
+        <button type="button" class="btn btn-tertiary btn-block">사진 파일 선택</button>
+      </div></div>
+    </main>
+  </body>
+</html>

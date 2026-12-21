@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>SCR-D09 정리하기 · 여러 건</title>
+    <link rel="stylesheet" href="../../web/node_modules/pretendard/dist/web/variable/pretendardvariable-dynamic-subset.css" />
+    <link rel="stylesheet" href="../../web/src/styles/tokens.css" />
+    <link rel="stylesheet" href="../../web/src/styles/base.css" />
+    <link rel="stylesheet" href="../../web/src/styles/components.css" />
+    <link rel="stylesheet" href="../_kit/mock.css" />
+    <link rel="stylesheet" href="screen.css" />
+  </head>
+  <body>
+    <div class="drv-shell">
+      <header class="topbar drv-topbar">
+        <div class="drv-topbar-left"><span class="drv-brand">법인차량 운행일지</span>
+          <nav class="nav" aria-label="주 메뉴"><a href="#" class="active" aria-current="page">운행 기록</a><a href="#">예약</a><a href="#">내 기록</a></nav>
+        </div>
+        <span class="drv-topbar-user">김하늘 · 영업1팀</span>
+      </header>
+      <main class="mobile drv bar-1">
+        <header class="appbar">
+          <button type="button" class="appbar-back" aria-label="뒤로"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M15 5l-7 7 7 7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" /></svg></button>
+          <h1>정리하기</h1>
+        </header>
+        <div class="stack">
+          <p class="tidy-count">정리할 기록 3건</p>
+          <article class="panel tidy-card" aria-labelledby="c1-title">
+            <header class="tidy-head">
+              <div class="lrow-media"><img src="../../web/public/cars/carnival.jpg" alt="" /></div>
+              <div><p class="lrow-title"><span class="lrow-name" id="c1-title">카니발</span><span class="lrow-sub">12가 3456</span></p><p class="tidy-when">12/17(목) 09:10 출발 · 11:40 도착</p></div>
+            </header>
+            <div class="tidy-body">
+              <button type="button" class="photo tidy-photo has-odo-box" aria-label="카니발 도착 계기판 사진 크게 보기. 읽은 자리 51,500km 표시"><span class="photo-ph">계기판 사진</span><span class="odo-box" aria-hidden="true"><span class="odo-box-label">51,500km</span></span><span class="photo-expand"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M14 4h6v6M10 20H4v-6M20 4l-7 7M4 20l7-7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" /></svg></span></button>
+              <div class="tidy-num"><div class="field">
+                <label for="odo1">도착 누적 주행거리</label>
+                <div class="input-unit input-unit-lg"><input id="odo1" class="input input-reading" value="51,500" inputmode="numeric" aria-describedby="odo1-line" /><span>km</span></div>
+              </div></div>
+              <div class="tidy-rest">
+                <div class="hint-row"><p class="field-hint" id="odo1-line">출발 51,412km · 이번 +88km</p><button type="button" class="btn-link">출발값 고치기</button></div>
+                <div class="field">
+                  <label for="dest1">도착지</label>
+                  <input id="dest1" class="input" value="평택 고객사" aria-describedby="dest1-line" />
+                  <p class="field-hint" id="dest1-line">예약 목적지입니다.</p>
+                </div>
+                <dl class="kv"><dt>들른 곳</dt><dd>수원 협력사</dd><dt>주유</dt><dd>42.5ℓ · 71,400원</dd></dl>
+                <div class="extra-actions"><button type="button" class="btn btn-secondary btn-sm">들른 곳 추가</button><button type="button" class="btn btn-secondary btn-sm">주유 기록</button></div>
+              </div>
+            </div>
+          </article>
+          <article class="panel tidy-card" aria-labelledby="c2-title">
+            <header class="tidy-head">
+              <div class="lrow-media"><img src="../../web/public/cars/k5.jpg" alt="" /></div>
+              <div><p class="lrow-title"><span class="lrow-name" id="c2-title">K5</span><span class="lrow-sub">56다 7890</span></p><p class="tidy-when">12/18(금) 14:05 출발 · 17:20 도착</p></div>
+            </header>
+            <div class="tidy-body">
+              <button type="button" class="photo tidy-photo has-odo-box" aria-label="K5 도착 계기판 사진 크게 보기. 읽은 자리 33,412km 표시"><span class="photo-ph">계기판 사진</span><span class="odo-box" aria-hidden="true"><span class="odo-box-label">33,412km</span></span><span class="photo-expand"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M14 4h6v6M10 20H4v-6M20 4l-7 7M4 20l7-7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" /></svg></span></button>
+              <div class="tidy-num"><div class="field">
+                <label for="odo2">도착 누적 주행거리</label>
+                <div class="input-unit input-unit-lg"><input id="odo2" class="input input-reading" value="33,412" inputmode="numeric" aria-describedby="odo2-line" /><span>km</span></div>
+              </div></div>
+              <div class="tidy-rest">
+                <div class="hint-row"><p class="field-hint" id="odo2-line">출발 33,316km · 이번 +96km</p><button type="button" class="btn-link">출발값 고치기</button></div>
+                <div class="field">
+                  <label for="dest2">도착지</label>
+                  <input id="dest2" class="input" value="판교 고객사" aria-describedby="dest2-line" />
+                  <p class="field-hint" id="dest2-line">직전 운행 도착지입니다.</p>
+                </div>
+                <div class="extra-actions"><button type="button" class="btn btn-secondary btn-sm">들른 곳 추가</button><button type="button" class="btn btn-secondary btn-sm">주유 기록</button></div>
+              </div>
+            </div>
+          </article>
+          <article class="panel tidy-card" aria-labelledby="c3-title">
+            <header class="tidy-head">
+              <div class="lrow-media"><img src="../../web/public/cars/carnival.jpg" alt="" /></div>
+              <div><p class="lrow-title"><span class="lrow-name" id="c3-title">카니발</span><span class="lrow-sub">12가 3456</span></p><p class="tidy-when">오늘 09:10 출발 · 11:40 도착</p></div>
+            </header>
+            <div class="tidy-body">
+              <button type="button" class="photo tidy-photo has-odo-box" aria-label="카니발 도착 계기판 사진 크게 보기. 읽은 자리 51,860km 표시"><span class="photo-ph">계기판 사진</span><span class="odo-box" aria-hidden="true"><span class="odo-box-label">51,860km</span></span><span class="photo-expand"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M14 4h6v6M10 20H4v-6M20 4l-7 7M4 20l7-7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" /></svg></span></button>
+              <div class="tidy-num"><div class="field">
+                <label for="odo3">도착 누적 주행거리</label>
+                <div class="input-unit input-unit-lg"><input id="odo3" class="input input-reading" value="51,860" inputmode="numeric" aria-describedby="odo3-line" /><span>km</span></div>
+              </div></div>
+              <div class="tidy-rest">
+                <div class="hint-row"><p class="field-hint" id="odo3-line">출발 51,728km · 이번 +132km</p><button type="button" class="btn-link">출발값 고치기</button></div>
+                <div class="field">
+                  <label for="dest3">도착지</label>
+                  <input id="dest3" class="input" value="평택 고객사" aria-describedby="dest3-line" />
+                  <p class="field-hint" id="dest3-line">예약 목적지입니다.</p>
+                </div>
+                <div class="extra-actions"><button type="button" class="btn btn-secondary btn-sm">들른 곳 추가</button><button type="button" class="btn btn-secondary btn-sm">주유 기록</button></div>
+              </div>
+            </div>
+          </article>
+        </div>
+        <div class="action-bar"><div class="action-bar-inner">
+          <button type="button" class="btn btn-primary btn-block">정리 저장</button>
+        </div></div>
+      </main>
+    </div>
+  </body>
+</html>

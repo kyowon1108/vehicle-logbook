@@ -1,0 +1,844 @@
+/* 예약 화면 전용. 색·크기는 web/src/styles/tokens.css 변수만 쓴다.
+   한 파일이 모바일·데스크톱을 같이 맡는다(<main class="mobile rsv">).
+   640px 미만: 모바일(상단 바 + 아래 고정 버튼) / 640~1023px: 가운데 720px, 모바일 방식 그대로
+   1024px 이상: 상단 메뉴 + 제목 줄 오른쪽 버튼, 아래 고정 버튼과 상단 바는 숨김 */
+
+.rsv {
+  word-break: keep-all;
+}
+
+/* 상단 메뉴(데스크톱에서만) */
+.rsv-topbar {
+  display: none;
+}
+.topbar .brand {
+  font: 600 18px/26px var(--font);
+  color: var(--text-title);
+  letter-spacing: -0.02em;
+  white-space: nowrap;
+}
+.topbar-right {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-left: auto;
+}
+.topbar-user {
+  font: 500 14px/20px var(--font);
+  color: var(--text-muted);
+  white-space: nowrap;
+}
+
+/* 제목 줄: 왼쪽 제목, 오른쪽 확정 버튼 */
+.section-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+.section-head .head-title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+.section-head .actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-left: auto;
+}
+.back-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  margin-left: -8px;
+  border-radius: var(--radius-control);
+  color: var(--text-title);
+}
+.back-link:hover {
+  background: var(--blue-100);
+}
+
+/* 텍스트 버튼(아래 버튼 영역의 세 번째 버튼) */
+.btn-text {
+  background: transparent;
+  color: var(--brand);
+}
+.btn-text:not(:disabled):hover {
+  background: var(--blue-100);
+}
+
+@media (max-width: 1023px) {
+  .only-desktop {
+    display: none !important;
+  }
+  .rsv.bar-2 {
+    padding-bottom: calc(160px + env(safe-area-inset-bottom));
+  }
+  .rsv.bar-3 {
+    padding-bottom: calc(220px + env(safe-area-inset-bottom));
+  }
+  .rsv .tabs button {
+    min-height: 44px;
+  }
+}
+@media (min-width: 640px) {
+  .mobile.rsv {
+    max-width: 720px;
+  }
+}
+@media (min-width: 1024px) {
+  .only-mobile {
+    display: none !important;
+  }
+  .rsv-topbar {
+    display: flex;
+    justify-content: flex-start;
+  }
+  .rsv-topbar .nav {
+    margin-left: 24px;
+  }
+  .mobile.rsv {
+    --button-height: 38px;
+    --button-pad-x: 14px;
+    --button-font: 650 14px/20px var(--font);
+    --input-height: 40px;
+    --input-pad-x: 12px;
+    --card-padding: 24px;
+    --page-pad: 32px;
+    max-width: var(--page-max);
+    min-height: 0;
+    padding: 8px var(--page-pad) 48px;
+  }
+  .rsv .appbar,
+  .rsv .action-bar {
+    display: none;
+  }
+}
+
+/* 두 칸 배치(데스크톱) */
+.cols-2 {
+  display: grid;
+  gap: var(--section-gap);
+}
+@media (min-width: 1024px) {
+  .cols-2 {
+    grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+    align-items: start;
+  }
+}
+.narrow {
+  width: 100%;
+}
+@media (min-width: 1024px) {
+  .narrow {
+    max-width: 1280px;
+  }
+}
+
+/* 예약 목록 */
+.group-title {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+}
+.group-title .count {
+  font: 500 16px/24px var(--font);
+  color: var(--text-muted);
+  font-variant-numeric: tabular-nums;
+}
+.rsv-rows {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.rsv-rows li + li {
+  border-top: 1px solid var(--blue-200);
+}
+.rsv-row {
+  display: grid;
+  grid-template-columns: 88px minmax(0, 1fr) auto;
+  grid-template-areas:
+    'thumb veh badge'
+    'thumb plate plate'
+    'thumb period period'
+    'thumb meta meta';
+  align-items: center;
+  column-gap: 12px;
+  padding: 16px 0;
+  border-radius: var(--radius-control);
+  color: inherit;
+}
+.rsv-rows li:first-child .rsv-row {
+  padding-top: 4px;
+}
+.rsv-rows li:last-child .rsv-row {
+  padding-bottom: 4px;
+}
+.rsv-row .car-thumb {
+  grid-area: thumb;
+  align-self: start;
+  margin-top: 2px;
+}
+.rsv-row .badge {
+  grid-area: badge;
+  justify-self: end;
+}
+.rsv-veh {
+  grid-area: veh;
+  font: 600 17px/24px var(--font);
+  color: var(--text-title);
+}
+.rsv-row .plate {
+  grid-area: plate;
+}
+.rsv-period {
+  grid-area: period;
+  margin-top: 4px;
+  font: 500 16px/24px var(--font);
+  color: var(--text-title);
+  font-variant-numeric: tabular-nums;
+}
+.rsv-meta {
+  grid-area: meta;
+  font: 400 14px/20px var(--font);
+  color: var(--text-muted);
+}
+.rsv-row.is-muted .rsv-veh,
+.rsv-row.is-muted .rsv-period,
+.rsv-row.is-muted .plate {
+  color: var(--text-muted);
+}
+.rsv-row.is-muted .car-thumb {
+  opacity: 0.55;
+}
+@media (min-width: 1024px) {
+  .rsv-row {
+    grid-template-columns: 88px 200px 240px minmax(0, 1fr) 96px;
+    grid-template-areas:
+      'thumb veh period meta badge'
+      'thumb plate period meta badge';
+    column-gap: 24px;
+    padding: 12px 16px;
+  }
+  .rsv-rows li:first-child .rsv-row,
+  .rsv-rows li:last-child .rsv-row {
+    padding: 12px 16px;
+  }
+  .rsv-rows {
+    margin: 0 -16px;
+  }
+  .rsv-row:hover {
+    background: var(--table-hover);
+  }
+  .rsv-row .car-thumb {
+    align-self: center;
+    margin-top: 0;
+  }
+  .rsv-row .badge {
+    justify-self: end;
+  }
+  .rsv-row .rsv-veh {
+    align-self: end;
+  }
+  .rsv-row .plate {
+    align-self: start;
+  }
+  .rsv-period {
+    margin-top: 0;
+  }
+  .rsv-meta {
+    font: 400 16px/24px var(--font);
+    color: var(--text-body);
+  }
+}
+
+/* 빈 상태 */
+.empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+  padding: 48px 0;
+  text-align: center;
+  font: 500 16px/24px var(--font);
+  color: var(--text-muted);
+}
+
+/* 차량 블록(상세): 큰 사진 + 차종 + 번호 + 숫자 하나 */
+.veh-block {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+.veh-name {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+}
+.veh-name h2 {
+  font: 600 24px/32px var(--font);
+}
+.veh-name .plate {
+  display: block;
+  margin-top: 2px;
+  font: 500 17px/24px var(--font);
+}
+.veh-num {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  padding-top: 12px;
+  border-top: 1px solid var(--blue-200);
+  font: 400 16px/24px var(--font);
+  color: var(--text-muted);
+}
+.veh-num strong {
+  font: 600 20px/28px var(--font);
+  color: var(--text-title);
+  font-variant-numeric: tabular-nums;
+}
+
+/* 상세 배치: 데스크톱에서 사진 왼쪽, 내용 오른쪽 */
+.detail-grid {
+  display: grid;
+  gap: 24px;
+}
+@media (min-width: 1024px) {
+  .detail-grid {
+    grid-template-columns: minmax(0, 440px) minmax(0, 1fr);
+    gap: 40px;
+    align-items: start;
+  }
+}
+
+/* 값 목록(상세): 왼쪽 이름, 오른쪽 값 */
+.kv-rsv {
+  display: grid;
+  grid-template-columns: max-content minmax(0, 1fr);
+  gap: 12px 24px;
+  margin: 0;
+  font: 400 16px/24px var(--font);
+}
+.kv-rsv dt {
+  color: var(--text-muted);
+}
+.kv-rsv dd {
+  margin: 0;
+  color: var(--text-title);
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
+}
+.kv-rsv .kv-strong {
+  font-weight: 600;
+}
+@media (min-width: 1024px) {
+  .kv-rsv {
+    grid-template-columns: 120px minmax(0, 1fr);
+    gap: 16px 24px;
+    font: 400 18px/28px var(--font);
+  }
+  .kv-rsv dd {
+    text-align: left;
+  }
+}
+
+/* 입력 배치 */
+.form-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 20px;
+}
+@media (min-width: 640px) {
+  .form-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .form-grid .span-2 {
+    grid-column: 1 / -1;
+  }
+}
+.field .field-label {
+  font: 500 16px/24px var(--font);
+  color: var(--text-title);
+}
+.field-optional {
+  font-weight: 400;
+  color: var(--text-muted);
+}
+.static-value {
+  display: flex;
+  align-items: center;
+  min-height: 24px;
+  font: 500 16px/24px var(--font);
+  color: var(--text-title);
+}
+.dt-pair {
+  display: grid;
+  grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+  gap: 8px;
+}
+.dt-pair .input {
+  font-variant-numeric: tabular-nums;
+}
+.tabs-block {
+  display: flex;
+  width: 100%;
+}
+.tabs-block button {
+  flex: 1;
+  cursor: pointer;
+}
+.rsv .tabs button {
+  font: 500 14px/20px var(--font);
+}
+.rsv .tabs button[aria-selected='true'] {
+  font-weight: 650;
+}
+@media (min-width: 1024px) {
+  .rsv .tabs-block button {
+    min-height: 34px;
+  }
+}
+
+/* 저장을 눌렀는데 오류가 있을 때 폼 맨 위 한 줄(ui-conventions 7장) */
+.form-summary {
+  font: 600 14px/20px var(--font);
+  color: var(--danger-fg);
+}
+
+/* 가장 가까운 빈 시간 제안: 오류 줄 바로 아래 */
+.suggest {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 10px 10px 16px;
+  border: 1px solid var(--input-border);
+  border-radius: var(--radius-control);
+  background: var(--input-bg);
+  font: 400 14px/20px var(--font);
+  color: var(--text-muted);
+}
+.suggest strong {
+  display: block;
+  font: 600 16px/24px var(--font);
+  color: var(--text-title);
+  font-variant-numeric: tabular-nums;
+}
+.suggest .btn {
+  flex: none;
+  min-height: 44px;
+}
+@media (min-width: 1024px) {
+  .suggest .btn {
+    min-height: 36px;
+  }
+}
+
+/* 선택 상자: 화살표를 입력칸 안 오른쪽에 */
+.select-wrap {
+  position: relative;
+}
+.select-wrap select.input {
+  padding-right: 44px;
+  -webkit-appearance: none;
+  appearance: none;
+}
+.select-wrap > svg {
+  position: absolute;
+  right: 14px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--text-muted);
+  pointer-events: none;
+}
+.select-wrap select.input.is-empty {
+  color: var(--text-muted);
+}
+
+/* 차량 고르기: 작은 사진 + 선택 상자 */
+.vehicle-pick {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.vehicle-pick .select-wrap {
+  flex: 1;
+  min-width: 0;
+}
+.vehicle-pick .car-thumb {
+  width: 72px;
+}
+
+/* 날짜 고르기 */
+.date-nav {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.date-nav .input {
+  flex: 1;
+  min-width: 0;
+  text-align: center;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+.icon-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  width: 44px;
+  height: 44px;
+  border: 0;
+  border-radius: var(--radius-control);
+  background: var(--blue-100);
+  color: var(--text-title);
+  cursor: pointer;
+  transition: background var(--ease);
+}
+.icon-btn:hover {
+  background: var(--blue-200);
+}
+.icon-btn-plain {
+  background: transparent;
+}
+.icon-btn-plain:hover {
+  background: var(--blue-100);
+}
+@media (min-width: 1024px) {
+  .date-nav {
+    width: 320px;
+  }
+  .icon-btn {
+    width: 40px;
+    height: 40px;
+  }
+}
+
+/* 차량별 하루 시간표(08~20시, 12칸). 블록 위치는 style="--s:시작시각-8; --e:끝시각-8" */
+.tl {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+.tl-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 8px;
+}
+.tl-label {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+}
+.tl-label .car-thumb {
+  width: 64px;
+}
+.tl-veh {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  font: 600 16px/24px var(--font);
+  color: var(--text-title);
+}
+.tl-veh .plate {
+  font: 500 14px/20px var(--font);
+}
+.tl-main {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+}
+.tl-axis {
+  position: relative;
+  height: 16px;
+  font: 500 12px/16px var(--font);
+  color: var(--text-muted);
+  font-variant-numeric: tabular-nums;
+}
+.tl-axis span {
+  position: absolute;
+  top: 0;
+  left: calc(var(--h) / 12 * 100%);
+  transform: translateX(-50%);
+}
+.tl-axis span:first-child {
+  transform: none;
+}
+.tl-axis span:last-child {
+  transform: translateX(-100%);
+}
+.tl-track {
+  position: relative;
+  height: 44px;
+  overflow: hidden;
+  border: 1px solid var(--blue-200);
+  border-radius: var(--radius-control);
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  background: var(--input-bg);
+}
+.tl-track i + i {
+  border-left: 1px solid var(--blue-100);
+}
+.tl-block,
+.tl-free {
+  position: absolute;
+  top: 4px;
+  bottom: 4px;
+  left: calc(var(--s) / 12 * 100% + 2px);
+  width: calc((var(--e) - var(--s)) / 12 * 100% - 4px);
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 0 8px;
+  overflow: hidden;
+  border-radius: var(--radius-tab);
+  font: 600 13px/18px var(--font);
+  white-space: nowrap;
+}
+.tl-block {
+  background: var(--blue-200);
+  color: var(--text-title);
+}
+.tl-block.mine {
+  border: 1px solid var(--blue-300);
+  background: var(--info-bg);
+  color: var(--info-fg);
+}
+.tl-block.conflict {
+  border: 1px solid var(--danger-button);
+  background: var(--danger-bg);
+  color: var(--danger-fg);
+}
+.tl-name {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.tl-time {
+  display: none;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+}
+.tl-free {
+  top: 0;
+  bottom: 0;
+  left: calc(var(--s) / 12 * 100%);
+  width: calc((var(--e) - var(--s)) / 12 * 100%);
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  color: transparent;
+  cursor: pointer;
+}
+.tl-free:hover {
+  background: var(--table-hover);
+}
+.tl-free[aria-pressed='true'] {
+  top: 4px;
+  bottom: 4px;
+  left: calc(var(--s) / 12 * 100% + 2px);
+  width: calc((var(--e) - var(--s)) / 12 * 100% - 4px);
+  justify-content: center;
+  border: 2px solid var(--brand);
+  border-radius: var(--radius-tab);
+  background: var(--table-selected);
+  color: var(--brand);
+  font-variant-numeric: tabular-nums;
+}
+.tl-list {
+  font: 400 14px/20px var(--font);
+  color: var(--text-muted);
+  font-variant-numeric: tabular-nums;
+}
+.tl-list b {
+  font-weight: 600;
+  color: var(--text-body);
+}
+.tl-row.axis .tl-label {
+  display: none;
+}
+.legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 16px;
+  font: 400 14px/20px var(--font);
+  color: var(--text-muted);
+}
+.legend span {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.legend i {
+  width: 16px;
+  height: 16px;
+  border-radius: 4px;
+  background: var(--blue-200);
+}
+.legend i.free {
+  border: 1px solid var(--blue-200);
+  background: var(--input-bg);
+}
+.legend i.picked {
+  border: 2px solid var(--brand);
+  background: var(--table-selected);
+}
+.legend i.mine {
+  border: 1px solid var(--blue-300);
+  background: var(--info-bg);
+}
+.picked-line {
+  font: 600 16px/24px var(--font);
+  color: var(--text-title);
+  font-variant-numeric: tabular-nums;
+}
+.picked-line small {
+  display: block;
+  font: 500 14px/20px var(--font);
+  color: var(--text-muted);
+}
+.tl-head {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+@media (min-width: 1024px) {
+  .tl-head {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .tl:not(.tl-compact) {
+    gap: 12px;
+  }
+  .tl:not(.tl-compact) .tl-row {
+    grid-template-columns: 260px minmax(0, 1fr);
+    align-items: center;
+    gap: 24px;
+  }
+  .tl:not(.tl-compact) .tl-row.axis .tl-label {
+    display: block;
+  }
+  .tl:not(.tl-compact) .tl-row:not(.axis) .tl-axis {
+    display: none;
+  }
+  .tl:not(.tl-compact) .tl-list {
+    display: none;
+  }
+  .tl:not(.tl-compact) .tl-time {
+    display: inline;
+  }
+  .tl:not(.tl-compact) .tl-track {
+    height: 48px;
+  }
+}
+.tl-row.axis .tl-track {
+  display: none;
+}
+@media (max-width: 1023px) {
+  .tl-row.axis {
+    display: none;
+  }
+}
+
+/* 확인 창 */
+.modal-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+.modal-head .icon-btn {
+  margin: -8px -8px 0 0;
+}
+.modal-body {
+  font: 400 16px/24px var(--font);
+  color: var(--text-body);
+  font-variant-numeric: tabular-nums;
+}
+.modal-body strong {
+  display: block;
+  font-weight: 600;
+  color: var(--text-title);
+}
+@media (max-width: 639px) {
+  .modal {
+    padding: 24px;
+  }
+  .modal-actions .btn {
+    flex: 1;
+    min-height: 48px;
+  }
+}
+
+/* 토스트: 모바일은 아래 버튼 영역 바로 위, 1024px 이상은 오른쪽 아래 */
+.toast.toast-bar-2 {
+  bottom: calc(148px + env(safe-area-inset-bottom));
+}
+@media (min-width: 1024px) {
+  .toast.toast-bar-2 {
+    left: auto;
+    right: 32px;
+    bottom: 32px;
+    transform: none;
+  }
+}
+
+/* 데스크톱 제목 줄과 내용 사이 */
+.page-head {
+  margin-bottom: 24px;
+}
+/* 모바일 상세 패널 아래: 덜 쓰는 동작(예약 취소) */
+.panel-foot {
+  display: flex;
+  justify-content: center;
+  margin-top: 16px;
+  padding-top: 8px;
+  border-top: 1px solid var(--blue-200);
+}
+.panel-foot .btn {
+  min-height: 44px;
+}
+.picked-wrap {
+  margin-left: auto;
+}
+.action-bar .picked-line {
+  padding: 0 4px 4px;
+}
+.picked-wrap {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+/* 모바일: 시각 눈금은 첫 차량 위에만, 블록 글자는 조금 작게 */
+@media (max-width: 1023px) {
+  .tl:not(.tl-compact) .tl-row:not(:nth-child(2)) .tl-axis {
+    display: none;
+  }
+  .tl-block {
+    padding: 0 6px;
+    font-size: 12px;
+  }
+}
+/* 상세처럼 내용이 적은 화면: 폭을 줄이고 상단 메뉴와 왼쪽을 맞춘다 */
+@media (min-width: 1024px) {
+  .mobile.rsv.rsv-narrow {
+    max-width: 1344px;
+    margin-left: 0;
+  }
+  .rsv-narrow .narrow {
+    max-width: none;
+  }
+}

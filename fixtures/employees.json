@@ -1,0 +1,32 @@
+[
+  {
+    "id": "E01",
+    "name": "한서진",
+    "department": "영업1팀"
+  },
+  {
+    "id": "E02",
+    "name": "김지호",
+    "department": "영업2팀"
+  },
+  {
+    "id": "E03",
+    "name": "이수아",
+    "department": "기술지원팀"
+  },
+  {
+    "id": "E04",
+    "name": "최도윤",
+    "department": "품질팀"
+  },
+  {
+    "id": "E05",
+    "name": "정하린",
+    "department": "연구개발팀"
+  },
+  {
+    "id": "E06",
+    "name": "박민재",
+    "department": "P&C팀"
+  }
+]

@@ -1,0 +1,14 @@
+.git
+.claude
+.omc
+**/.omc
+.playwright-mcp
+docs
+data
+mockups
+.data
+.uploads
+.env
+.env.*
+**/node_modules
+web/dist

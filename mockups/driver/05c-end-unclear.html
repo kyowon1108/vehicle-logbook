@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>SCR-D05 도착 기록 · 숫자가 또렷하지 않음</title>
+    <link rel="stylesheet" href="../../web/node_modules/pretendard/dist/web/variable/pretendardvariable-dynamic-subset.css" />
+    <link rel="stylesheet" href="../../web/src/styles/tokens.css" />
+    <link rel="stylesheet" href="../../web/src/styles/base.css" />
+    <link rel="stylesheet" href="../../web/src/styles/components.css" />
+    <link rel="stylesheet" href="../_kit/mock.css" />
+    <link rel="stylesheet" href="screen.css" />
+  </head>
+  <body>
+    <div class="drv-shell">
+      <header class="topbar drv-topbar">
+        <div class="drv-topbar-left"><span class="drv-brand">법인차량 운행일지</span>
+          <nav class="nav" aria-label="주 메뉴"><a href="#" class="active" aria-current="page">운행 기록</a><a href="#">예약</a><a href="#">내 기록</a></nav>
+        </div>
+        <span class="drv-topbar-user">김하늘 · 영업1팀</span>
+      </header>
+      <main class="mobile drv bar-2">
+        <header class="appbar">
+          <button type="button" class="appbar-back" aria-label="뒤로"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M15 5l-7 7 7 7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" /></svg></button>
+          <h1>도착 기록</h1>
+        </header>
+        <div class="stack">
+          <div class="vehicle-block">
+            <img class="car-thumb" src="../../web/public/cars/carnival.jpg" alt="" />
+            <div class="vehicle-id"><span class="vehicle-model">카니발</span><span class="vehicle-plate">12가 3456</span></div>
+          </div>
+          <div class="split">
+          <div class="split-col">
+          <section class="panel odo-panel odo-panel-stack">
+            <button type="button" class="photo photo-shot has-odo-box" aria-label="도착 계기판 사진 크게 보기. 읽은 자리 51,860km 표시"><span class="photo-ph">계기판 사진</span><span class="odo-box" aria-hidden="true"><span class="odo-box-label">51,860km</span></span><span class="photo-expand"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M14 4h6v6M10 20H4v-6M20 4l-7 7M4 20l7-7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" /></svg></span></button>
+            <div class="odo-panel-fields">
+              <div class="field">
+                <label for="odo">도착 누적 주행거리</label>
+                <div class="input-unit input-unit-lg"><input id="odo" class="input input-reading" value="51,860" inputmode="numeric" aria-describedby="odo-line" /><span>km</span></div>
+              </div>
+              <div class="hint-row"><p class="field-warn" id="odo-line">숫자가 또렷하지 않습니다. 계기판과 같은지 확인해 주세요.</p><button type="button" class="btn-link">출발값 고치기</button></div>
+            </div>
+          </section>
+          </div>
+          <div class="split-col">
+          <section class="panel stack-md" aria-labelledby="s-end">
+            <h2 class="panel-title" id="s-end">도착 정보</h2>
+            <div class="field">
+              <label for="dest">도착지</label>
+              <div class="input-with-btn"><input id="dest" class="input" value="" aria-describedby="dest-line" /><button type="button" class="btn btn-secondary btn-sm"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="4" stroke="currentColor" stroke-width="2" /><path d="M12 2v3M12 19v3M2 12h3M19 12h3" stroke="currentColor" stroke-width="2" stroke-linecap="round" /></svg>현재 위치</button></div>
+              <p class="field-hint" id="dest-line">나중에 정리해도 됩니다.</p>
+            </div>
+            <div>
+              <div class="extra-row"><span class="extra-label">들른 곳</span><button type="button" class="btn btn-secondary btn-sm">들른 곳 추가</button></div>
+              <div class="extra-row"><span class="extra-label">주유</span><button type="button" class="btn btn-secondary btn-sm">주유 기록</button></div>
+            </div>
+          </section>
+        <div class="action-bar"><div class="action-bar-inner">
+          <button type="button" class="btn btn-primary btn-block">도착 저장</button>
+          <button type="button" class="btn btn-tertiary btn-block">다시 찍기</button>
+        </div></div>
+          </div>
+          </div>
+        </div>
+      </main>
+    </div>
+  </body>
+</html>

@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>관리자 · 판독 품질(한 건 열기)</title>
+    <link rel="stylesheet" href="../../web/node_modules/pretendard/dist/web/variable/pretendardvariable-dynamic-subset.css" />
+    <link rel="stylesheet" href="../../web/src/styles/tokens.css" />
+    <link rel="stylesheet" href="../../web/src/styles/base.css" />
+    <link rel="stylesheet" href="../../web/src/styles/components.css" />
+    <link rel="stylesheet" href="../../web/src/styles/admin.css" />
+    <link rel="stylesheet" href="../../web/src/styles/list.css" />
+    <link rel="stylesheet" href="../_kit/mock.css" />
+    <link rel="stylesheet" href="screen.css" />
+  </head>
+  <body>
+    <div class="admin-shell">
+      <aside class="admin-side" aria-label="관리자">
+        <a href="01-trips.html" class="side-brand" title="차량 운행일지 · 관리자"><span class="side-brand-full">차량 운행일지 <span class="side-brand-sub">· 관리자</span></span><span class="side-brand-short" aria-hidden="true">운행<br />일지</span></a>
+        <nav class="side-nav" aria-label="관리자 메뉴">
+          <a href="01-trips.html" class="side-link" title="운행 기록"><svg class="side-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 5h14M5 12h14M5 19h9" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" /></svg><span class="side-label">운행 기록</span><span class="side-short" aria-hidden="true">운행</span></a>
+          <a href="#" class="side-link" title="차량"><svg class="side-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 16V11l2-5h10l2 5v5M5 16h14M5 16v2M19 16v2M8 13h.01M16 13h.01" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" /></svg><span class="side-label">차량</span><span class="side-short" aria-hidden="true">차량</span></a>
+          <a href="#" class="side-link" title="예약"><svg class="side-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 7h16v13H4zM4 11h16M8 3v4M16 3v4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" /></svg><span class="side-label">예약</span><span class="side-short" aria-hidden="true">예약</span></a>
+          <a href="#" class="side-link" title="정비"><svg class="side-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M14.5 5.5a4 4 0 0 0 4.9 4.9L20 11l-9 9-3-3 9-9 .6.6M4 20l3-3" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" /></svg><span class="side-label">정비</span><span class="side-short" aria-hidden="true">정비</span><span class="nav-count side-count nav-count-warning" aria-hidden="true">2</span><span class="sr-only">, 확인할 알림 2건</span></a>
+          <a href="#" class="side-link" title="통계"><svg class="side-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 20V10M12 20V4M19 20v-7" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" /></svg><span class="side-label">통계</span><span class="side-short" aria-hidden="true">통계</span></a>
+          <a href="07-quality.html" class="side-link active" aria-current="page" title="품질"><svg class="side-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM8 12l3 3 5-6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" /></svg><span class="side-label">품질</span><span class="side-short" aria-hidden="true">품질</span></a>
+          <a href="08-settings.html" class="side-link" title="설정"><svg class="side-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 9a3 3 0 1 0 0 6 3 3 0 0 0 0-6zM12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M5.6 18.4l2.1-2.1M16.3 7.7l2.1-2.1" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" /></svg><span class="side-label">설정</span><span class="side-short" aria-hidden="true">설정</span></a>
+        </nav>
+        <div class="side-foot">
+          <span class="side-user"><span class="side-user-name">최서연</span><span class="side-user-team">P&amp;C팀</span></span>
+          <a href="#" class="side-out">직원 화면으로</a>
+        </div>
+      </aside>
+      <header class="admin-topbar">
+        <button type="button" class="icon-btn" aria-label="메뉴 열기" aria-expanded="false"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="2" stroke-linecap="round" /></svg></button>
+        <a href="01-trips.html" class="brand-name">차량 운행일지 · 관리자</a>
+        <a href="#" class="admin-topbar-alert">정비<span class="nav-count nav-count-warning">2</span></a>
+      </header>
+      <main class="page admin-main admin-fill">
+        <div class="page-head">
+          <div>
+            <h1 class="t-page">판독 품질</h1>
+            <p class="page-sub tnum">2026-12-01 ~ 2026-12-20</p>
+          </div>
+        </div>
+        <div class="stats-filters q-filters" role="group" aria-label="기간과 구분">
+          <div class="tabs" role="radiogroup" aria-label="기간"><button type="button" role="radio" aria-checked="true" aria-selected="true">이번 달</button><button type="button" role="radio" aria-checked="false" aria-selected="false">지난달</button><button type="button" role="radio" aria-checked="false" aria-selected="false">직접 선택</button></div>
+          <div class="tabs" role="radiogroup" aria-label="구분"><button type="button" role="radio" aria-checked="true" aria-selected="true">운영 호출</button><button type="button" role="radio" aria-checked="false" aria-selected="false">평가 호출</button></div>
+        </div>
+        <section class="panel stats-summary" aria-label="요약"><div class="stat"><span class="stat-label">처음 읽은 값 일치율</span><span class="stat-value tnum ">93.7%</span><span class="stat-sub tnum">운행에 연결된 127건 중 119건</span></div><div class="stat"><span class="stat-label">고친 비율</span><span class="stat-value tnum ">6.3%</span><span class="stat-sub tnum">127건 중 8건</span></div><div class="stat"><span class="stat-label">판독 시간 가운데 값</span><span class="stat-value tnum ">5.8초</span><span class="stat-sub tnum">150건 · 95번째 9.4초</span><span class="stat-sub tnum">가장 느림 30.0초</span></div><div class="stat"><span class="stat-label">실패율</span><span class="stat-value tnum ">3.3%</span><span class="stat-sub tnum">151건 중 5건</span><span class="stat-sub tnum">실패 2 · 시간 초과 2 · 취소 1</span></div></section>
+        <div class="q-mid">
+          <section class="panel" aria-labelledby="q-entry">
+            <h2 id="q-entry">건당 기록 시간</h2>
+            <div class="entry-pair">
+              <div class="stat"><span class="stat-label">출발 가운데 값</span><span class="stat-value tnum ">41초</span><span class="stat-sub tnum">58건</span><span class="stat-sub tnum">10분 넘는 3건 뺌</span></div>
+              <div class="stat"><span class="stat-label">도착 가운데 값</span><span class="stat-value tnum ">1분 12초</span><span class="stat-sub tnum">61건</span><span class="stat-sub tnum">10분 넘는 4건 뺌</span></div>
+            </div>
+            <p class="field-hint">화면을 연 순간부터 저장을 누른 순간까지입니다. 10분을 넘는 값은 자리를 비운 것으로 보고 뺍니다.</p>
+          </section>
+          <section class="panel" aria-labelledby="q-kind">
+            <h2 id="q-kind">종류별</h2>
+            <table class="kind-table">
+              <thead><tr><th>종류</th><th>호출</th><th>실패</th><th>판독 <span class="nw">안 함</span></th><th>운행에 연결</th><th>처음 값 그대로</th><th>고침</th></tr></thead>
+              <tbody><tr><td>계기판</td><td>134</td><td>4</td><td>5</td><td>113</td><td>106</td><td>7</td></tr><tr><td>영수증</td><td>22</td><td>1</td><td>0</td><td>14</td><td>13</td><td>1</td></tr></tbody>
+            </table>
+            <div class="q-lines"><p><b>화면 종류</b>누적거리 117 · 구간 거리 4 · 주행 가능 거리 2 · 다른 화면 1 · 숫자 없음 1</p><p><b>결과</b>성공 146 · 실패 2 · 시간 초과 2 · 취소 1 · 판독 안 함 5</p><p><b>토큰</b>입력 412,380 · 출력 18,240</p></div>
+          </section>
+        </div>
+        <section class="panel panel-table dash-fill q-calls" aria-labelledby="q-calls">
+          <div class="panel-bar"><h2 id="q-calls">최근 호출</h2></div>
+          <div class="only-mobile-cards q-cards"><ul class="card-list"><li><div class="card-top"><span class="card-title">카니발 12가 3456</span><b class="cell-metric">5.2초</b></div>
+              <span class="card-date">12/19 17:12 · 계기판 · 도착</span>
+              <div class="card-line"><span>읽은 값 32,801 → 최종 32,801</span><span>같음</span></div><span class="card-date">누적거리 · 높음</span></li><li><div class="card-top"><span class="card-title">아반떼 56다 7890</span><b class="cell-metric">6.4초</b></div>
+              <span class="card-date">12/19 16:05 · 계기판 · 도착</span>
+              <div class="card-line"><span>읽은 값 18,460 → 최종 18,380</span><span><span class="t-strong-warn">고침</span></span></div><span class="card-date">누적거리 · 높음</span></li><li><div class="card-top"><span class="card-title">아반떼 56다 7890</span><b class="cell-metric">5.5초</b></div>
+              <span class="card-date">12/19 13:22 · 계기판 · 출발</span>
+              <div class="card-line"><span>읽은 값 18,420 → 최종 18,420</span><span>같음</span></div><span class="card-date">누적거리 · 높음</span></li><li><div class="card-top"><span class="card-title">계기판</span><b class="cell-metric">4.1초</b></div>
+              <span class="card-date">12/19 12:40 · 운행에 연결 안 됨</span>
+              <div class="card-line"><span>읽은 값 실패 → 최종 —</span><span></span></div></li><li><div class="card-top"><span class="card-title">쏘나타 90마 2345</span><b class="cell-metric">7.9초</b></div>
+              <span class="card-date">12/19 08:31 · 계기판 · 출발</span>
+              <div class="card-line"><span>읽은 값 51,846 → 최종 51,846</span><span>같음</span></div><span class="card-date">누적거리 · 보통</span></li><li><div class="card-top"><span class="card-title">계기판</span><b class="cell-metric">6.0초</b></div>
+              <span class="card-date">12/19 08:29 · 운행에 연결 안 됨</span>
+              <div class="card-line"><span>읽은 값 — → 최종 —</span><span></span></div><span class="card-date">구간 거리 · 낮음</span></li><li><div class="card-top"><span class="card-title">레이 45바 6789</span><b class="cell-metric">5.0초</b></div>
+              <span class="card-date">12/18 18:02 · 계기판 · 도착</span>
+              <div class="card-line"><span>읽은 값 63,165 → 최종 63,165</span><span>같음</span></div><span class="card-date">누적거리 · 높음</span></li><li><div class="card-top"><span class="card-title">카니발 12가 3456</span><b class="cell-metric">5.6초</b></div>
+              <span class="card-date">12/18 17:41 · 계기판 · 도착</span>
+              <div class="card-line"><span>읽은 값 32,742 → 최종 32,742</span><span>같음</span></div><span class="card-date">누적거리 · 높음</span></li><li><div class="card-top"><span class="card-title">쏘나타 90마 2345</span><b class="cell-metric">6.1초</b></div>
+              <span class="card-date">12/18 17:12 · 계기판 · 출발</span>
+              <div class="card-line"><span>읽은 값 51,903 → 최종 51,903</span><span>같음</span></div><span class="card-date">누적거리 · 높음</span></li><li><div class="card-top"><span class="card-title">그랜저 78라 1234</span><b class="cell-metric">30.0초</b></div>
+              <span class="card-date">12/18 15:12 · 계기판 · 도착</span>
+              <div class="card-line"><span>읽은 값 시간 초과 → 최종 46,030</span><span><span class="t-strong-warn">직접 입력</span></span></div></li><li><div class="card-top"><span class="card-title">레이 45바 6789</span><b class="cell-metric">6.8초</b></div>
+              <span class="card-date">12/18 13:05 · 영수증</span>
+              <div class="card-line"><span>읽은 값 64,500원 → 최종 64,500원</span><span>같음</span></div><span class="card-date">높음</span></li><li><div class="card-top"><span class="card-title">K5 34나 5678</span><b class="cell-metric">4.8초</b></div>
+              <span class="card-date">12/18 13:01 · 계기판 · 출발</span>
+              <div class="card-line"><span>읽은 값 24,472 → 최종 24,472</span><span>같음</span></div><span class="card-date">누적거리 · 높음</span></li><li><div class="card-top"><span class="card-title">계기판</span><b class="cell-metric">—</b></div>
+              <span class="card-date">12/18 11:20 · 운행에 연결 안 됨</span>
+              <div class="card-line"><span>읽은 값 취소 → 최종 —</span><span></span></div></li><li><div class="card-top"><span class="card-title">레이 45바 6789</span><b class="cell-metric">6.2초</b></div>
+              <span class="card-date">12/18 09:58 · 계기판 · 출발</span>
+              <div class="card-line"><span>읽은 값 — → 최종 63,120</span><span><span class="t-strong-warn">직접 입력</span></span></div><span class="card-date">구간 거리 · 낮음</span></li><li><div class="card-top"><span class="card-title">그랜저 78라 1234</span><b class="cell-metric">5.9초</b></div>
+              <span class="card-date">12/18 08:58 · 계기판 · 출발</span>
+              <div class="card-line"><span>읽은 값 45,950 → 최종 45,950</span><span>같음</span></div><span class="card-date">누적거리 · 높음</span></li><li><div class="card-top"><span class="card-title">그랜저 78라 1234</span><b class="cell-metric">—</b></div>
+              <span class="card-date">12/17 18:12 · 계기판 · 도착</span>
+              <div class="card-line"><span>읽은 값 판독 안 함 → 최종 45,880</span><span><span class="t-strong-warn">직접 입력</span></span></div></li><li><div class="card-top"><span class="card-title">K5 34나 5678</span><b class="cell-metric">5.3초</b></div>
+              <span class="card-date">12/17 08:12 · 계기판 · 출발</span>
+              <div class="card-line"><span>읽은 값 24,310 → 최종 24,310</span><span>같음</span></div><span class="card-date">누적거리 · 높음</span></li><li><div class="card-top"><span class="card-title">아반떼 56다 7890</span><b class="cell-metric">30.0초</b></div>
+              <span class="card-date">12/16 17:40 · 계기판 · 도착</span>
+              <div class="card-line"><span>읽은 값 시간 초과 → 최종 18,420</span><span><span class="t-strong-warn">직접 입력</span></span></div></li><li><div class="card-top"><span class="card-title">카니발 12가 3456</span><b class="cell-metric">5.6초</b></div>
+              <span class="card-date">12/16 13:02 · 계기판 · 출발</span>
+              <div class="card-line"><span>읽은 값 32,275 → 최종 32,275</span><span>같음</span></div><span class="card-date">누적거리 · 높음</span></li><li><div class="card-top"><span class="card-title">싼타페 23라 4455</span><b class="cell-metric">5.7초</b></div>
+              <span class="card-date">12/16 09:02 · 계기판 · 출발</span>
+              <div class="card-line"><span>읽은 값 30,215 → 최종 30,215</span><span>같음</span></div><span class="card-date">누적거리 · 높음</span></li></ul></div>
+          <div class="table-wrap only-desktop-table">
+            <table class="table">
+              <thead><tr><th>시각</th><th>사진</th><th class="num">읽은 값</th><th class="num">최종 값</th><th>일치</th><th>화면 종류</th><th>확신도</th><th class="num">걸린 시간</th></tr></thead>
+              <tbody><tr><td class="tnum">12/19 17:12</td><td><span class="cell-photo"><span class="thumb" aria-hidden="true"></span><span class="cell-two"><span>카니발 12가 3456</span><span class="cell-line">계기판 · 도착</span></span></span></td><td class="num">32,801</td><td class="num">32,801</td><td>같음</td><td>누적거리</td><td>높음</td><td class="num">5.2초</td></tr><tr><td class="tnum">12/19 16:05</td><td><span class="cell-photo"><span class="thumb" aria-hidden="true"></span><span class="cell-two"><span>아반떼 56다 7890</span><span class="cell-line">계기판 · 도착</span></span></span></td><td class="num">18,460</td><td class="num">18,380</td><td><span class="t-strong-warn">고침</span></td><td>누적거리</td><td>높음</td><td class="num">6.4초</td></tr><tr><td class="tnum">12/19 13:22</td><td><span class="cell-photo"><span class="thumb" aria-hidden="true"></span><span class="cell-two"><span>아반떼 56다 7890</span><span class="cell-line">계기판 · 출발</span></span></span></td><td class="num">18,420</td><td class="num">18,420</td><td>같음</td><td>누적거리</td><td>높음</td><td class="num">5.5초</td></tr><tr><td class="tnum">12/19 12:40</td><td><span class="cell-photo"><span class="thumb" aria-hidden="true"></span><span class="cell-two"><span>계기판</span><span class="cell-line">운행에 연결 안 됨</span></span></span></td><td class="num"><span class="k-muted">실패</span></td><td class="num">—</td><td><span class="k-muted">—</span></td><td>—</td><td>—</td><td class="num">4.1초</td></tr><tr><td class="tnum">12/19 08:31</td><td><span class="cell-photo"><span class="thumb" aria-hidden="true"></span><span class="cell-two"><span>쏘나타 90마 2345</span><span class="cell-line">계기판 · 출발</span></span></span></td><td class="num">51,846</td><td class="num">51,846</td><td>같음</td><td>누적거리</td><td>보통</td><td class="num">7.9초</td></tr><tr><td class="tnum">12/19 08:29</td><td><span class="cell-photo"><span class="thumb" aria-hidden="true"></span><span class="cell-two"><span>계기판</span><span class="cell-line">운행에 연결 안 됨</span></span></span></td><td class="num">—</td><td class="num">—</td><td><span class="k-muted">—</span></td><td>구간 거리</td><td>낮음</td><td class="num">6.0초</td></tr><tr><td class="tnum">12/18 18:02</td><td><span class="cell-photo"><span class="thumb" aria-hidden="true"></span><span class="cell-two"><span>레이 45바 6789</span><span class="cell-line">계기판 · 도착</span></span></span></td><td class="num">63,165</td><td class="num">63,165</td><td>같음</td><td>누적거리</td><td>높음</td><td class="num">5.0초</td></tr><tr><td class="tnum">12/18 17:41</td><td><span class="cell-photo"><span class="thumb" aria-hidden="true"></span><span class="cell-two"><span>카니발 12가 3456</span><span class="cell-line">계기판 · 도착</span></span></span></td><td class="num">32,742</td><td class="num">32,742</td><td>같음</td><td>누적거리</td><td>높음</td><td class="num">5.6초</td></tr><tr><td class="tnum">12/18 17:12</td><td><span class="cell-photo"><span class="thumb" aria-hidden="true"></span><span class="cell-two"><span>쏘나타 90마 2345</span><span class="cell-line">계기판 · 출발</span></span></span></td><td class="num">51,903</td><td class="num">51,903</td><td>같음</td><td>누적거리</td><td>높음</td><td class="num">6.1초</td></tr><tr><td class="tnum">12/18 15:12</td><td><span class="cell-photo"><span class="thumb" aria-hidden="true"></span><span class="cell-two"><span>그랜저 78라 1234</span><span class="cell-line">계기판 · 도착</span></span></span></td><td class="num"><span class="k-muted">시간 초과</span></td><td class="num">46,030</td><td><span class="t-strong-warn">직접 입력</span></td><td>—</td><td>—</td><td class="num">30.0초</td></tr><tr><td class="tnum">12/18 13:05</td><td><span class="cell-photo"><span class="thumb" aria-hidden="true"></span><span class="cell-two"><span>레이 45바 6789</span><span class="cell-line">영수증</span></span></span></td><td class="num">64,500원</td><td class="num">64,500원</td><td>같음</td><td>—</td><td>높음</td><td class="num">6.8초</td></tr><tr><td class="tnum">12/18 13:01</td><td><span class="cell-photo"><span class="thumb" aria-hidden="true"></span><span class="cell-two"><span>K5 34나 5678</span><span class="cell-line">계기판 · 출발</span></span></span></td><td class="num">24,472</td><td class="num">24,472</td><td>같음</td><td>누적거리</td><td>높음</td><td class="num">4.8초</td></tr><tr><td class="tnum">12/18 11:20</td><td><span class="cell-photo"><span class="thumb" aria-hidden="true"></span><span class="cell-two"><span>계기판</span><span class="cell-line">운행에 연결 안 됨</span></span></span></td><td class="num"><span class="k-muted">취소</span></td><td class="num">—</td><td><span class="k-muted">—</span></td><td>—</td><td>—</td><td class="num">—</td></tr><tr><td class="tnum">12/18 09:58</td><td><span class="cell-photo"><span class="thumb" aria-hidden="true"></span><span class="cell-two"><span>레이 45바 6789</span><span class="cell-line">계기판 · 출발</span></span></span></td><td class="num">—</td><td class="num">63,120</td><td><span class="t-strong-warn">직접 입력</span></td><td>구간 거리</td><td>낮음</td><td class="num">6.2초</td></tr><tr><td class="tnum">12/18 08:58</td><td><span class="cell-photo"><span class="thumb" aria-hidden="true"></span><span class="cell-two"><span>그랜저 78라 1234</span><span class="cell-line">계기판 · 출발</span></span></span></td><td class="num">45,950</td><td class="num">45,950</td><td>같음</td><td>누적거리</td><td>높음</td><td class="num">5.9초</td></tr><tr><td class="tnum">12/17 18:12</td><td><span class="cell-photo"><span class="thumb" aria-hidden="true"></span><span class="cell-two"><span>그랜저 78라 1234</span><span class="cell-line">계기판 · 도착</span></span></span></td><td class="num"><span class="k-muted">판독 안 함</span></td><td class="num">45,880</td><td><span class="t-strong-warn">직접 입력</span></td><td>—</td><td>—</td><td class="num">—</td></tr><tr><td class="tnum">12/17 08:12</td><td><span class="cell-photo"><span class="thumb" aria-hidden="true"></span><span class="cell-two"><span>K5 34나 5678</span><span class="cell-line">계기판 · 출발</span></span></span></td><td class="num">24,310</td><td class="num">24,310</td><td>같음</td><td>누적거리</td><td>높음</td><td class="num">5.3초</td></tr><tr><td class="tnum">12/16 17:40</td><td><span class="cell-photo"><span class="thumb" aria-hidden="true"></span><span class="cell-two"><span>아반떼 56다 7890</span><span class="cell-line">계기판 · 도착</span></span></span></td><td class="num"><span class="k-muted">시간 초과</span></td><td class="num">18,420</td><td><span class="t-strong-warn">직접 입력</span></td><td>—</td><td>—</td><td class="num">30.0초</td></tr><tr><td class="tnum">12/16 13:02</td><td><span class="cell-photo"><span class="thumb" aria-hidden="true"></span><span class="cell-two"><span>카니발 12가 3456</span><span class="cell-line">계기판 · 출발</span></span></span></td><td class="num">32,275</td><td class="num">32,275</td><td>같음</td><td>누적거리</td><td>높음</td><td class="num">5.6초</td></tr><tr><td class="tnum">12/16 09:02</td><td><span class="cell-photo"><span class="thumb" aria-hidden="true"></span><span class="cell-two"><span>싼타페 23라 4455</span><span class="cell-line">계기판 · 출발</span></span></span></td><td class="num">30,215</td><td class="num">30,215</td><td>같음</td><td>누적거리</td><td>높음</td><td class="num">5.7초</td></tr></tbody>
+            </table>
+          </div>
+        </section>
+      </main>
+    </div>
+    <div class="backdrop">
+      <div class="modal modal-call" role="dialog" aria-modal="true" aria-labelledby="m-call">
+        <div class="modal-head"><h2 id="m-call">계기판 판독 · 12/19 16:05</h2><button type="button" class="icon-btn" aria-label="닫기"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round" /></svg></button></div>
+        <div class="modal-body">
+          <div class="call-grid">
+            <div class="photo has-odo-box">
+              <div class="photo-ph has-box" role="img" aria-label="도착 계기판 사진"><span>도착 계기판 사진</span><span class="t-control tnum">18,460km</span><span class="odo-box" style="left:54%;top:72%;width:34%;height:11%"><span class="odo-box-label">18,460km</span></span></div>
+            </div>
+            <dl class="call-kv">
+              <div><dt>읽은 값</dt><dd class="call-value tnum">18,460km</dd></div>
+              <div><dt>최종 값</dt><dd><span class="call-value tnum">18,380km</span> · <span class="t-strong-warn">고침</span></dd></div>
+              <div><dt>걸린 시간</dt><dd>6.4초 · 성공</dd></div>
+              <div><dt>화면 종류</dt><dd>누적거리 · 확신도 높음</dd></div>
+              <div><dt>운행</dt><dd>아반떼 56다 7890 · 정민준 · 12/19 13:20 출발 · 도착 사진</dd></div>
+              <div><dt>시각</dt><dd>2026-12-19 16:05:12</dd></div>
+              <div><dt>모델</dt><dd>anthropic · claude-sonnet-5-5</dd></div>
+              <div><dt>지시문 판</dt><dd>b52e8d14</dd></div>
+            </dl>
+          </div>
+        </div>
+        <div class="modal-actions"><button type="button" class="btn btn-secondary">닫기</button></div>
+      </div>
+    </div>
+  </body>
+</html>

@@ -1,0 +1,1144 @@
+/* 직원 모바일 화면(홈·차 선택·출발·운행 중·도착 단계·미입력 기록·로그인).
+   기준: mockups/work-site-m/m.css. 앱 전역 클래스(.btn .panel .input …)와 겹치지 않게 dm- 접두사만 쓴다.
+   색·모서리·그림자는 tokens.css 변수만. */
+
+.mobile.drv.dm {
+  padding: 0 20px 24px;
+  font: 400 16px/24px var(--font);
+  color: var(--text-body);
+}
+.mobile.drv.dm.dm-has-bar {
+  padding-bottom: calc(76px + 24px + env(safe-area-inset-bottom));
+}
+.mobile.drv.dm.dm-has-bar2 {
+  padding-bottom: calc(76px + 24px + env(safe-area-inset-bottom));
+}
+@media (max-width: 639px) {
+  .mobile.drv.dm.has-tabs {
+    padding-bottom: calc(64px + 24px + env(safe-area-inset-bottom));
+  }
+}
+.dm .num,
+.dm-num {
+  font-variant-numeric: tabular-nums;
+}
+.dm button {
+  font-family: var(--font);
+  cursor: pointer;
+}
+.dm button:disabled {
+  cursor: default;
+}
+
+/* 머리: 홈(이름 팀 [나가기]) */
+.dm-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: 56px;
+}
+.dm-who {
+  min-width: 0;
+}
+/* 640px 이상은 상단 메뉴(640~1023) 또는 왼쪽 메뉴(1024~)에 이름·로그아웃이 있다 */
+@media (min-width: 640px) {
+  .dm-top {
+    display: none;
+  }
+}
+.dm-who b {
+  font: 600 20px/28px var(--font);
+  color: var(--text-title);
+  letter-spacing: -0.02em;
+}
+.dm-who span {
+  margin-left: 4px;
+  color: var(--text-muted);
+}
+
+/* 머리: 작업 화면(뒤로/닫기 + 제목 + 단계 번호) */
+.dm-appbar {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  height: 56px;
+  margin: 0 -8px 0 -12px;
+}
+.dm-appbar h1 {
+  min-width: 0;
+  font: 600 18px/26px var(--font);
+  color: var(--text-title);
+}
+.dm-appbar .dm-step-no {
+  margin-left: auto;
+  padding-right: 8px;
+  font: 500 15px/22px var(--font);
+  color: var(--text-muted);
+  font-variant-numeric: tabular-nums;
+}
+.dm-icon-btn {
+  display: inline-grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  flex: none;
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius-control);
+  background: transparent;
+  color: var(--text-title);
+}
+.dm-icon-btn:active {
+  background: var(--blue-100);
+}
+@media (hover: hover) {
+  .dm-icon-btn:hover {
+    background: var(--blue-100);
+  }
+}
+.dm-icon-btn.muted {
+  color: var(--text-muted);
+}
+
+/* 버튼 */
+.dm-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 52px;
+  padding: 0 20px;
+  border: 0;
+  border-radius: var(--radius-control);
+  font: 600 16px/24px var(--font);
+  text-align: center;
+  text-decoration: none;
+}
+.dm-btn-block {
+  display: flex;
+  width: 100%;
+}
+.dm-btn-primary {
+  background: var(--brand);
+  color: var(--white);
+}
+@media (hover: hover) {
+  .dm-btn-primary:hover:not(:disabled) {
+    background: var(--brand-hover);
+  }
+}
+.dm-btn-primary:disabled {
+  background: var(--blue-100);
+  color: var(--text-muted);
+}
+.dm-btn-sec {
+  background: var(--blue-100);
+  color: var(--text-title);
+}
+.dm-btn-sec:disabled {
+  color: var(--text-muted);
+}
+.dm-btn-sm {
+  min-height: 44px;
+  padding: 0 14px;
+  font: 650 14px/20px var(--font);
+}
+.dm-btn-text {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 44px;
+  padding: 0 8px;
+  border: 0;
+  border-radius: var(--radius-control);
+  background: transparent;
+  color: var(--brand);
+  font: 600 15px/20px var(--font);
+  text-decoration: none;
+}
+.dm-btn-text.muted {
+  color: var(--text-muted);
+  font-weight: 500;
+}
+.dm-btn-text:active {
+  background: var(--blue-100);
+}
+@media (hover: hover) {
+  .dm-btn-text:hover {
+    background: var(--blue-100);
+  }
+}
+.dm-center {
+  display: flex;
+  justify-content: center;
+  margin-top: 16px;
+}
+
+/* 아래 고정: 작업 화면의 주요 버튼 */
+.dm-bar {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 5;
+  padding: 12px 20px calc(12px + env(safe-area-inset-bottom));
+  background: var(--page-bg);
+  border-top: 1px solid var(--line);
+}
+.dm-bar-inner {
+  display: flex;
+  gap: 12px;
+  max-width: 600px;
+  margin: 0 auto;
+}
+.dm-bar-inner > .dm-btn {
+  flex: 1;
+  padding: 0 12px;
+}
+.dm-bar-inner.two > .dm-btn-sec {
+  flex: 1;
+}
+.dm-bar-inner.two > .dm-btn-primary {
+  flex: 2;
+}
+.dm-bar-inner.even > .dm-btn {
+  flex: 1;
+}
+.dm-bar-note {
+  max-width: 600px;
+  margin: 0 auto 8px;
+  font: 500 14px/20px var(--font);
+  color: var(--danger-fg);
+}
+
+/* 구역 */
+.dm-sec {
+  margin-top: 24px;
+}
+.dm-sec-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: 44px;
+  margin-bottom: 4px;
+}
+.dm-sec-head h2 {
+  font: 600 18px/26px var(--font);
+  color: var(--text-title);
+}
+.dm-group-k {
+  margin: 20px 0 8px;
+  font: 600 15px/22px var(--font);
+  color: var(--text-muted);
+}
+
+/* 패널: 옅은 면 + 1px 선, 그림자 없음 */
+.dm-panel {
+  overflow: hidden;
+  background: var(--surface-soft);
+  border: 1px solid var(--blue-200);
+  border-radius: var(--radius-card);
+}
+.dm-card {
+  padding: 20px;
+}
+
+/* 목록 줄 */
+.dm-li {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  min-height: 56px;
+  padding: 12px 16px;
+  border: 0;
+  background: transparent;
+  color: var(--text-body);
+  text-align: left;
+  text-decoration: none;
+}
+@media (hover: hover) {
+  button.dm-li:hover,
+  a.dm-li:hover {
+    background: var(--table-hover);
+  }
+}
+button.dm-li:active,
+a.dm-li:active {
+  background: var(--table-hover);
+}
+.dm-li + .dm-li {
+  border-top: 1px solid var(--line);
+}
+.dm-li-main {
+  flex: 1;
+  min-width: 0;
+}
+.dm-l1 {
+  font: 600 16px/24px var(--font);
+  color: var(--text-title);
+}
+.dm-l2 {
+  font: 400 14px/20px var(--font);
+  color: var(--text-body);
+}
+.dm-l3 {
+  font: 400 14px/20px var(--font);
+  color: var(--text-muted);
+}
+.dm-todo {
+  font: 500 14px/20px var(--font);
+  color: var(--warning-fg);
+}
+.dm-why {
+  font: 500 13px/18px var(--font);
+  color: var(--text-muted);
+}
+.dm-chev {
+  flex: none;
+  color: var(--text-muted);
+}
+.dm-li.sel {
+  background: var(--table-selected);
+}
+.dm-li.off {
+  cursor: default;
+}
+.dm-li.off .dm-l1,
+.dm-li.off .dm-car,
+.dm-li.off .dm-plate {
+  color: var(--text-muted);
+}
+.dm-li.off .car-img {
+  opacity: 0.5;
+}
+.dm-li-val {
+  flex: none;
+  font: 600 15px/20px var(--font);
+  color: var(--brand);
+}
+
+/* 차량 낱말: 차종 강조 + 번호 보조 */
+.dm-car {
+  color: var(--text-title);
+}
+.dm-car b {
+  font-weight: 600;
+}
+.dm-plate {
+  margin-left: 2px;
+  color: var(--text-muted);
+  font-weight: 400;
+  font-size: 14px;
+  font-variant-numeric: tabular-nums;
+}
+
+.dm-li .car-img {
+  align-self: center;
+}
+
+/* 차 머리: 그림 + 차종(굵게) + 번호 */
+.dm-car-head {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+}
+.dm-car-head .dm-name {
+  min-width: 0;
+  font: 600 18px/26px var(--font);
+  color: var(--text-title);
+}
+.dm-car-head .dm-name .dm-plate {
+  display: block;
+  margin: 0;
+  font-size: 15px;
+  line-height: 22px;
+}
+.dm-car-head .dm-side-link {
+  margin-left: auto;
+  flex: none;
+}
+
+/* 홈 맨 위 큰 문장 */
+.dm-lead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin: 8px 0 16px;
+}
+.dm-lead h1 {
+  min-width: 0;
+  font: 600 24px/32px var(--font);
+  color: var(--text-title);
+  letter-spacing: -0.02em;
+  word-break: keep-all;
+  overflow-wrap: break-word;
+  text-wrap: pretty;
+}
+.dm-lead h1 em {
+  font-style: normal;
+  color: var(--brand);
+}
+/* 장소 이름 같은 한 덩어리: 통째로 다음 줄로 넘기고, 한 줄보다 길 때만 안에서 바꾼다 */
+.dm-keep {
+  display: inline-block;
+  max-width: 100%;
+}
+.dm-mascot {
+  flex: none;
+  width: 64px;
+  height: 64px;
+  object-fit: contain;
+}
+
+/* 운행 카드(홈·운행 중) */
+.dm-trip-card {
+  padding: 20px;
+}
+.dm-facts {
+  display: flex;
+  margin-top: 16px;
+  padding-top: 12px;
+  border-top: 1px solid var(--line);
+}
+.dm-facts > div {
+  flex: 1;
+  min-width: 0;
+}
+.dm-facts > div + div {
+  padding-left: 16px;
+  border-left: 1px solid var(--line);
+}
+.dm-fact-k {
+  font: 400 14px/20px var(--font);
+  color: var(--text-muted);
+}
+.dm-fact-v {
+  font: 600 18px/26px var(--font);
+  color: var(--text-title);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.dm-trip-card .dm-card-note {
+  margin-top: 8px;
+}
+.dm-trip-card .dm-btn-block {
+  margin-top: 16px;
+}
+
+/* 동그라미 아이콘 */
+.dm-ic-circle {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: var(--blue-100);
+  color: var(--brand);
+}
+.dm-ic-circle.warn {
+  background: var(--warning-bg);
+  color: var(--warning-fg);
+}
+.dm-ic-circle.ok {
+  background: var(--success-bg);
+  color: var(--success-fg);
+}
+.dm-ic-circle.xl {
+  width: 72px;
+  height: 72px;
+}
+.dm-count {
+  flex: none;
+  min-width: 28px;
+  height: 28px;
+  padding: 0 8px;
+  border-radius: var(--radius-pill);
+  background: var(--brand);
+  color: var(--white);
+  font: 650 14px/28px var(--font);
+  text-align: center;
+}
+
+/* 라디오 */
+.dm-radio {
+  flex: none;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  border: 2px solid var(--blue-300);
+  background: var(--white);
+}
+.dm-radio.on {
+  border: 7px solid var(--brand);
+}
+
+/* 탭 묶음 [직원 | 관리자], [일반업무 | 출퇴근], [법인카드 | 개인카드] */
+.dm-seg {
+  display: flex;
+  gap: 4px;
+  padding: 3px;
+  background: var(--surface-soft);
+  border: 1px solid var(--blue-200);
+  border-radius: var(--radius-control);
+}
+.dm-seg button {
+  flex: 1;
+  min-height: 44px;
+  border: 0;
+  border-radius: var(--radius-tab);
+  background: transparent;
+  color: var(--text-body);
+  font: 650 14px/20px var(--font);
+}
+.dm-seg button[aria-checked='true'] {
+  background: var(--brand);
+  color: var(--white);
+}
+
+/* 입력 */
+.dm-field + .dm-field,
+.dm-field + .dm-help + .dm-field {
+  margin-top: 16px;
+}
+.dm-field > label,
+.dm-field > .dm-label {
+  display: block;
+  margin-bottom: 8px;
+  font: 500 15px/22px var(--font);
+  color: var(--text-body);
+}
+.dm-input-wrap {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  min-height: 48px;
+  padding: 0 16px;
+  border: 1px solid var(--input-border);
+  border-radius: var(--radius-control);
+  background: var(--input-bg);
+  color: var(--text-title);
+}
+.dm-input-wrap:focus-within {
+  border-color: var(--accent);
+  box-shadow: var(--focus-ring);
+}
+.dm-input-wrap input,
+.dm-input-wrap select {
+  flex: 1;
+  min-width: 0;
+  height: 46px;
+  padding: 0;
+  border: 0;
+  outline: none;
+  background: transparent;
+  color: var(--text-title);
+  font: 400 16px/24px var(--font);
+}
+.dm-input-wrap input::placeholder {
+  color: var(--text-muted);
+}
+.dm-input-wrap .dm-unit {
+  flex: none;
+  color: var(--text-muted);
+}
+.dm-input-wrap .dm-ic {
+  flex: none;
+  color: var(--text-muted);
+}
+.dm-input-wrap[aria-disabled='true'] {
+  color: var(--text-muted);
+}
+.dm-field-error {
+  margin-top: 4px;
+  font: 500 14px/20px var(--font);
+  color: var(--danger-fg);
+}
+.dm-via {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+.dm-via .dm-input-wrap {
+  flex: 1;
+}
+.dm-add-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 44px;
+  padding: 0 8px;
+  margin-left: -8px;
+  border: 0;
+  border-radius: var(--radius-control);
+  background: transparent;
+  color: var(--brand);
+  font: 600 15px/20px var(--font);
+}
+.dm-add-link:hover {
+  background: var(--blue-100);
+}
+
+/* 계기판 사진(4:3) */
+.dm-photo {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius-control);
+  background: var(--text-title);
+  color: var(--blue-200);
+  font: 500 15px/22px var(--font);
+  overflow: hidden;
+}
+.dm-photo img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.dm-photo .dm-rot {
+  position: absolute;
+  top: 6px;
+  right: 6px;
+  color: var(--white);
+  background: var(--modal-backdrop);
+}
+.dm-photo .dm-rot:active,
+.dm-photo .dm-rot:hover {
+  background: var(--modal-backdrop);
+}
+.dm-photo.empty {
+  align-content: center;
+  gap: 8px;
+  background: var(--surface-soft);
+  border: 1px solid var(--blue-200);
+  color: var(--brand);
+  text-align: center;
+}
+.dm-photo.empty b {
+  font: 600 16px/24px var(--font);
+}
+.dm-photo-label {
+  margin: 4px 0 8px;
+  font: 500 15px/22px var(--font);
+  color: var(--text-muted);
+}
+
+/* 읽은 값 */
+.dm-reading {
+  margin-top: 16px;
+}
+.dm-reading .dm-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+.dm-big {
+  font: 600 40px/48px var(--font);
+  color: var(--text-title);
+  letter-spacing: -0.02em;
+  font-variant-numeric: tabular-nums;
+}
+.dm-big small {
+  margin-left: 4px;
+  font: 600 20px/28px var(--font);
+  color: var(--text-muted);
+}
+.dm-big.wait {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font: 600 20px/48px var(--font);
+  color: var(--text-muted);
+}
+.dm-odo-input {
+  flex: 1;
+  min-width: 0;
+}
+.dm-odo-input input {
+  font: 600 28px/36px var(--font);
+  height: 56px;
+}
+.dm-help {
+  margin-top: 4px;
+  font: 400 14px/20px var(--font);
+  color: var(--text-muted);
+}
+.dm-help.warn {
+  color: var(--warning-fg);
+}
+.dm-help.err {
+  color: var(--danger-fg);
+}
+.dm-help b {
+  font-weight: 600;
+}
+
+/* 띠(오류·안내) */
+.dm-band {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 8px 0;
+  padding: 12px 16px;
+  border-radius: var(--radius-control);
+  font: 500 14px/20px var(--font);
+}
+.dm-band > span {
+  flex: 1;
+  min-width: 0;
+}
+.dm-band.danger {
+  background: var(--danger-bg);
+  color: var(--danger-fg);
+}
+.dm-band.warning {
+  background: var(--warning-bg);
+  color: var(--warning-fg);
+}
+.dm-band.info {
+  background: var(--info-bg);
+  color: var(--info-fg);
+}
+
+/* 아래에서 올라오는 시트 */
+.dm-dim {
+  position: fixed;
+  inset: 0;
+  z-index: 20;
+  background: var(--modal-backdrop);
+}
+.dm-sheet {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 21;
+  max-width: 640px;
+  margin: 0 auto;
+  padding: 8px 20px calc(20px + env(safe-area-inset-bottom));
+  background: var(--modal-bg);
+  border-radius: var(--radius-card) var(--radius-card) 0 0;
+  box-shadow: var(--modal-shadow);
+}
+.dm-sheet .dm-grip {
+  width: 36px;
+  height: 4px;
+  margin: 0 auto 12px;
+  border-radius: var(--radius-pill);
+  background: var(--blue-200);
+}
+.dm-sheet h2 {
+  font: 600 20px/28px var(--font);
+  color: var(--text-title);
+}
+.dm-sheet .dm-body {
+  margin-top: 8px;
+  color: var(--text-body);
+}
+.dm-sheet .dm-acts {
+  display: flex;
+  gap: 12px;
+  margin-top: 20px;
+}
+.dm-sheet .dm-acts .dm-btn {
+  flex: 1;
+  padding: 0 12px;
+}
+.dm-sheet .dm-stack {
+  display: grid;
+  gap: 12px;
+  margin-top: 20px;
+}
+
+/* 단계 표시 */
+.dm-steps {
+  display: flex;
+  gap: 4px;
+  margin: 0 0 20px;
+}
+.dm-steps i {
+  flex: 1;
+  height: 4px;
+  border-radius: var(--radius-pill);
+  background: var(--blue-200);
+}
+.dm-steps i.on {
+  background: var(--brand);
+}
+.dm-q {
+  font: 600 22px/30px var(--font);
+  color: var(--text-title);
+  letter-spacing: -0.02em;
+  word-break: keep-all;
+}
+.dm-q-sub {
+  margin-top: 4px;
+  color: var(--text-muted);
+  font: 400 15px/22px var(--font);
+}
+.dm-q-center {
+  display: grid;
+  justify-items: center;
+  gap: 16px;
+  margin-top: 64px;
+  text-align: center;
+}
+.dm-q-pre {
+  font: 400 15px/22px var(--font);
+  color: var(--text-muted);
+}
+
+/* 요약 표(이름 | 값) */
+.dm-sum-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  min-height: 48px;
+  padding: 0 16px;
+}
+.dm-sum-row + .dm-sum-row {
+  border-top: 1px solid var(--line);
+}
+.dm-sum-row .k {
+  flex: none;
+  color: var(--text-muted);
+  font: 400 15px/22px var(--font);
+}
+.dm-sum-row .v {
+  min-width: 0;
+  color: var(--text-title);
+  font: 500 16px/24px var(--font);
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
+}
+.dm-sum-row .v b {
+  font-weight: 600;
+}
+.dm-sum-row .v.warn {
+  color: var(--warning-fg);
+}
+.dm-calc {
+  margin-left: 6px;
+  font: 400 13px/18px var(--font);
+  color: var(--text-muted);
+}
+
+/* 접어 둔 요약(미입력 기록) */
+.dm-fold {
+  padding: 16px;
+}
+.dm-fold .rows {
+  margin-top: 12px;
+  padding-top: 8px;
+  border-top: 1px solid var(--line);
+}
+.dm-fold .r {
+  display: flex;
+  gap: 12px;
+  font: 400 15px/26px var(--font);
+}
+.dm-fold .r .k {
+  flex: none;
+  width: 72px;
+  color: var(--text-muted);
+}
+.dm-fold .r .v {
+  min-width: 0;
+  color: var(--text-title);
+  font-variant-numeric: tabular-nums;
+}
+.dm-fold .dm-btn-text {
+  margin: 4px 0 -8px -8px;
+}
+.dm-fields {
+  margin-top: 20px;
+}
+
+/* 한 건 수정: 담당자 요청 문구 + 계기판 사진 다시 올리기 */
+.dm-req {
+  margin-top: 8px;
+  padding: 16px;
+  background: var(--warning-bg);
+  border-color: var(--warning-bg);
+}
+.dm-req-k {
+  font: 500 13px/18px var(--font);
+  color: var(--warning-fg);
+}
+.dm-req-v {
+  margin-top: 4px;
+  font: 600 16px/24px var(--font);
+  color: var(--text-title);
+  overflow-wrap: anywhere;
+}
+.dm-rephoto {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 16px 0 24px;
+}
+.dm-rephoto img {
+  flex: none;
+  width: 64px;
+  height: 48px;
+  object-fit: cover;
+  border-radius: var(--radius-control);
+  border: 1px solid var(--line);
+}
+.dm-rephoto-main {
+  flex: 1;
+  min-width: 0;
+}
+.dm-rephoto-k {
+  font: 400 14px/20px var(--font);
+  color: var(--text-muted);
+}
+.dm-rephoto-main .dm-help {
+  margin-top: 0;
+}
+.dm-rephoto .dm-btn {
+  flex: none;
+}
+
+/* 영수증 한 장 확인 */
+.dm-rcp-one {
+  display: flex;
+  gap: 16px;
+  margin-top: 16px;
+}
+.dm-rcp-photo {
+  flex: none;
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 120px;
+  height: 160px;
+  border-radius: var(--radius-control);
+  background: var(--text-title);
+  color: var(--blue-200);
+  font: 500 14px/20px var(--font);
+  overflow: hidden;
+}
+.dm-rcp-photo img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.dm-rcp-one .dm-rcp-fields {
+  flex: 1;
+  min-width: 0;
+}
+.dm-rcp-one .dm-field + .dm-field {
+  margin-top: 12px;
+}
+.dm-rcp-card {
+  margin-top: 16px;
+}
+
+/* 로그인 */
+.dm-app-name {
+  padding: 32px 0 20px;
+  font: 600 24px/32px var(--font);
+  color: var(--text-title);
+}
+.dm-team {
+  margin: 20px 0 8px;
+  font: 600 14px/20px var(--font);
+  color: var(--text-muted);
+}
+.dm-team-name {
+  font: 500 17px/24px var(--font);
+  color: var(--text-title);
+}
+.dm-login-search {
+  margin-top: 12px;
+}
+.dm-empty {
+  margin-top: 24px;
+  color: var(--text-muted);
+  text-align: center;
+}
+
+/* 불러오는 중 */
+.dm-loading {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 16px;
+  color: var(--text-muted);
+}
+.dm-spin {
+  width: 18px;
+  height: 18px;
+  flex: none;
+  border: 2px solid var(--blue-200);
+  border-top-color: var(--brand);
+  border-radius: 50%;
+  animation: dm-spin 0.8s linear infinite;
+}
+@keyframes dm-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .dm-spin {
+    animation-duration: 2s;
+  }
+}
+
+/* 640px 이상: 아래 고정 버튼을 내용 끝으로(ui-conventions 4장), 목업 폭 유지 */
+@media (min-width: 640px) {
+  .mobile.drv.dm {
+    max-width: 600px;
+  }
+  .mobile.drv.dm.dm-has-bar,
+  .mobile.drv.dm.dm-has-bar2 {
+    padding-bottom: 48px;
+  }
+  .dm-bar {
+    position: static;
+    margin-top: 24px;
+    padding: 0;
+    border: 0;
+    background: transparent;
+  }
+  .dm-appbar {
+    margin-top: 8px;
+  }
+}
+
+/* 홈 운행 카드의 차 머리(운행 중 화면으로) */
+.dm-car-link {
+  display: block;
+  margin: -4px;
+  padding: 4px;
+  border-radius: var(--radius-control);
+  color: inherit;
+  text-decoration: none;
+}
+.dm-car-link:hover {
+  background: var(--table-hover);
+}
+
+/* 선택 상자 모양(프로젝트) */
+.dm-select {
+  justify-content: space-between;
+  min-height: 48px;
+  text-align: left;
+  font: 400 16px/24px var(--font);
+}
+.dm-select-v {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.dm-select-v.ph {
+  color: var(--text-muted);
+}
+.dm-sheet-list {
+  max-height: 50dvh;
+  margin-top: 12px;
+  overflow-y: auto;
+}
+
+/* 좁은 휴대폰(360): 운행 카드 두 칸 날짜가 가운데 선에 닿지 않게 */
+@media (max-width: 374px) {
+  .dm-fact-v {
+    font-size: 15px;
+    line-height: 22px;
+  }
+  .dm-facts > div + div {
+    padding-left: 12px;
+  }
+  .dm-trip-card {
+    padding: 16px;
+  }
+}
+.dm-nowrap {
+  white-space: nowrap;
+}
+.dm-input-wrap input:focus,
+.dm-input-wrap input:focus-visible {
+  outline: none;
+  box-shadow: none;
+}
+.dm-input-wrap input {
+  appearance: none;
+  border-radius: 0;
+  box-shadow: none;
+}
+
+/* 날짜 + 시각 한 줄(도착 일시, 운행 기록 추가) */
+.dm-daytime-row {
+  display: flex;
+  gap: 8px;
+}
+.dm-daytime-row .dm-input-wrap {
+  flex: 1;
+  min-width: 0;
+}
+.dm-daytime-row .dm-daytime-time {
+  flex: 0 0 104px;
+}
+.dm-daytime-row input {
+  font-variant-numeric: tabular-nums;
+}
+.dm-daytime.is-warn .dm-input-wrap {
+  border-color: var(--warning-fg);
+  background: var(--warning-bg);
+}
+.dm-daytime.is-err .dm-input-wrap {
+  border-color: var(--danger-fg);
+}
+/* 사진 없이 입력 '기타' 한 줄 */
+.dm-reason-etc {
+  margin-top: 8px;
+}
+/* 담당자 요청 문구는 줄을 지킨다 */
+.dm-req-v {
+  white-space: pre-line;
+}
+.dm-daytime-row .date-input-wrap.dm-daytime-day {
+  flex: 1;
+  min-width: 0;
+}
+.dm-daytime-row .date-input-wrap.dm-daytime-day {
+  display: flex;
+}
+.dm-daytime-day .date-input-field {
+  width: 100%;
+  height: 48px;
+  font-size: 16px;
+  min-height: 48px;
+  border-radius: var(--radius-control);
+}
+.dm-daytime.is-warn .date-input-field {
+  border-color: var(--warning-fg);
+  background: var(--warning-bg);
+}
+
+/* 프로젝트 시트: 최근에 쓴 것 · 전체 묶음 */
+.dm-proj-list > .dm-group-k:first-child {
+  margin-top: 4px;
+}

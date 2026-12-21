@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>사용자·차량 선택</title>
+    <link rel="stylesheet" href="../../web/node_modules/pretendard/dist/web/variable/pretendardvariable-dynamic-subset.css" />
+    <link rel="stylesheet" href="../../web/src/styles/tokens.css" />
+    <link rel="stylesheet" href="../../web/src/styles/base.css" />
+    <link rel="stylesheet" href="../../web/src/styles/components.css" />
+    <link rel="stylesheet" href="../_kit/mock.css" />
+    <link rel="stylesheet" href="screen.css" />
+  </head>
+  <body>
+    <main class="mobile bar-one">
+      <header class="appbar">
+        <button type="button" class="appbar-back" aria-label="뒤로"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M15 5l-7 7 7 7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" /></svg></button>
+        <h1>출발 기록</h1>
+      </header>
+      <ol class="steps" aria-label="3단계 중 1단계">
+        <li aria-current="step">차량 선택</li><li>출발 기록</li><li>도착 기록</li>
+      </ol>
+      <div class="stack">
+        <section class="panel stack-md" aria-labelledby="s-user">
+          <div class="row-between">
+            <h2 class="panel-title" id="s-user">사용자</h2>
+          </div>
+          <div class="user-picked">
+            <span class="choice-body"><span class="choice-title">김하늘</span><span class="choice-sub">영업1팀</span></span>
+            <button type="button" class="btn btn-secondary btn-sm">변경</button>
+          </div>
+        </section>
+        <section class="panel stack-md" aria-labelledby="s-car">
+          <h2 class="panel-title" id="s-car">차량</h2>
+          <div class="tabs tabs-block" role="tablist" aria-label="차량 구분">
+            <button type="button" role="tab" aria-selected="true">법인차량</button>
+            <button type="button" role="tab" aria-selected="false">개인차량</button>
+          </div>
+          <ul class="choice-list">
+            <li><button type="button" class="choice choice-car" aria-pressed="true">
+              <span class="vehicle-row"><img class="car-thumb" src="../../web/public/cars/carnival.jpg" alt="" /><span class="choice-body"><span class="vehicle-model">카니발</span><span class="vehicle-plate">12가 3456</span></span></span><svg class="choice-check" width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" /></svg>
+            </button></li>
+            <li><button type="button" class="choice choice-car" aria-pressed="false">
+              <span class="vehicle-row"><img class="car-thumb" src="../../web/public/cars/k5.jpg" alt="" /><span class="choice-body"><span class="vehicle-model">K5</span><span class="vehicle-plate">56다 7890</span></span></span>
+            </button></li>
+            <li><button type="button" class="choice choice-car" aria-pressed="false" disabled aria-describedby="why-avante">
+              <span class="vehicle-row"><img class="car-thumb" src="../../web/public/cars/avante.jpg" alt="" /><span class="choice-body"><span class="vehicle-model">아반떼</span><span class="vehicle-plate">78마 2345</span><span class="choice-sub" id="why-avante">운행 중 · 이도윤</span></span></span>
+            </button></li>
+          </ul>
+        </section>
+      </div>
+      <div class="action-bar"><div class="action-bar-inner">
+        <button type="button" class="btn btn-primary btn-block">이 차로 출발</button>
+      </div></div>
+    </main>
+  </body>
+</html>

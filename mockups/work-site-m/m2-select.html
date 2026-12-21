@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>M2 차 선택</title>
+    <link rel="stylesheet" href="../../web/node_modules/pretendard/dist/web/variable/pretendardvariable-dynamic-subset.css" />
+    <link rel="stylesheet" href="../../web/src/styles/tokens.css" />
+    <link rel="stylesheet" href="../../web/src/styles/base.css" />
+    <link rel="stylesheet" href="m.css" />
+  </head>
+  <body>
+    <main class="m has-bar">
+      <header class="appbar">
+        <button type="button" class="icon-btn" aria-label="뒤로"><svg class="ic" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg></button>
+        <h1>차 선택</h1>
+      </header>
+      <p class="group-k" style="margin-top:4px">예약한 차</p>
+      <div class="panel">
+          <div class="li sel" role="radio" aria-checked="true">
+            <span class="radio on"></span><img class="car-img" src="../../web/public/cars/carnival.jpg" alt="" />
+            <div class="li-main"><p class="l1"><span class="car"><b>카니발</b> <span class="plate">09허1209</span></span></p><p class="l3 num">12.20(일) 08:00 ~ 12.22(화) 18:00</p></div>
+          </div>
+      </div>
+      <p class="group-k">탈 수 있는 차</p>
+      <div class="panel">
+          <div class="li" role="radio" aria-checked="false">
+            <span class="radio"></span><img class="car-img" src="../../web/public/cars/carnival.jpg" alt="" />
+            <div class="li-main"><p class="l1"><span class="car"><b>카니발</b> <span class="plate">34나5678</span></span></p></div>
+          </div>
+          <div class="li" role="radio" aria-checked="false">
+            <span class="radio"></span><img class="car-img" src="../../web/public/cars/sonata.jpg" alt="" />
+            <div class="li-main"><p class="l1"><span class="car"><b>쏘나타</b> <span class="plate">78라9012</span></span></p></div>
+          </div>
+          <div class="li" role="radio" aria-checked="false">
+            <span class="radio"></span><img class="car-img" src="../../web/public/cars/avante.jpg" alt="" />
+            <div class="li-main"><p class="l1"><span class="car"><b>아반떼</b> <span class="plate">07허1207</span></span></p></div>
+          </div>
+          <div class="li" role="radio" aria-checked="false">
+            <span class="radio"></span><img class="car-img" src="../../web/public/cars/sonata.jpg" alt="" />
+            <div class="li-main"><p class="l1"><span class="car"><b>쏘나타</b> <span class="plate">08허1208</span></span></p></div>
+          </div>
+          <div class="li" role="radio" aria-checked="false">
+            <span class="radio"></span><img class="car-img" src="../../web/public/cars/ray.jpg" alt="" />
+            <div class="li-main"><p class="l1"><span class="car"><b>레이</b> <span class="plate">12허1212</span></span></p></div>
+          </div>
+      </div>
+      <p class="group-k">탈 수 없는 차</p>
+      <div class="panel">
+          <div class="li off" role="radio" aria-checked="false" aria-disabled="true">
+            <span class="car-img txt" aria-hidden="true">아이오닉 5</span>
+            <div class="li-main"><p class="l1"><span class="car"><b>아이오닉 5</b> <span class="plate">56다7890</span></span></p><p class="why">운행 중 최도윤님</p></div>
+          </div>
+          <div class="li off" role="radio" aria-checked="false" aria-disabled="true">
+            <img class="car-img" src="../../web/public/cars/staria.jpg" alt="" />
+            <div class="li-main"><p class="l1"><span class="car"><b>스타리아</b> <span class="plate">10허1210</span></span></p><p class="why">운행 중 김지호님</p></div>
+          </div>
+          <div class="li off" role="radio" aria-checked="false" aria-disabled="true">
+            <img class="car-img" src="../../web/public/cars/grandeur.jpg" alt="" />
+            <div class="li-main"><p class="l1"><span class="car"><b>그랜저</b> <span class="plate">11허1211</span></span></p><p class="why">정비 중</p></div>
+          </div>
+          <div class="li off" role="radio" aria-checked="false" aria-disabled="true">
+            <img class="car-img" src="../../web/public/cars/k5.jpg" alt="" />
+            <div class="li-main"><p class="l1"><span class="car"><b>K5</b> <span class="plate">12가3456</span></span></p><p class="why">검사 만료</p></div>
+          </div>
+      </div>
+      <p class="group-k">개인차량</p>
+      <div class="panel">
+          <div class="li" role="radio" aria-checked="false">
+            <span class="radio"></span><img class="car-img" src="../../web/public/cars/tucson.jpg" alt="" />
+            <div class="li-main"><p class="l1"><span class="car"><b>투싼</b> <span class="plate">23러4567</span></span></p></div>
+          </div>
+        <div class="li"><button type="button" class="add-link" style="margin:0"><svg class="ic" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="M12 5v14"/></svg>개인차량 등록</button></div>
+      </div>
+    </main>
+    <div class="bar"><button type="button" class="btn btn-primary btn-block">다음</button></div>
+  </body>
+</html>

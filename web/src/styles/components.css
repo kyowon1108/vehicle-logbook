@@ -1,0 +1,799 @@
+/* 유리 패널. 패널 안에 패널을 넣지 않는다 */
+.panel {
+  background: var(--glass-bg);
+  border: var(--glass-border);
+  border-radius: var(--radius-card);
+  box-shadow: var(--glass-shadow);
+  padding: var(--card-padding);
+  -webkit-backdrop-filter: blur(var(--glass-blur));
+  backdrop-filter: blur(var(--glass-blur));
+}
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .panel {
+    background: var(--surface-soft);
+    border: 1px solid var(--blue-200);
+    box-shadow: none;
+  }
+}
+
+/* 버튼: 둥근 사각형만. 알약형 금지 */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: var(--button-height);
+  padding: 0 var(--button-pad-x);
+  border: 0;
+  border-radius: var(--radius-control);
+  font: var(--button-font);
+  cursor: pointer;
+  transition: background var(--ease), opacity var(--ease);
+  -webkit-tap-highlight-color: transparent;
+}
+.btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+.btn-primary {
+  background: var(--brand);
+  color: var(--white);
+}
+.btn-primary:not(:disabled):hover {
+  background: var(--brand-hover);
+}
+.btn-secondary {
+  background: var(--blue-100);
+  color: var(--text-title);
+}
+.btn-secondary:not(:disabled):hover {
+  background: var(--blue-200);
+}
+.btn-danger {
+  background: var(--danger-button);
+  color: var(--white);
+}
+.btn-danger:not(:disabled):hover {
+  background: var(--danger-hover);
+}
+.btn-block {
+  width: 100%;
+}
+
+/* 입력칸: 라벨은 위에 */
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.field > label {
+  font: 500 16px/24px var(--font);
+  color: var(--text-title);
+}
+.input {
+  width: 100%;
+  height: var(--input-height);
+  padding: 0 var(--input-pad-x);
+  border: 1px solid var(--input-border);
+  border-radius: var(--radius-control);
+  background: var(--input-bg);
+  font: 400 16px/24px var(--font);
+  color: var(--text-title);
+  transition: border-color var(--ease), box-shadow var(--ease);
+}
+.input::placeholder {
+  color: var(--text-muted);
+}
+.input:focus {
+  outline: none;
+  border-color: var(--accent);
+  box-shadow: var(--focus-ring);
+}
+.input[aria-invalid='true'] {
+  border-color: var(--danger-button);
+}
+.input:disabled {
+  background: var(--blue-100);
+  color: var(--text-muted);
+}
+.field-error {
+  font: 400 14px/20px var(--font);
+  color: var(--danger-fg);
+}
+
+/* 상태 배지: 알약형 */
+.badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 10px;
+  border-radius: var(--radius-pill);
+  font: 650 14px/20px var(--font);
+  white-space: nowrap;
+}
+.badge-success {
+  background: var(--success-bg);
+  color: var(--success-fg);
+}
+.badge-info {
+  background: var(--info-bg);
+  color: var(--info-fg);
+}
+.badge-warning {
+  background: var(--warning-bg);
+  color: var(--warning-fg);
+}
+.badge-danger {
+  background: var(--danger-bg);
+  color: var(--danger-fg);
+}
+.badge-neutral {
+  background: var(--blue-100);
+  color: var(--text-muted);
+}
+
+/* 고를 수 있는 목록(사용자·차량 선택) */
+.choice-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.choice {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  width: 100%;
+  min-height: 56px;
+  padding: 10px 16px;
+  border: 1px solid var(--input-border);
+  border-radius: var(--radius-control);
+  background: var(--input-bg);
+  text-align: left;
+  cursor: pointer;
+  transition: background var(--ease), border-color var(--ease);
+}
+.choice:hover {
+  background: var(--table-hover);
+}
+.choice[aria-pressed='true'] {
+  background: var(--table-selected);
+  border-color: var(--brand);
+}
+.choice-title {
+  font: 600 16px/24px var(--font);
+  color: var(--text-title);
+}
+.choice-sub {
+  font: 400 14px/20px var(--font);
+  color: var(--text-muted);
+}
+
+/* 상단 바: 바탕색 그대로, 그림자 없음 */
+.appbar {
+  position: sticky;
+  top: 0;
+  z-index: 5;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 56px;
+  margin: 0 calc(-1 * var(--page-pad)) 8px;
+  padding: 8px var(--page-pad);
+  background: var(--page-bg);
+}
+.appbar h1 {
+  font: 600 20px/28px var(--font);
+}
+.appbar-back {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  margin-left: -8px;
+  border: 0;
+  border-radius: var(--radius-control);
+  background: transparent;
+  cursor: pointer;
+}
+.appbar-back:hover {
+  background: var(--blue-100);
+}
+
+/* 아래쪽 고정 버튼 영역(모바일): 손이 닿는 곳 */
+.action-bar {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 5;
+  background: var(--page-bg);
+  padding: 12px var(--page-pad) calc(12px + env(safe-area-inset-bottom));
+}
+.action-bar-inner {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  max-width: 600px;
+  margin: 0 auto;
+}
+/* 버튼이 세 줄(사진 찍기 · 앨범 · 사진 없이)이면 바가 188px 안팎이라 기본 여백(140px)보다 높다.
+   내용 끝이 바 뒤에 숨지 않게 바 높이만큼 비워 둔다. 640px 이상 운전자 화면은 바가 내용 안에 놓인다 */
+@media (max-width: 639px) {
+  .mobile:not(.has-tabs):has(.action-bar-inner > :nth-child(3)) {
+    padding-bottom: calc(204px + env(safe-area-inset-bottom));
+  }
+}
+
+/* 사진 */
+.photo {
+  position: relative;
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  border: 1px solid var(--blue-200);
+  border-radius: var(--radius-control);
+  background: var(--surface-soft);
+}
+.photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  transition: transform 0.2s ease;
+}
+.photo-guide {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  height: 100%;
+  padding: 24px;
+  border: 2px dashed var(--blue-300);
+  border-radius: var(--radius-control);
+  color: var(--text-muted);
+  text-align: center;
+  font: 500 16px/24px var(--font);
+}
+.photo-tools {
+  position: absolute;
+  right: 8px;
+  bottom: 8px;
+}
+
+/* 읽은 값 */
+.reading {
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+  font: 600 40px/48px var(--font);
+  color: var(--text-title);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.02em;
+}
+.reading small {
+  font: 500 18px/26px var(--font);
+  color: var(--text-muted);
+}
+.reading-warn {
+  color: var(--warning-fg);
+}
+.notice {
+  padding: 12px 16px;
+  border-radius: var(--radius-control);
+  font: 500 16px/24px var(--font);
+}
+.notice-warning {
+  background: var(--warning-bg);
+  color: var(--warning-fg);
+}
+.notice-danger {
+  background: var(--danger-bg);
+  color: var(--danger-fg);
+}
+.notice-info {
+  background: var(--info-bg);
+  color: var(--info-fg);
+}
+
+/* 표 */
+.table-wrap {
+  overflow: auto;
+  max-height: 70dvh;
+  border-radius: var(--radius-control);
+}
+.table {
+  width: 100%;
+  border-collapse: collapse;
+  background: transparent;
+  font: 400 16px/24px var(--font);
+}
+.table th,
+.table td {
+  padding: 12px 16px;
+  border-bottom: 1px solid var(--blue-200);
+  text-align: left;
+  white-space: nowrap;
+}
+.table thead th {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  background: var(--table-head);
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+  font-weight: 600;
+  color: var(--text-title);
+}
+.table tbody tr:nth-child(odd) {
+  background: var(--table-odd);
+}
+.table tbody tr:nth-child(even) {
+  background: var(--table-even);
+}
+.table tbody tr:hover {
+  background: var(--table-hover);
+}
+.table .num {
+  text-align: right;
+}
+
+/* 상단 메뉴: 선택은 알약형 배경, 밑줄 금지 */
+.nav {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+.nav a {
+  padding: 8px 16px;
+  border-radius: var(--radius-pill);
+  font: 500 16px/24px var(--font);
+  color: var(--text-title);
+  transition: background var(--ease);
+}
+.nav a:hover {
+  background: var(--blue-100);
+}
+.nav a.active {
+  background: var(--brand);
+  color: var(--white);
+  font-weight: 700;
+}
+
+.empty {
+  padding: 32px 0;
+  text-align: center;
+  color: var(--text-muted);
+}
+.spinner {
+  width: 20px;
+  height: 20px;
+  border: 2px solid var(--blue-200);
+  border-top-color: var(--brand);
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+}
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* 이름-값 목록 */
+.kv {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin: 0;
+}
+.kv > div {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+}
+.kv dt {
+  color: var(--text-muted);
+  font: 500 16px/24px var(--font);
+}
+.kv dd {
+  margin: 0;
+  color: var(--text-title);
+  font: 500 16px/24px var(--font);
+  text-align: right;
+}
+
+/* 토스트 */
+.toast {
+  position: fixed;
+  left: 50%;
+  bottom: calc(148px + env(safe-area-inset-bottom));
+  z-index: 20;
+  transform: translateX(-50%);
+  padding: 10px 16px;
+  border-radius: var(--radius-control);
+  background: var(--text-title);
+  color: var(--white);
+  font: 500 14px/20px var(--font);
+  white-space: nowrap;
+}
+
+/* 웹 상단 줄 */
+.topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  max-width: var(--page-max);
+  margin: 0 auto;
+  padding: 16px var(--page-pad);
+}
+
+/* 차량 사진(web/public/cars/<차종>.jpg) */
+.car-thumb {
+  flex: none;
+  width: 88px;
+  aspect-ratio: 4 / 3;
+  border-radius: var(--radius-control);
+  background: var(--surface-soft);
+  object-fit: cover;
+}
+.car-hero {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  border-radius: var(--radius-control);
+  background: var(--surface-soft);
+  object-fit: cover;
+}
+/* 차량 한 대를 보여 주는 줄: 그림 + 차종·번호 + 오른쪽 값 */
+.vehicle-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+}
+.vehicle-row > .vehicle-text {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+/* 입력칸 아래 한 줄: 도움말 / 확인 요청 (오류는 .field-error) */
+.field-hint {
+  font: 400 14px/20px var(--font);
+  color: var(--text-muted);
+}
+.field-warn {
+  font: 500 14px/20px var(--font);
+  color: var(--warning-fg);
+}
+/* 큰 숫자 입력칸(누적 주행거리) */
+.input-reading {
+  height: 64px;
+  font: 600 30px/36px var(--font);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.02em;
+}
+.plate {
+  font: 500 15px/22px var(--font);
+  color: var(--text-body);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.02em;
+}
+.vehicle-row {
+  width: 100%;
+}
+.vehicle-row > .vehicle-text {
+  flex: 1;
+}
+.vehicle-value {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  font: 600 16px/24px var(--font);
+  color: var(--text-title);
+}
+.vehicle-value-label {
+  font: 400 13px/18px var(--font);
+  color: var(--text-muted);
+}
+.input-unit {
+  position: relative;
+}
+.input-unit > .input {
+  padding-right: 48px;
+}
+.input-unit > span {
+  position: absolute;
+  top: 50%;
+  right: 16px;
+  transform: translateY(-50%);
+  font: 500 16px/24px var(--font);
+  color: var(--text-muted);
+}
+/* 입력 묶음: 칸 사이를 넉넉히, 입력칸 아래 줄은 칸에 붙인다 */
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+.field-hint,
+.field-warn,
+.field-error {
+  margin-top: -2px;
+  text-wrap: pretty;
+  word-break: keep-all;
+}
+/* 입력칸 + 오른쪽 버튼(현재 위치 등) */
+.input-action {
+  display: flex;
+  gap: 8px;
+}
+.input-action > .input {
+  flex: 1;
+  min-width: 0;
+}
+.input-action > .btn {
+  flex: none;
+  min-height: var(--input-height);
+}
+/* 조용한 글자 버튼(보조 동작): 다시 찍기, 사진 없이 입력 */
+.btn-link {
+  align-self: center;
+  min-height: 44px;
+  padding: 0 12px;
+  border: 0;
+  border-radius: var(--radius-control);
+  background: transparent;
+  color: var(--brand);
+  font: 600 15px/22px var(--font);
+  cursor: pointer;
+}
+.btn-link:hover {
+  background: var(--blue-100);
+}
+.btn-link:disabled {
+  color: var(--text-muted);
+  cursor: not-allowed;
+}
+.photo-capture {
+  aspect-ratio: 3 / 4;
+}
+.photo-thumb {
+  aspect-ratio: 16 / 9;
+}
+
+/* 데스크톱 전용 공용 위계·배치 (1024px 이상에서만 적용, 모바일 무영향) */
+@media (min-width: 1024px) {
+  .table thead th {
+    font: 600 14px/20px var(--font);
+    color: var(--text-title);
+  }
+  .table td {
+    font: 400 15px/22px var(--font);
+  }
+  .kv dt {
+    font-weight: 400;
+  }
+  .kv dd {
+    font-weight: 500;
+  }
+  .kv dd.num {
+    font-weight: 600;
+  }
+}
+
+/* 프로젝트 검색칸(ERP 검색, erp-api.md 2장) */
+.combo {
+  position: relative;
+}
+.combo-list {
+  position: absolute;
+  top: calc(100% + 4px);
+  left: 0;
+  right: 0;
+  z-index: 10;
+  max-height: min(360px, 50dvh);
+  overflow-y: auto;
+  margin: 0;
+  padding: 4px;
+  list-style: none;
+  border: 1px solid var(--blue-200);
+  border-radius: var(--radius-control);
+  background: var(--white);
+  box-shadow: var(--glass-shadow);
+}
+.combo-option,
+.combo-empty {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  min-height: 44px;
+  padding: 8px 12px;
+  border-radius: var(--radius-tab);
+  font: 400 15px/22px var(--font);
+  color: var(--text-title);
+}
+.combo-option {
+  cursor: pointer;
+}
+.combo-option.is-active {
+  background: var(--table-hover);
+}
+.combo-option.is-complete {
+  color: var(--text-muted);
+}
+.combo-option-text {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.combo-option-tag {
+  flex: none;
+  font: 500 13px/18px var(--font);
+  color: var(--text-muted);
+}
+.combo-empty {
+  color: var(--text-muted);
+}
+.project-chosen {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: var(--input-height);
+  padding: 0 4px 0 var(--input-pad-x);
+  border: 1px solid var(--input-border);
+  border-radius: var(--radius-control);
+  background: var(--input-bg);
+}
+.project-chosen-text {
+  min-width: 0;
+  font: 500 16px/24px var(--font);
+  color: var(--text-title);
+  overflow-wrap: anywhere;
+}
+/* 그림이 없는 차(화물 등): 그림 없이 같은 크기의 빈 칸 */
+.car-tile {
+  display: block;
+  background: var(--surface-soft);
+}
+
+/* 사진 미리 보기(확인 전): 돌린 모습 그대로 */
+.photo-preview {
+  aspect-ratio: 4 / 3;
+}
+.photo-preview img {
+  object-fit: contain;
+}
+/* 일시 한 줄 + 수정 */
+.time-edit-row {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 4px 12px;
+}
+.time-edit-row .driver-label {
+  margin-right: auto;
+}
+.time-edit-value {
+  font: 600 16px/24px var(--font);
+  color: var(--text-title);
+}
+.time-edit-row .btn-link {
+  min-height: 40px;
+}
+.receipt-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.receipt-thumb {
+  flex: none;
+  width: 56px;
+  aspect-ratio: 3 / 4;
+  border-radius: var(--radius-tab);
+  object-fit: cover;
+  background: var(--surface-soft);
+}
+.receipt-row .t-control {
+  flex: 1;
+  min-width: 0;
+}
+
+/* 한국식 날짜 칸(DateInput, A11): YYYY-MM-DD 입력 + 달력 팝오버 */
+.date-input-wrap {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  min-width: 146px;
+}
+.field .date-input-wrap {
+  width: 100%;
+}
+.date-input-field {
+  padding-right: 36px;
+  font-variant-numeric: tabular-nums;
+}
+.date-input-btn {
+  position: absolute;
+  right: 4px;
+  top: 50%;
+  transform: translateY(-50%);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  border: 0;
+  border-radius: var(--radius-tab);
+  background: transparent;
+  color: var(--text-muted);
+  cursor: pointer;
+  transition: background var(--ease), color var(--ease);
+}
+.date-input-btn:not(:disabled):hover {
+  background: var(--blue-100);
+  color: var(--text-title);
+}
+.date-input-btn:focus-visible {
+  outline: none;
+  box-shadow: var(--focus-ring);
+}
+.date-input-btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+.date-popover {
+  position: absolute;
+  top: calc(100% + 6px);
+  left: 0;
+  z-index: 40;
+  width: 324px;
+  padding: 16px 18px 12px;
+  border: 1px solid var(--blue-200);
+  border-radius: var(--radius-card);
+  background: var(--modal-bg);
+  box-shadow: var(--modal-shadow);
+}
+.date-popover.is-right {
+  left: auto;
+  right: 0;
+}
+.date-popover.is-up {
+  top: auto;
+  bottom: calc(100% + 6px);
+}
+.date-popover .cal-day {
+  height: 40px;
+  padding-top: 10px;
+  font-size: 14px;
+}
+.date-popover .cal-week,
+.date-popover .cal-grid {
+  grid-template-columns: repeat(7, minmax(36px, 1fr));
+  margin: 0 -4px;
+}
+.date-popover .cal-head {
+  margin: 0 -6px 4px;
+}
+.date-popover .cal-month {
+  font-size: 16px;
+  line-height: 24px;
+}
+.date-popover-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-top: 8px;
+  padding-top: 6px;
+  border-top: 1px solid var(--line);
+}
+.date-popover-foot .btn-link {
+  min-height: 32px;
+  padding: 0 8px;
+  font-size: 13px;
+}

@@ -1,0 +1,150 @@
+/* PC 폭 로그인(목업 a9, mockups/work-site/build.py A9) */
+.lgd {
+  display: flex;
+  justify-content: center;
+  height: 100vh;
+  height: 100dvh;
+  padding: 96px 24px 32px;
+  background: var(--page-bg);
+  overflow: hidden;
+}
+.lgd-box {
+  display: flex;
+  flex-direction: column;
+  width: 400px;
+  min-height: 0;
+}
+.lgd-box > * {
+  flex: none;
+}
+/* 이름 검색칸(휴대폰 로그인과 같은 규칙) */
+.lgd-search {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: 44px;
+  margin-top: 16px;
+  padding: 0 12px;
+  border: 1px solid var(--blue-200);
+  border-radius: var(--radius-control);
+  background: var(--input-bg);
+  color: var(--text-muted);
+}
+.lgd-search:focus-within {
+  box-shadow: var(--focus-ring);
+}
+.lgd .lgd-search input {
+  flex: 1;
+  min-width: 0;
+  height: 100%;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  outline: none;
+  box-shadow: none;
+  background: none;
+  font: 400 16px/24px var(--font);
+  color: var(--text-title);
+}
+/* 목록만 안쪽 스크롤 */
+.lgd-box > .lgd-list {
+  flex: 1 1 auto;
+  min-height: 0;
+  margin-top: 8px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+.lgd-list section:first-child h2 {
+  margin-top: 8px;
+}
+.lgd-empty {
+  margin-top: 24px;
+  font: 400 14px/20px var(--font);
+  color: var(--text-muted);
+}
+.lgd-brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font: 650 20px/28px var(--font);
+  color: var(--text-title);
+}
+.lgd-brand img {
+  width: 36px;
+  height: 36px;
+}
+.lgd-tabs {
+  display: flex;
+  gap: 2px;
+  margin-top: 28px;
+  padding: 3px;
+  border-radius: var(--radius-control);
+  background: var(--blue-100);
+}
+.lgd-tabs button {
+  flex: 1;
+  height: 32px;
+  border: 0;
+  border-radius: var(--radius-tab);
+  background: none;
+  font: 500 14px/20px var(--font);
+  color: var(--text-title);
+  cursor: pointer;
+}
+.lgd-tabs button[aria-checked='true'] {
+  background: var(--brand);
+  color: var(--white);
+}
+.lgd h2 {
+  margin-top: 24px;
+  font: 600 13px/18px var(--font);
+  color: var(--text-muted);
+}
+.lgd ul {
+  margin: 8px 0 0;
+  padding: 0;
+  list-style: none;
+  border: 1px solid var(--blue-200);
+  border-radius: var(--radius-control);
+  background: var(--input-bg);
+  overflow: hidden;
+}
+.lgd li + li {
+  border-top: 1px solid var(--blue-200);
+}
+.lgd li button {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  height: 48px;
+  padding: 0 16px;
+  border: 0;
+  background: none;
+  font: 500 16px/24px var(--font);
+  color: var(--text-title);
+  text-align: left;
+  cursor: pointer;
+}
+.lgd li button:hover {
+  background: var(--table-hover);
+}
+.lgd li button:focus-visible {
+  outline: none;
+  box-shadow: inset var(--focus-ring);
+}
+.lgd li svg {
+  color: var(--text-muted);
+}
+.lgd-err {
+  margin-top: 24px;
+  font: 400 14px/20px var(--font);
+  color: var(--danger-fg);
+}
+.lgd-err button {
+  border: 0;
+  background: none;
+  font: 600 14px/20px var(--font);
+  color: var(--brand);
+  cursor: pointer;
+}

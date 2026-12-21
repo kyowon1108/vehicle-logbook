@@ -1,0 +1,219 @@
+/* 탭 화면 공통 뼈대(ui-conventions 10.5). components/TabScreen.tsx와 짝. 예약 목록도 이 클래스를 쓴다. */
+.tab-screen.mobile.drv {
+  padding-top: 0;
+}
+.tab-topbar {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: calc(56px + env(safe-area-inset-top));
+  padding-top: env(safe-area-inset-top);
+}
+.tab-topbar-title {
+  font: 600 16px/24px var(--font);
+  color: var(--text-title);
+  letter-spacing: -0.02em;
+}
+.tab-topbar-action {
+  position: absolute;
+  right: -8px;
+  bottom: 6px;
+  display: flex;
+}
+.tab-action {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  min-height: 44px;
+  padding: 0 8px;
+  border: 0;
+  border-radius: var(--radius-control);
+  background: transparent;
+  color: var(--brand);
+  font: 600 14px/20px var(--font);
+  cursor: pointer;
+  transition: background var(--ease);
+}
+.tab-action:active {
+  background: var(--blue-100);
+}
+@media (hover: hover) {
+  .tab-action:hover {
+    background: var(--blue-100);
+  }
+}
+.tab-action svg {
+  width: 20px;
+  height: 20px;
+}
+
+/* 머리 블록: 가운데, 핵심 24/32 600, 보조 14/20 */
+.tab-head {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  margin-bottom: 24px;
+  text-align: center;
+}
+.tab-head .mascot {
+  margin-top: 8px;
+  margin-bottom: 12px;
+}
+.tab-head-label {
+  font: 500 14px/20px var(--font);
+  color: var(--text-muted);
+}
+.tab-head-value {
+  font: 600 24px/32px var(--font);
+  color: var(--text-title);
+  letter-spacing: -0.02em;
+  font-variant-numeric: tabular-nums;
+}
+.tab-head-sub {
+  font: 400 14px/20px var(--font);
+  color: var(--text-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+/* 묶음: 제목 줄 + 패널 하나. 묶음 사이 16 */
+.tab-section {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+}
+.tab-section + .tab-section {
+  margin-top: 16px;
+}
+.tab-section-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: 32px;
+}
+.tab-section-title {
+  font: 600 18px/26px var(--font);
+  color: var(--text-title);
+}
+.tab-section-aside {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font: 400 14px/20px var(--font);
+  color: var(--text-muted);
+  font-variant-numeric: tabular-nums;
+}
+.tab-section-aside .btn-link {
+  min-height: 32px;
+  padding: 0;
+}
+.tab-panel {
+  --card-padding: 20px;
+  padding: var(--card-padding);
+}
+/* 패널 안 목록: 위아래 여백은 행이 갖는다(패널 여백과 겹치지 않게) */
+.tab-panel:has(> .lpanel-flush:first-child) {
+  padding-top: 4px;
+  padding-bottom: 4px;
+}
+/* 필터 한 줄: 분할 버튼 + 기간 선택, 둘 다 40px */
+.tab-toolbar {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 8px;
+}
+.tab-toolbar .segmented {
+  --input-height: 40px;
+  min-width: 0;
+}
+.tab-toolbar .segmented > button {
+  height: 32px;
+}
+.tab-toolbar .input {
+  height: 40px;
+  min-height: 40px;
+}
+/* 빈 상태: 마스코트 88 + 한 줄 + 보조 버튼 */
+.tab-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  padding: 16px 0;
+  text-align: center;
+  font: 400 16px/24px var(--font);
+  color: var(--text-muted);
+}
+.tab-empty .mascot {
+  margin-bottom: 0;
+}
+/* 하단 고정 주요 버튼 대신 한 줄 안내(받을 게 없을 때) */
+.tab-hint {
+  margin-top: 12px;
+  font: 400 14px/20px var(--font);
+  color: var(--text-muted);
+  text-align: center;
+}
+
+@media (min-width: 640px) {
+  .tab-topbar {
+    min-height: 0;
+    padding: 16px 0 0;
+    justify-content: flex-end;
+  }
+  .tab-topbar-title {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+  }
+  .tab-topbar-action {
+    position: static;
+  }
+  .tab-head {
+    margin-top: 8px;
+  }
+  .tab-head-value {
+    font: 600 30px/38px var(--font);
+  }
+  .tab-panel {
+    --card-padding: 24px;
+  }
+  .tab-toolbar {
+    grid-template-columns: minmax(0, 320px) minmax(0, 200px);
+    justify-content: start;
+  }
+}
+
+/* 내 기록 합계: 금액이 화면의 주인공(라벨 16, 숫자 40/48, 데스크톱 48/56) */
+.tab-head-total .tab-head-label {
+  font: 500 16px/24px var(--font);
+  color: var(--text-body);
+}
+.tab-head-em {
+  font-weight: 700;
+  color: var(--text-title);
+}
+.tab-head-total .tab-head-value {
+  margin-top: 4px;
+  font: 700 40px/48px var(--font);
+}
+@media (min-width: 640px) {
+  .tab-head-total .tab-head-value {
+    font: 700 48px/56px var(--font);
+  }
+}
+
+/* 머리 블록 값 아래 상태 한 줄(남은 시간 등): 값과 8px, 보조 줄과 8px */
+.tab-head-badge {
+  margin: 8px 0 4px;
+}
+.tab-head-badge .badge {
+  font: 600 14px/20px var(--font);
+  padding: 4px 12px;
+}

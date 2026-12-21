@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>SCR-D02 차 고르기 · 출장 중인 차 확인 창</title>
+    <link rel="stylesheet" href="../../web/node_modules/pretendard/dist/web/variable/pretendardvariable-dynamic-subset.css" />
+    <link rel="stylesheet" href="../../web/src/styles/tokens.css" />
+    <link rel="stylesheet" href="../../web/src/styles/base.css" />
+    <link rel="stylesheet" href="../../web/src/styles/components.css" />
+    <link rel="stylesheet" href="../_kit/mock.css" />
+    <link rel="stylesheet" href="screen.css" />
+  </head>
+  <body>
+    <div class="drv-shell">
+      <header class="topbar drv-topbar">
+        <div class="drv-topbar-left"><span class="drv-brand">법인차량 운행일지</span>
+          <nav class="nav" aria-label="주 메뉴"><a href="#" class="active" aria-current="page">운행 기록</a><a href="#">예약</a><a href="#">내 기록</a></nav>
+        </div>
+        <span class="drv-topbar-user">김하늘 · 영업1팀</span>
+      </header>
+      <main class="mobile drv bar-1">
+        <header class="appbar">
+          <button type="button" class="appbar-back" aria-label="뒤로"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M15 5l-7 7 7 7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" /></svg></button>
+          <h1>운행 시작</h1>
+        </header>
+        <div class="stack">
+          <div class="split">
+          <div class="split-col">
+          <div class="sel-who">
+            <span><span class="sel-who-name">김하늘</span> <span class="sel-who-dept">· 영업1팀</span></span>
+            <button type="button" class="btn-link">변경</button>
+          </div>
+          <section class="panel stack-md" aria-labelledby="s-car">
+            <h2 class="panel-title" id="s-car">차량</h2>
+            <ul class="choice-list">
+              <li><button type="button" class="choice choice-car" aria-pressed="false">
+                <span class="vehicle-row"><img class="car-thumb" src="../../web/public/cars/carnival.jpg" alt="" /><span class="choice-body"><span class="vehicle-model">카니발</span><span class="vehicle-plate">12가 3456</span></span></span>
+              </button></li>
+              <li><button type="button" class="choice choice-car" aria-pressed="false">
+                <span class="vehicle-row"><img class="car-thumb" src="../../web/public/cars/k5.jpg" alt="" /><span class="choice-body"><span class="vehicle-model">K5</span><span class="vehicle-plate">56다 7890</span></span></span>
+              </button></li>
+              <li><button type="button" class="choice choice-car is-busy" aria-pressed="false" aria-describedby="why-avante">
+                <span class="vehicle-row"><img class="car-thumb" src="../../web/public/cars/avante.jpg" alt="" /><span class="choice-body"><span class="vehicle-model">아반떼</span><span class="vehicle-plate">78마 2345</span><span class="choice-reason" id="why-avante">운행 중 · 이도윤</span></span></span>
+              </button></li>
+              <li><button type="button" class="choice choice-car is-busy" aria-pressed="true" aria-describedby="why-sonata">
+                <span class="vehicle-row"><img class="car-thumb" src="../../web/public/cars/sonata.jpg" alt="" /><span class="choice-body"><span class="vehicle-model">쏘나타</span><span class="vehicle-plate">34나 5678</span><span class="choice-reason" id="why-sonata">출장 중 · 박서준 · 12/23까지</span></span></span><svg class="choice-check" width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" /></svg>
+              </button></li>
+            </ul>
+          </section>
+          </div>
+          <div class="split-col">
+          <section class="panel stack-md" aria-label="출발">
+            <div class="field">
+              <span class="field-label" id="ret-label">돌아오는 날</span>
+              <button type="button" class="input input-picker" aria-labelledby="ret-label ret-value"><span id="ret-value">오늘 <span class="input-picker-sub">12/21(월)</span></span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2" stroke="currentColor" stroke-width="2" /><path d="M3 10h18M8 3v4M16 3v4" stroke="currentColor" stroke-width="2" stroke-linecap="round" /></svg></button>
+            </div>
+            <div class="field">
+              <label for="project">프로젝트</label>
+              <div class="select-wrap"><select id="project" class="input"><option selected>평택 현장 대응</option><option>판교 기술 협의</option><option>공통 업무</option></select><svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" /></svg></div>
+            </div>
+          </section>
+        <div class="action-bar"><div class="action-bar-inner">
+          <button type="button" class="btn btn-primary btn-block">계기판 찍기</button>
+        </div></div>
+          </div>
+          </div>
+        </div>
+        <div class="backdrop">
+          <div class="modal" role="dialog" aria-modal="true" aria-labelledby="m-title" aria-describedby="m-body">
+            <div class="modal-head">
+              <h2 class="t-section" id="m-title">출장 중인 차로 출발하시겠습니까?</h2>
+              <button type="button" class="icon-btn" aria-label="닫기"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round" /></svg></button>
+            </div>
+            <p class="modal-body" id="m-body">쏘나타 · 34나 5678<br />박서준님이 12/23(수)까지 출장 중으로 기록되어 있습니다. 출발하면 찍은 계기판 값으로 그 운행을 닫습니다.</p>
+            <div class="modal-actions">
+              <button type="button" class="btn btn-secondary">돌아가기</button>
+              <button type="button" class="btn btn-primary">계기판 찍기</button>
+            </div>
+          </div>
+        </div>
+      </main>
+    </div>
+  </body>
+</html>

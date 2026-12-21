@@ -1,0 +1,800 @@
+/* 운전자 보조(운행 중·다녀온 기록·개인차량 기록·내 기록) 화면 전용. 목업 mockups/driver-more/screen.css의 v2 부분을 옮겼다.
+   색·모서리·그림자·글꼴은 tokens.css 변수만 쓴다. 다른 묶음과 부딪치지 않게 클래스는 mv- 로 시작한다. */
+
+.mv2 {
+  word-break: keep-all;
+  overflow-wrap: break-word;
+}
+
+/* 두 단 묶음: 좁은 화면은 위아래, 1024px 이상 좌우 */
+.mv-cols {
+  display: flex;
+  flex-direction: column;
+  gap: var(--section-gap);
+}
+.mv-stack-md {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+.mv-stack-sm {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.mv-loading {
+  justify-content: center;
+  padding: 24px 0;
+}
+
+/* 차 한 대: 그림 + 차종·번호 */
+.mv-vehicle {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+}
+.mv-vehicle .car-thumb {
+  border: 1px solid var(--blue-200);
+}
+.mv-vehicle-id {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-width: 0;
+}
+.mv-vehicle-model {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  font: 600 18px/26px var(--font);
+  color: var(--text-title);
+  letter-spacing: -0.01em;
+}
+.mv-vehicle-plate {
+  font: 500 16px/24px var(--font);
+  color: var(--text-body);
+  font-variant-numeric: tabular-nums;
+}
+.mv-vehicle > .btn-link {
+  flex: none;
+  margin-right: -12px;
+}
+
+/* 이름-값 목록: 값 쪽은 숫자 고정폭, 강조 값, 값 + 글자 버튼 */
+.mv-kv dt {
+  flex: none;
+  font-weight: 400;
+}
+.mv-kv dd {
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
+}
+.mv-kv .mv-kv-strong {
+  font: 600 18px/26px var(--font);
+}
+.mv-kv dd.mv-kv-action {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+  gap: 0 4px;
+  margin: -10px -12px -10px 0;
+}
+.mv-kv-sub {
+  display: block;
+  font: 400 14px/20px var(--font);
+  color: var(--text-muted);
+}
+.mv-kv dt .mv-kv-sub {
+  font-variant-numeric: tabular-nums;
+}
+
+/* 패널 제목 줄: 제목 + 개수, 오른쪽 보조 버튼 */
+.mv-panel-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: 44px;
+}
+.mv-panel-head > .btn-link {
+  flex: none;
+  margin-right: -12px;
+}
+.mv-panel-title {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  font: 600 18px/26px var(--font);
+  color: var(--text-title);
+}
+.mv-count {
+  font: 500 16px/24px var(--font);
+  color: var(--text-muted);
+  font-variant-numeric: tabular-nums;
+}
+.mv-btn-sm {
+  flex: none;
+  min-height: 44px;
+  padding: 0 12px;
+  font: 600 14px/20px var(--font);
+}
+
+/* 들른 곳·주유 목록: 패널 안 한 줄씩, 끝에 삭제 버튼 */
+.mv-rows {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.mv-rows > li {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 56px;
+  padding: 6px 0;
+}
+.mv-rows > li + li {
+  border-top: 1px solid var(--line);
+}
+.mv-stop-no {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: var(--blue-100);
+  color: var(--brand);
+  font: 650 14px/20px var(--font);
+  font-variant-numeric: tabular-nums;
+}
+.mv-row-text {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-width: 0;
+}
+.mv-row-main {
+  font: 500 16px/24px var(--font);
+  color: var(--text-title);
+  overflow-wrap: anywhere;
+}
+.mv-row-sub {
+  font: 400 14px/20px var(--font);
+  color: var(--text-muted);
+  font-variant-numeric: tabular-nums;
+}
+.mv-row-value {
+  flex: none;
+  font: 600 16px/24px var(--font);
+  color: var(--text-title);
+  font-variant-numeric: tabular-nums;
+}
+/* 주유 줄: 줄 전체가 고치기 버튼(삭제 버튼은 따로) */
+.mv-row-btn {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+  min-height: 48px;
+  margin: 0 0 0 -8px;
+  padding: 4px 8px;
+  border: 0;
+  border-radius: var(--radius-control);
+  background: transparent;
+  text-align: left;
+  cursor: pointer;
+  transition: background var(--ease);
+}
+.mv-row-btn:not(:disabled):hover {
+  background: var(--table-hover);
+}
+.mv-del {
+  flex: none;
+  width: 44px;
+  height: 44px;
+  margin-right: -10px;
+  color: var(--text-muted);
+}
+.mv-del:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+/* 확인 창(아래 시트): 본문 + 버튼 두 개 가로 반반 */
+.mv-confirm-body {
+  font: 400 16px/24px var(--font);
+  color: var(--text-body);
+  overflow-wrap: anywhere;
+}
+.mv-confirm-actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin-top: 24px;
+}
+.mv-confirm-actions .btn {
+  min-height: 48px;
+}
+
+/* 시트 안 아래 버튼 묶음 */
+.mv-sheet-foot {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 4px;
+}
+
+/* 주유 영수증 다중 첨부 · 한 건 고치기(FuelSheet) */
+.fuel-batch {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.fuel-pick-row {
+  display: flex;
+  gap: 8px;
+}
+.fuel-pick-cam {
+  flex: 0 0 auto;
+  min-height: 48px;
+  padding: 0 14px;
+  font-size: 15px;
+}
+.fuel-pick-album {
+  flex: 1 1 auto;
+  min-height: 48px;
+  padding: 0 14px;
+  font-size: 15px;
+}
+.fuel-batch-notice {
+  margin: -2px 0 0;
+}
+.fuel-batch-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+}
+.fuel-batch-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 56px;
+  padding: 6px 0;
+}
+.fuel-batch-row + .fuel-batch-row {
+  border-top: 1px solid var(--line);
+}
+.fuel-batch-main {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+  min-height: 44px;
+  padding: 2px 4px 2px 0;
+  border: 0;
+  border-radius: var(--radius-control);
+  background: transparent;
+  text-align: left;
+  cursor: pointer;
+  transition: background var(--ease);
+}
+@media (hover: hover) {
+  .fuel-batch-main:not(:disabled):hover {
+    background: var(--table-hover);
+  }
+}
+.fuel-batch-thumb {
+  flex: none;
+  width: 44px;
+  height: 44px;
+  border: 1px solid var(--blue-200);
+  border-radius: var(--radius-control);
+  background: var(--surface-soft);
+  object-fit: cover;
+}
+.fuel-batch-thumb-empty {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--text-muted);
+}
+.fuel-batch-mid {
+  display: flex;
+  align-items: center;
+  min-width: 0;
+  flex: 1;
+}
+.fuel-batch-reading {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font: 500 15px/22px var(--font);
+  color: var(--text-muted);
+}
+.fuel-batch-reading .spinner {
+  width: 16px;
+  height: 16px;
+}
+.fuel-batch-waiting {
+  font: 500 15px/22px var(--font);
+  color: var(--text-muted);
+}
+.fuel-batch-manual {
+  font: 600 15px/22px var(--font);
+  color: var(--warning-fg);
+}
+.fuel-batch-done {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 6px;
+  min-width: 0;
+  font: 600 15px/22px var(--font);
+  color: var(--text-title);
+}
+.fuel-batch-edited {
+  font: 500 13px/18px var(--font);
+  color: var(--warning-fg);
+}
+.fuel-card-toggle {
+  flex: none;
+  min-height: 36px;
+  padding: 0 10px;
+  border: 1px solid var(--blue-200);
+  border-radius: var(--radius-control);
+  background: var(--surface-soft);
+  font: 600 13px/18px var(--font);
+  color: var(--text-title);
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background var(--ease), border-color var(--ease);
+}
+@media (hover: hover) {
+  .fuel-card-toggle:not(:disabled):hover {
+    background: var(--blue-100);
+  }
+}
+.fuel-card-toggle:not(:disabled):active {
+  background: var(--blue-200);
+}
+.fuel-batch-del {
+  flex: none;
+  width: 44px;
+  height: 44px;
+  margin-right: -10px;
+  color: var(--text-muted);
+}
+.fuel-batch-foot {
+  display: flex;
+  justify-content: center;
+  padding-top: 2px;
+}
+.fuel-no-receipt-btn {
+  min-height: 44px;
+  font-size: 14px;
+}
+.fuel-edit-photo {
+  display: block;
+  width: 100%;
+  max-height: 180px;
+  padding: 0;
+  border: 1px solid var(--blue-200);
+  border-radius: var(--radius-control);
+  background: var(--surface-soft);
+  overflow: hidden;
+  cursor: zoom-in;
+}
+.fuel-edit-photo.is-zoomed {
+  max-height: 55dvh;
+  cursor: zoom-out;
+}
+.fuel-edit-photo img {
+  display: block;
+  width: 100%;
+  max-height: inherit;
+  object-fit: contain;
+}
+.fuel-edit-actions {
+  display: grid;
+  grid-template-columns: 1fr 1.4fr;
+  gap: 10px;
+  margin-top: 4px;
+}
+
+/* 주유 기록 */
+.mv-grid-2 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+.fill-when-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 10px;
+}
+.fill-when-label {
+  font: 500 14px/20px var(--font);
+  color: var(--text-title);
+}
+.fill-time-btn {
+  min-height: 28px;
+  padding: 2px 0;
+  font-size: 13px;
+}
+.fill-when {
+  margin: 0;
+  font: 400 14px/20px var(--font);
+  color: var(--text-body);
+  font-variant-numeric: tabular-nums;
+}
+.fill-time-box {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-top: 4px;
+  padding: 12px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-control);
+  background: var(--surface-soft);
+}
+.mv-under-row {
+  margin-top: -12px;
+}
+.mv-receipt {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.mv-receipt-state {
+  display: flex;
+  flex: 1;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0 8px;
+  min-width: 0;
+}
+.mv-inline-link {
+  align-self: center;
+  min-height: 44px;
+}
+/* 영수증·계기판 사진 옆(아래) 다시 찍기·앨범·지우기(U-22, U-27). 글자 버튼, 44px. 첫 버튼 12px 들여쓰기 해소(D4) */
+.mv-receipt-actions,
+.mv-photo-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0 8px;
+  margin-left: -12px;
+  min-width: 0;
+}
+.mv-receipt-actions .btn-link,
+.mv-photo-actions .btn-link {
+  min-height: 44px;
+}
+/* 글자 버튼을 왼쪽에 붙여 둘 때(숫자가 다릅니다 등, D4 12px 들여쓰기 해소) */
+.mv-link-start {
+  align-self: flex-start;
+  min-height: 44px;
+  margin-left: -12px;
+}
+
+/* 자주 가는 곳 칩 */
+.mv-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.mv-chip {
+  min-height: 44px;
+  padding: 0 12px;
+  border: 1px solid var(--blue-200);
+  border-radius: var(--radius-control);
+  background: var(--surface-soft);
+  font: 500 15px/22px var(--font);
+  color: var(--text-title);
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background var(--ease), border-color var(--ease);
+}
+.mv-chip[aria-pressed='true'] {
+  border-color: var(--brand);
+  background: var(--table-selected);
+  color: var(--brand);
+  font-weight: 650;
+}
+
+/* 사진 자리(아직 안 찍음): 안내 + 찍기 버튼 */
+.mv-photo-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  padding: 24px 20px;
+  border: 2px dashed var(--blue-300);
+  border-radius: var(--radius-control);
+  background: var(--surface-soft);
+  text-align: center;
+}
+.mv-photo-empty > p {
+  font: 500 16px/24px var(--font);
+  color: var(--text-title);
+  text-wrap: balance;
+}
+.mv-photo-empty .photo-pick-stack,
+.mv-photo-empty .photo-pick-row {
+  width: 100%;
+}
+.mv-photo-shot {
+  aspect-ratio: 16 / 9;
+}
+.mv-photo-shot img {
+  object-fit: cover;
+}
+.mv-photo-btn {
+  position: relative;
+  display: block;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  overflow: hidden;
+  border-radius: var(--radius-control);
+  background: var(--blue-100);
+  cursor: zoom-in;
+}
+.mv-photo-zoom {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  max-height: 70dvh;
+  overflow: hidden;
+  border-radius: var(--radius-control);
+  background: var(--blue-100);
+}
+
+/* 띠 + 버튼 줄(직접 입력·다시 시도) */
+.mv-band-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 8px;
+}
+
+/* 읽기 전용 큰 숫자(닫힌 운행의 도착 누적 주행거리) */
+.mv-readout {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.mv-readout-label {
+  font: 500 16px/24px var(--font);
+  color: var(--text-title);
+}
+.mv-readout .reading {
+  font: 600 36px/44px var(--font);
+}
+
+/* 아래 고정 영역: 합계 한 줄, 버튼 위 경고·안내 한 줄 */
+.mv-bar-sum {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  font: 500 16px/24px var(--font);
+  color: var(--text-muted);
+}
+.mv-bar-sum strong {
+  min-width: 0;
+  font: 600 18px/26px var(--font);
+  color: var(--text-title);
+  font-variant-numeric: tabular-nums;
+}
+.mv-bar-sum .btn-link {
+  flex: none;
+  min-height: 44px;
+  margin-right: -12px;
+}
+/* 개인차량: 접힌 운행 정보 한 줄(U-24) */
+.mv-info-sum {
+  font: 500 16px/24px var(--font);
+  color: var(--text-body);
+  font-variant-numeric: tabular-nums;
+}
+.mv-action-warn {
+  font: 500 14px/20px var(--font);
+  color: var(--warning-fg);
+  text-align: center;
+  text-wrap: pretty;
+}
+.mv-action-hint {
+  font: 500 14px/20px var(--font);
+  color: var(--text-muted);
+  text-align: center;
+  text-wrap: pretty;
+}
+.mv-action-error {
+  font: 500 14px/20px var(--font);
+  color: var(--danger-fg);
+  text-align: center;
+  text-wrap: pretty;
+}
+/* 고정 영역에 줄이 더 있는 화면(합계 + 안내 + 버튼): 내용 끝이 가려지지 않게 */
+@media (max-width: 639px) {
+  .mobile.mv2.mv-bar-tall {
+    padding-bottom: calc(196px + env(safe-area-inset-bottom));
+  }
+}
+
+/* 비용 합계 */
+.mv-cost-sum {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 16px;
+  margin: 0;
+  padding-top: 16px;
+  border-top: 1px solid var(--blue-200);
+}
+.mv-cost-sum dt {
+  font: 500 16px/24px var(--font);
+  color: var(--text-body);
+}
+.mv-cost-sum dd {
+  margin: 0;
+  font: 600 24px/32px var(--font);
+  color: var(--text-title);
+  letter-spacing: -0.02em;
+  font-variant-numeric: tabular-nums;
+}
+.mv-cost-sum + .field-hint {
+  margin-top: -8px;
+}
+
+/* 구간 목록: 고른 줄은 체크, 고르지 않은 줄도 자리를 맞춘다 */
+.mv-choice-check {
+  flex: none;
+  width: 24px;
+  height: 24px;
+  color: var(--brand);
+}
+.choice[aria-pressed='false'] .mv-choice-check {
+  visibility: hidden;
+}
+.mv2 .choice .choice-title {
+  overflow-wrap: anywhere;
+}
+.mv-choice-text {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+/* 날짜 고르기 패널 안 달력 아래 한 줄 */
+.mv-cal-note {
+  margin-top: 4px;
+}
+
+/* 선택 칸(프로젝트 등) */
+.mv2 .field .select-wrap {
+  width: 100%;
+}
+
+/* 내 기록: 행 안의 할 일 버튼(글줄 아래 왼쪽) */
+.mv2 .lrow-main .mv-lrow-action {
+  align-self: flex-start;
+  min-height: 44px;
+  margin-top: 8px;
+  padding: 0 16px;
+  font: 600 15px/22px var(--font);
+}
+/* 내 기록 줄: 일시·사유가 잘리지 않게 줄바꿈(목업 08). 낱말 중간에서 끊지 않음 */
+.mv2 .lrow-line,
+.mv2 .lrow-body {
+  white-space: normal;
+  overflow: visible;
+  text-overflow: clip;
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}
+/* 휴대폰 묶음 안 둘째 줄부터 두 줄로 자르는 공용 규칙(list.css)을 풀어 일시·구간 거리 줄은 다 보이게 */
+.mv2 .lrow-indent .lrow-line + .lrow-line {
+  display: block;
+  -webkit-line-clamp: none;
+}
+/* 이유 줄은 두 줄까지(list.css .lrow-meta와 같은 줄 수 제한). 전체 문장은 한 건 화면에서 본다 */
+.mv2 .lrow-meta .lrow-line.mv-reason {
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.mv2 .lrow-meta .mv-warn-line {
+  display: block;
+  color: var(--warning-fg);
+}
+.mv2 .tab-head-value small {
+  margin-left: 2px;
+  font: 500 18px/26px var(--font);
+  color: var(--text-muted);
+}
+.mv-export-error {
+  margin-top: 12px;
+}
+.mv2 .lrow-value small {
+  margin-left: 1px;
+  font-weight: 500;
+  color: var(--text-muted);
+}
+
+/* 내 운행 한 건: 들른 곳 순서, 주유 여러 건 */
+.mv-detail-stops {
+  margin: 0;
+  padding-left: 20px;
+  font: 400 16px/24px var(--font);
+  color: var(--text-body);
+}
+.mv-detail-stops li + li {
+  margin-top: 4px;
+}
+.mv-fuel-item + .mv-fuel-item {
+  margin-top: 16px;
+  padding-top: 16px;
+  border-top: 1px solid var(--line);
+}
+.mv-src-line {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 6px;
+}
+
+/* 개인차량: 출발·도착 시각 두 칸 아래 한 줄 */
+.mv-time-error {
+  margin-top: 6px;
+}
+
+/* 개인차량: 고른 구간 아래 도로 거리 한 줄 + [고치기] */
+.mv-route-note {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.mv-route-note > p {
+  min-width: 0;
+  text-wrap: pretty;
+}
+.mv-route-note > .btn-link {
+  flex: none;
+  margin-right: -12px;
+}
+.mv-route-name {
+  font: 600 16px/24px var(--font);
+  color: var(--text-title);
+  overflow-wrap: anywhere;
+}
+/* 내 기록: 구간 거리 운행의 한 줄(누적 주행거리 대신) */
+.mv-route-line {
+  font: 500 14px/20px var(--font);
+  color: var(--text-muted);
+}
+
+@media (min-width: 1024px) {
+  .mv-cols {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    align-items: start;
+    gap: 32px;
+  }
+}

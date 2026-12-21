@@ -1,0 +1,28 @@
+/* 차 그림(CarImg). 줄 안 정렬·흐림은 각 화면 CSS(dm-li, wm-li)가 정한다 */
+.car-img {
+  flex: none;
+  display: block;
+  width: 56px;
+  height: 42px;
+  object-fit: cover;
+  border-radius: var(--radius-control);
+  background: var(--surface-soft);
+  border: 1px solid var(--blue-200);
+}
+.car-img.lg {
+  width: 120px;
+  height: 90px;
+}
+.car-img.txt {
+  display: grid;
+  place-items: center;
+  padding: 2px;
+  color: var(--text-muted);
+  font: 600 11px/14px var(--font);
+  text-align: center;
+  word-break: keep-all;
+}
+.car-img.lg.txt {
+  font-size: 15px;
+  line-height: 20px;
+}

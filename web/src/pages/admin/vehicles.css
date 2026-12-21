@@ -1,0 +1,122 @@
+/* 차량·정비(목업 a5·a5b, mockups/work-site/ws.css .split · .pane) */
+.vh-split {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 360px;
+  gap: 16px;
+  align-items: start;
+  margin-top: 16px;
+}
+.ws-bar + .gt-wrap {
+  margin-top: 16px;
+}
+.vh-pane {
+  padding: 20px;
+  border: 1px solid var(--blue-200);
+  border-radius: var(--radius-control);
+  background: var(--surface-soft);
+}
+.vh-pane h2 {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  font: 600 18px/26px var(--font);
+  color: var(--text-title);
+}
+.vh-pane h2 small {
+  font: 400 14px/20px var(--font);
+  color: var(--text-muted);
+  font-variant-numeric: tabular-nums;
+}
+.vh-pane h3 {
+  margin-top: 20px;
+  font: 600 14px/20px var(--font);
+  color: var(--text-title);
+}
+.vh-acts {
+  display: flex;
+  gap: 8px;
+  margin-top: 10px;
+}
+.vh-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: 36px;
+  padding: 4px 0;
+  border-bottom: 1px solid var(--blue-200);
+  font: 400 14px/20px var(--font);
+  font-variant-numeric: tabular-nums;
+}
+.vh-row > span:first-child {
+  color: var(--text-muted);
+}
+.vh-row > span:last-child {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+.vh-mini {
+  margin-top: 8px;
+  border-radius: 8px;
+}
+.vh-mini .gt {
+  font-size: 13px;
+}
+.vh-pane .btn-link.gt-btn {
+  height: 24px;
+  min-height: 24px;
+  padding: 0 4px;
+  font: 600 13px/18px var(--font);
+}
+.vh-more {
+  margin-top: 10px;
+}
+.vh-more .btn-link {
+  min-height: 0;
+  padding: 0;
+  font: 600 14px/20px var(--font);
+}
+.vh-more .btn-link:hover {
+  background: none;
+  text-decoration: underline;
+}
+.vh-fail {
+  margin-top: 16px;
+  font: 400 14px/20px var(--font);
+  color: var(--danger-fg);
+}
+.vh-fail button {
+  border: 0;
+  background: none;
+  font: 600 14px/20px var(--font);
+  color: var(--brand);
+  cursor: pointer;
+}
+@media (max-width: 1399px) {
+  .vh-split {
+    grid-template-columns: minmax(0, 1fr) 320px;
+  }
+}
+@media (max-width: 1100px) {
+  .vh-split {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+/* 패널 작은 표: 항목 이름은 말줄임 없이 줄을 바꾸고, 표가 패널 폭을 넘지 않게 */
+.vh-mini .gt th,
+.vh-mini .gt td {
+  padding: 0 6px;
+}
+.vh-mini .gt td:first-child {
+  white-space: normal;
+  word-break: keep-all;
+}
+.vh-mini .gt td.gt-act .gt-btn {
+  padding: 0 6px;
+}
+@media (max-width: 1365px) {
+  .vh-pane {
+    padding: 16px;
+  }
+}

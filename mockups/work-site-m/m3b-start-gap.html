@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>M3 출발 · 앞 운행과 차이</title>
+    <link rel="stylesheet" href="../../web/node_modules/pretendard/dist/web/variable/pretendardvariable-dynamic-subset.css" />
+    <link rel="stylesheet" href="../../web/src/styles/tokens.css" />
+    <link rel="stylesheet" href="../../web/src/styles/base.css" />
+    <link rel="stylesheet" href="m.css" />
+  </head>
+  <body>
+    <main class="m has-bar">
+      <header class="appbar">
+        <button type="button" class="icon-btn" aria-label="뒤로"><svg class="ic" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg></button>
+        <h1>출발</h1>
+      </header>
+      <div class="car-head"><img class="car-img" src="../../web/public/cars/carnival.jpg" alt="" /><p class="name">카니발<span class="plate">09허1209</span></p><a class="btn-text side-link" href="#">다른 차 타기</a></div>
+      <p class="k" style="margin-top:16px;color:var(--text-muted);font:500 15px/22px var(--font)">누적 주행거리</p>
+      <div class="photo" style="margin-top:8px">
+        계기판 사진
+        <button type="button" class="icon-btn rot" aria-label="사진 돌리기"><svg class="ic" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-9-9c2.52 0 4.93 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/></svg></button>
+      </div>
+      <div class="reading" style="margin-top:12px">
+        <div class="row">
+          <p class="big">15,638<small>km</small></p>
+          <button type="button" class="btn btn-sec btn-sm">수정</button>
+        </div>
+        <p class="help warn">앞 운행 도착 15,583km보다 <b>55km</b> 많습니다</p>
+      </div>
+    </main>
+    <div class="bar"><div class="two"><button type="button" class="btn btn-sec">다시 찍기</button><button type="button" class="btn btn-primary">출발</button></div></div>
+    <div class="dim"></div>
+    <div class="sheet" role="dialog" aria-labelledby="t">
+      <div class="grip"></div>
+      <h2 id="t">15,638km로 출발하시겠습니까?</h2>
+      <p class="body num">앞 운행 도착 15,583km</p>
+      <div class="acts">
+        <button type="button" class="btn btn-sec">수정</button>
+        <button type="button" class="btn btn-primary">출발</button>
+      </div>
+    </div>
+  </body>
+</html>

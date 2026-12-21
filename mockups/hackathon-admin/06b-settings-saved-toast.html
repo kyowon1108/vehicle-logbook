@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>관리자 · 설정 · 저장</title>
+    <link rel="stylesheet" href="../../web/node_modules/pretendard/dist/web/variable/pretendardvariable-dynamic-subset.css" />
+    <link rel="stylesheet" href="../../web/src/styles/tokens.css" />
+    <link rel="stylesheet" href="../../web/src/styles/base.css" />
+    <link rel="stylesheet" href="../../web/src/styles/components.css" />
+    <link rel="stylesheet" href="../_kit/mock.css" />
+    <link rel="stylesheet" href="screen.css" />
+  </head>
+  <body>
+    <div class="topbar">
+      <div class="topbar-left">
+        <strong class="brand-name">차량 운행일지</strong>
+        <nav class="nav" aria-label="관리자 메뉴">
+          <a href="01-trips.html">운행 기록</a>
+          <a href="05-reservations.html">예약</a>
+          <a href="04-vehicles.html">차량</a>
+          <a href="06-settings.html" class="active" aria-current="page">설정</a>
+        </nav>
+      </div>
+      <span class="topbar-user">최서연 · P&amp;C팀</span>
+    </div>
+    <main class="page">
+      <div class="page-head"><h1 class="t-page">설정</h1></div>
+      <section class="panel settings stack-sm" aria-labelledby="h-fuel">
+        <div class="section-head">
+          <h2 class="t-section" id="h-fuel">유류 단가</h2>
+          <button type="button" class="btn btn-primary">저장</button>
+        </div>
+        <div class="field">
+          <label for="fuel">개인차량 유류 단가</label>
+          <div class="input-unit input-unit-wide field-narrow"><input id="fuel" class="input num" inputmode="numeric" value="200" aria-describedby="fuel-hint" /><span>원/km</span></div>
+          <p class="field-hint" id="fuel-hint">개인차량 경비 정산서의 기준 단가로 들어갑니다. 기본 190원/km</p>
+        </div>
+      </section>
+    </main>
+    <div class="toast toast-web" role="status">유류 단가를 200원으로 바꿨습니다</div>
+  </body>
+</html>

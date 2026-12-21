@@ -1,0 +1,1293 @@
+/* 차량 예약 화면 전용 스타일. 색·크기는 tokens.css 변수만 쓴다.
+   모바일 우선(.mobile.rsv), 640~1023px 가운데 720px, 1024px 이상 상단 메뉴 + 제목 줄 오른쪽 버튼. */
+
+.rsv-shell {
+  word-break: keep-all;
+}
+.rsv-shell :is(h1, h2) {
+  overflow-wrap: break-word;
+  text-wrap: pretty;
+}
+
+/* 데스크톱 상단 메뉴 */
+.rsv-shell .rsv-topbar {
+  display: none;
+}
+.rsv-shell .rsv-brand {
+  font: 600 18px/26px var(--font);
+  color: var(--text-title);
+  letter-spacing: -0.02em;
+  white-space: nowrap;
+}
+.rsv-shell .rsv-topbar-right {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-left: auto;
+}
+.rsv-shell .rsv-topbar-user {
+  font: 500 14px/20px var(--font);
+  color: var(--text-muted);
+  white-space: nowrap;
+}
+
+/* 데스크톱 제목 줄 */
+.rsv-shell .rsv-page-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 24px;
+}
+.rsv-shell .rsv-head-title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+.rsv-shell .rsv-actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-left: auto;
+}
+.rsv-shell .rsv-back-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  margin-left: -8px;
+  border: 0;
+  border-radius: var(--radius-control);
+  background: transparent;
+  color: var(--text-title);
+  cursor: pointer;
+}
+.rsv-shell .rsv-back-link:hover {
+  background: var(--blue-100);
+}
+
+/* 텍스트 버튼(덜 쓰는 보조 동작) */
+.rsv-shell .rsv-btn-text {
+  background: transparent;
+  color: var(--brand);
+}
+.rsv-shell .rsv-btn-text:not(:disabled):hover {
+  background: var(--blue-100);
+}
+
+@media (max-width: 1023px) {
+  .rsv-shell .rsv-only-desktop {
+    display: none !important;
+  }
+  .rsv-shell .rsv.rsv-bar-2 {
+    padding-bottom: calc(168px + env(safe-area-inset-bottom));
+  }
+  .rsv-shell .rsv-tabs button {
+    min-height: 44px;
+  }
+}
+
+@media (min-width: 640px) {
+  .rsv-shell .mobile.rsv {
+    max-width: 720px;
+  }
+}
+
+@media (min-width: 1024px) {
+  .rsv-shell .rsv-only-mobile {
+    display: none !important;
+  }
+  .rsv-shell .rsv-topbar {
+    display: flex;
+    justify-content: flex-start;
+  }
+  .rsv-shell .rsv-topbar .nav {
+    margin-left: 24px;
+  }
+  .rsv-shell .mobile.rsv {
+    --button-height: 38px;
+    --button-pad-x: 14px;
+    --button-font: 650 14px/20px var(--font);
+    --input-height: 40px;
+    --input-pad-x: 12px;
+    --card-padding: 24px;
+    --page-pad: 32px;
+    max-width: var(--page-max);
+    min-height: 0;
+    padding: 8px var(--page-pad) 48px;
+  }
+  .rsv-shell .mobile.rsv.rsv-narrow {
+    max-width: 1344px;
+  }
+  .rsv-shell .rsv .appbar,
+  .rsv-shell .rsv .action-bar {
+    display: none;
+  }
+}
+
+/* 로딩 / 오류 상태 */
+.rsv-shell .rsv-loading {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 24px 0;
+  font: 500 15px/22px var(--font);
+  color: var(--text-muted);
+}
+.rsv-shell .rsv-error-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+/* 예약 목록 */
+.rsv-shell .rsv-group-title {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+}
+.rsv-shell .rsv-count {
+  font: 500 16px/24px var(--font);
+  color: var(--text-muted);
+  font-variant-numeric: tabular-nums;
+}
+.rsv-shell .rsv-rows {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.rsv-shell .rsv-rows li + li {
+  border-top: 1px solid var(--blue-200);
+}
+.rsv-shell .rsv-row {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 16px 0;
+  border-radius: var(--radius-control);
+  color: inherit;
+  transition: background var(--ease);
+}
+.rsv-shell .rsv-rows li:first-child .rsv-row {
+  padding-top: 4px;
+}
+.rsv-shell .rsv-rows li:last-child .rsv-row {
+  padding-bottom: 4px;
+}
+.rsv-shell .rsv-row-top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+}
+.rsv-shell .rsv-row-top .vehicle-row {
+  flex: 1;
+  min-width: 0;
+}
+.rsv-shell .rsv-row-info {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.rsv-shell .rsv-period {
+  font: 500 16px/24px var(--font);
+  color: var(--text-title);
+  font-variant-numeric: tabular-nums;
+}
+.rsv-shell .rsv-meta {
+  font: 400 14px/20px var(--font);
+  color: var(--text-muted);
+}
+.rsv-shell .rsv-row.is-muted .choice-title,
+.rsv-shell .rsv-row.is-muted .plate,
+.rsv-shell .rsv-row.is-muted .rsv-period {
+  color: var(--text-muted);
+}
+.rsv-shell .rsv-row.is-muted .car-thumb {
+  opacity: 0.55;
+}
+
+@media (min-width: 1024px) {
+  .rsv-shell .rsv-rows {
+    margin: 0 -16px;
+  }
+  .rsv-shell .rsv-row {
+    display: grid;
+    grid-template-columns: minmax(220px, 280px) 220px minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 24px;
+    padding: 12px 16px;
+  }
+  .rsv-shell .rsv-rows li:first-child .rsv-row,
+  .rsv-shell .rsv-rows li:last-child .rsv-row {
+    padding: 12px 16px;
+  }
+  .rsv-shell .rsv-row:hover {
+    background: var(--table-hover);
+  }
+  .rsv-shell .rsv-row-top {
+    display: contents;
+  }
+  .rsv-shell .rsv-row-top .vehicle-row {
+    grid-column: 1;
+  }
+  .rsv-shell .rsv-row-top .badge {
+    grid-column: 4;
+    grid-row: 1;
+    justify-self: end;
+  }
+  .rsv-shell .rsv-row-info {
+    display: contents;
+  }
+  .rsv-shell .rsv-period {
+    grid-column: 2;
+    grid-row: 1;
+  }
+  .rsv-shell .rsv-meta {
+    grid-column: 3;
+    grid-row: 1;
+    font: 400 16px/24px var(--font);
+    color: var(--text-body);
+  }
+}
+
+/* 빈 상태 */
+.rsv-shell .rsv-empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+  padding: 48px 0;
+  text-align: center;
+  font: 500 16px/24px var(--font);
+  color: var(--text-muted);
+}
+
+/* 상세 화면 */
+.rsv-shell .rsv-detail-grid {
+  display: grid;
+  gap: 24px;
+}
+@media (min-width: 1024px) {
+  .rsv-shell .rsv-detail-grid {
+    grid-template-columns: minmax(0, 440px) minmax(0, 1fr);
+    gap: 40px;
+    align-items: start;
+  }
+}
+.rsv-shell .rsv-veh-block {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+.rsv-shell .rsv-veh-status {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+.rsv-shell .rsv-veh-num {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  padding-top: 12px;
+  border-top: 1px solid var(--blue-200);
+  font: 400 16px/24px var(--font);
+  color: var(--text-muted);
+}
+.rsv-shell .rsv-veh-num strong {
+  font: 600 20px/28px var(--font);
+  color: var(--text-title);
+  font-variant-numeric: tabular-nums;
+}
+.rsv-shell .rsv-kv {
+  display: grid;
+  grid-template-columns: max-content minmax(0, 1fr);
+  gap: 12px 24px;
+  margin: 0;
+  font: 400 16px/24px var(--font);
+}
+.rsv-shell .rsv-kv dt {
+  color: var(--text-muted);
+}
+.rsv-shell .rsv-kv dd {
+  margin: 0;
+  color: var(--text-title);
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
+}
+.rsv-shell .rsv-kv .rsv-kv-strong {
+  font-weight: 600;
+}
+@media (min-width: 1024px) {
+  .rsv-shell .rsv-kv {
+    grid-template-columns: 120px minmax(0, 1fr);
+    gap: 16px 24px;
+    font: 400 18px/28px var(--font);
+  }
+  .rsv-shell .rsv-kv dd {
+    text-align: left;
+  }
+}
+.rsv-shell .rsv-panel-foot {
+  display: flex;
+  justify-content: center;
+  margin-top: 16px;
+  padding-top: 8px;
+  border-top: 1px solid var(--blue-200);
+}
+.rsv-shell .rsv-panel-foot .btn {
+  min-height: 44px;
+}
+
+/* 새 예약 / 예약 변경 폼 */
+.rsv-shell .rsv-form-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 20px;
+}
+@media (min-width: 640px) {
+  .rsv-shell .rsv-form-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .rsv-shell .rsv-form-grid .rsv-span-2 {
+    grid-column: 1 / -1;
+  }
+}
+.rsv-shell .rsv-field-label {
+  font: 500 16px/24px var(--font);
+  color: var(--text-title);
+}
+.rsv-shell .rsv-field-optional {
+  font-weight: 400;
+  color: var(--text-muted);
+}
+.rsv-shell .rsv-static-value {
+  display: flex;
+  align-items: center;
+  min-height: 24px;
+  font: 500 16px/24px var(--font);
+  color: var(--text-title);
+}
+.rsv-shell .rsv-dt-pair {
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+  gap: 8px;
+}
+.rsv-shell .rsv-dt-pair .input {
+  font-variant-numeric: tabular-nums;
+}
+.rsv-shell .rsv-form-summary {
+  font: 600 14px/20px var(--font);
+  color: var(--danger-fg);
+}
+
+/* 탭(일반업무 / 출퇴근): 둥근 사각형, 밑줄 금지 */
+.rsv-shell .rsv-tabs {
+  display: flex;
+  width: 100%;
+  gap: 2px;
+  padding: 3px;
+  border-radius: var(--radius-control);
+  background: var(--blue-100);
+}
+.rsv-shell .rsv-tabs button {
+  flex: 1;
+  min-height: 34px;
+  padding: 0 14px;
+  border: 0;
+  border-radius: var(--radius-tab);
+  background: transparent;
+  font: 500 14px/20px var(--font);
+  color: var(--text-title);
+  cursor: pointer;
+  transition: background var(--ease), color var(--ease);
+}
+.rsv-shell .rsv-tabs button[aria-selected='true'] {
+  background: var(--brand);
+  color: var(--white);
+  font-weight: 650;
+}
+
+/* 선택 상자 */
+.rsv-shell .rsv-select-wrap {
+  position: relative;
+  width: 100%;
+}
+.rsv-shell .rsv-select-wrap select.input {
+  padding-right: 44px;
+  -webkit-appearance: none;
+  appearance: none;
+}
+.rsv-shell .rsv-select-wrap > svg {
+  position: absolute;
+  right: 14px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--text-muted);
+  pointer-events: none;
+}
+.rsv-shell .rsv-select-wrap select.input.is-empty {
+  color: var(--text-muted);
+}
+
+/* 차량 선택 줄: VehicleBlock 미리보기 + 선택 상자 */
+.rsv-shell .rsv-vehicle-pick {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+@media (min-width: 640px) {
+  .rsv-shell .rsv-vehicle-pick {
+    flex-direction: row;
+    align-items: center;
+  }
+  .rsv-shell .rsv-vehicle-pick .vehicle-row {
+    width: auto;
+    flex: none;
+    min-width: 200px;
+  }
+  .rsv-shell .rsv-vehicle-pick .rsv-select-wrap {
+    flex: 1;
+  }
+}
+
+/* 가장 가까운 빈 시간 제안 */
+.rsv-shell .rsv-suggest {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 10px 10px 16px;
+  border: 1px solid var(--input-border);
+  border-radius: var(--radius-control);
+  background: var(--input-bg);
+  font: 400 14px/20px var(--font);
+  color: var(--text-muted);
+}
+.rsv-shell .rsv-suggest strong {
+  display: block;
+  font: 600 16px/24px var(--font);
+  color: var(--text-title);
+  font-variant-numeric: tabular-nums;
+}
+.rsv-shell .rsv-suggest .btn {
+  flex: none;
+  min-height: 44px;
+}
+@media (min-width: 1024px) {
+  .rsv-shell .rsv-suggest .btn {
+    min-height: 36px;
+  }
+}
+
+/* 날짜 선택 */
+.rsv-shell .rsv-date-nav {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.rsv-shell .rsv-date-nav .input {
+  flex: 1;
+  min-width: 0;
+  text-align: center;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+.rsv-shell .rsv-icon-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  width: 44px;
+  height: 44px;
+  border: 0;
+  border-radius: var(--radius-control);
+  background: var(--blue-100);
+  color: var(--text-title);
+  cursor: pointer;
+  transition: background var(--ease);
+}
+.rsv-shell .rsv-icon-btn:hover {
+  background: var(--blue-200);
+}
+.rsv-shell .rsv-icon-btn-plain {
+  background: transparent;
+}
+.rsv-shell .rsv-icon-btn-plain:hover {
+  background: var(--blue-100);
+}
+@media (min-width: 1024px) {
+  .rsv-shell .rsv-date-nav {
+    width: min(100%, 300px);
+  }
+  .rsv-shell .rsv-icon-btn {
+    width: 40px;
+    height: 40px;
+  }
+}
+
+/* ===== 새 예약 세 단계(1 차량 → 2 시간 → 3 내용) ===== */
+
+/* 휴대폰 단계 머리: 뒤로 + "1/3 차량 고르기" + 진행 막대 */
+.rsv-shell .rsv-stepbar {
+  margin-bottom: 0;
+}
+.rsv-shell .rsv-stepbar h1 {
+  font: 600 18px/26px var(--font);
+  color: var(--text-title);
+}
+.rsv-shell .rsv-stepbar-count {
+  margin-right: 4px;
+  color: var(--brand);
+  font-variant-numeric: tabular-nums;
+}
+.rsv-shell .rsv-progress {
+  height: 4px;
+  margin: 0 0 16px;
+  border-radius: var(--radius-pill);
+  background: var(--blue-100);
+  overflow: hidden;
+}
+.rsv-shell .rsv-progress i {
+  display: block;
+  height: 100%;
+  background: var(--brand);
+  transition: width 0.2s ease;
+}
+
+/* 데스크톱 단계 표시 */
+.rsv-shell .rsv-stepper {
+  display: flex;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.rsv-shell .rsv-stepper li {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 12px 6px 6px;
+  border-radius: var(--radius-control);
+  font: 500 14px/20px var(--font);
+  color: var(--text-muted);
+}
+.rsv-shell .rsv-stepper li span {
+  display: inline-grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: var(--blue-100);
+  font: 600 13px/1 var(--font);
+  color: var(--text-muted);
+}
+.rsv-shell .rsv-stepper li.is-done span {
+  background: var(--blue-200);
+  color: var(--brand);
+}
+.rsv-shell .rsv-stepper li.is-current {
+  background: var(--blue-100);
+  color: var(--text-title);
+  font-weight: 600;
+}
+.rsv-shell .rsv-stepper li.is-current span {
+  background: var(--brand);
+  color: var(--white);
+}
+
+/* 날짜 고르기: ‹ 오늘 12/19(토) › (가운데를 누르면 달력) */
+.rsv-shell .rsv-datebar {
+  display: grid;
+  grid-template-columns: 44px minmax(0, 1fr) 44px;
+  align-items: center;
+  gap: 8px;
+}
+.rsv-shell .rsv-datebar .rsv-icon-btn {
+  width: 44px;
+  height: 44px;
+}
+.rsv-shell .rsv-icon-btn:disabled {
+  opacity: 0.35;
+  cursor: default;
+  background: transparent;
+}
+.rsv-shell .rsv-date-btn {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 48px;
+  border: 1px solid var(--input-border);
+  border-radius: var(--radius-control);
+  background: var(--input-bg);
+  font: 600 18px/26px var(--font);
+  color: var(--text-title);
+  font-variant-numeric: tabular-nums;
+  cursor: pointer;
+}
+.rsv-shell .rsv-date-btn:hover {
+  background: var(--table-hover);
+}
+.rsv-shell .rsv-date-btn:focus-visible,
+.rsv-shell .rsv-date-btn:focus-within {
+  outline: none;
+  border-color: var(--accent);
+  box-shadow: var(--focus-ring);
+}
+
+/* 2단계: 차 한 줄 */
+.rsv-shell .rsv-carline {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.rsv-shell .rsv-carline-img {
+  width: 56px;
+  height: 42px;
+  flex: none;
+  border-radius: var(--radius-control);
+  background: var(--white);
+  object-fit: cover;
+}
+.rsv-shell .rsv-carline-text p:first-child {
+  font: 400 16px/24px var(--font);
+  color: var(--text-title);
+}
+.rsv-shell .rsv-carline-text b {
+  font-weight: 600;
+}
+.rsv-shell .plate {
+  font-variant-numeric: tabular-nums;
+}
+.rsv-shell .rsv-carline .plate,
+.rsv-shell .rsv-summary .plate {
+  font: 400 14px/20px var(--font);
+  color: var(--text-muted);
+}
+.rsv-shell .rsv-help {
+  font: 400 14px/20px var(--font);
+  color: var(--text-muted);
+}
+
+/* 고른 시간 큰 글자 + 한 줄 */
+.rsv-shell .rsv-range {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.rsv-shell .rsv-range-big {
+  font: 600 24px/32px var(--font);
+  letter-spacing: -0.02em;
+  color: var(--text-title);
+  font-variant-numeric: tabular-nums;
+}
+.rsv-shell .rsv-range-big > span {
+  font: 500 18px/26px var(--font);
+  letter-spacing: 0;
+  color: var(--text-muted);
+}
+.rsv-shell .rsv-range-big .rsv-range-empty {
+  font: 600 20px/32px var(--font);
+}
+.rsv-shell .action-bar .rsv-range {
+  padding-bottom: 4px;
+}
+
+/* 하루 안 / 여러 날 */
+.rsv-shell .rsv-mode button {
+  white-space: nowrap;
+}
+.rsv-shell .rsv-range.is-multi .rsv-range-big {
+  font-size: 20px;
+  line-height: 28px;
+}
+.rsv-shell .rsv-range.is-multi .rsv-range-big > span {
+  font-size: 16px;
+}
+.rsv-shell .rsv-time-selects.is-multi > .field:first-child {
+  grid-column: 1 / -1;
+}
+
+/* 빠른 선택 */
+.rsv-shell .rsv-chips {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+.rsv-shell .rsv-chip {
+  min-height: 44px;
+  padding: 0 12px;
+  border: 1px solid transparent;
+  border-radius: var(--radius-control);
+  background: var(--blue-100);
+  font: 650 14px/20px var(--font);
+  color: var(--text-title);
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background-color var(--ease);
+}
+.rsv-shell .rsv-chip:not(:disabled):active {
+  background: var(--blue-200);
+}
+.rsv-shell .rsv-chip[aria-pressed='true'] {
+  background: var(--brand);
+  color: var(--white);
+}
+.rsv-shell .rsv-chip:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+.rsv-shell .rsv-chip:focus-visible {
+  outline: none;
+  box-shadow: var(--focus-ring);
+}
+.rsv-shell .rsv-time-selects {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+.rsv-shell .rsv-time-selects .input {
+  height: 48px;
+  font-variant-numeric: tabular-nums;
+}
+
+/* ===== 시간표(TimeGrid) ===== */
+.rsv-shell .tg {
+  --slots: 24;
+  position: relative;
+  display: grid;
+  user-select: none;
+  -webkit-user-select: none;
+}
+.rsv-shell .tg-axis {
+  position: relative;
+  font: 500 12px/16px var(--font);
+  color: var(--text-muted);
+  font-variant-numeric: tabular-nums;
+}
+.rsv-shell .tg-axis span {
+  position: absolute;
+}
+.rsv-shell .tg-body {
+  position: relative;
+  display: grid;
+  border: 1px solid var(--blue-200);
+  border-radius: var(--radius-control);
+  background: var(--input-bg);
+  overflow: hidden;
+}
+.rsv-shell .tg-slot {
+  position: relative;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+  transition: background-color var(--ease);
+}
+.rsv-shell .tg-slot:focus-visible {
+  outline: none;
+  box-shadow: inset 0 0 0 3px rgba(47, 111, 224, 0.3);
+  z-index: 4;
+}
+.rsv-shell .tg-slot:disabled {
+  cursor: default;
+}
+@media (hover: hover) {
+  .rsv-shell .tg-slot:not(:disabled):hover {
+    background: var(--table-hover);
+  }
+}
+.rsv-shell .tg-past,
+.rsv-shell .tg-block,
+.rsv-shell .tg-sel {
+  position: absolute;
+  pointer-events: none;
+}
+.rsv-shell .tg-past {
+  background: var(--blue-100);
+  opacity: 0.6;
+  z-index: 1;
+}
+.rsv-shell .tg-block {
+  z-index: 2;
+  display: flex;
+  gap: 2px 8px;
+  overflow: hidden;
+  padding: 4px 8px;
+  border-radius: var(--radius-tab);
+  background: var(--blue-200);
+  font: 400 13px/18px var(--font);
+  color: var(--text-title);
+  font-variant-numeric: tabular-nums;
+}
+.rsv-shell .tg-block b {
+  font-weight: 600;
+  white-space: nowrap;
+}
+.rsv-shell .tg-block span {
+  white-space: nowrap;
+  color: var(--text-body);
+}
+.rsv-shell .tg-block.is-conflict {
+  box-shadow: inset 0 0 0 1px var(--danger-button);
+  background: var(--danger-bg);
+}
+.rsv-shell .tg-block.is-conflict b,
+.rsv-shell .tg-block.is-conflict span {
+  color: var(--danger-fg);
+}
+.rsv-shell .tg-sel {
+  z-index: 3;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 2px solid var(--brand);
+  border-radius: var(--radius-tab);
+  background: rgba(211, 232, 255, 0.55);
+}
+.rsv-shell .tg-sel.is-conflict {
+  border-color: var(--danger-button);
+  background: rgba(254, 226, 226, 0.45);
+}
+.rsv-shell .tg-sel.is-pending {
+  border-style: dashed;
+}
+.rsv-shell .tg-sel-text {
+  padding: 0 6px;
+  border-radius: 6px;
+  background: var(--white);
+  font: 600 13px/18px var(--font);
+  color: var(--brand);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.rsv-shell .tg-sel.is-conflict .tg-sel-text {
+  color: var(--danger-fg);
+}
+/* 손잡이: 보이는 막대는 작고 누르는 자리는 44px */
+.rsv-shell .tg-handle {
+  position: absolute;
+  pointer-events: auto;
+  touch-action: none;
+  display: grid;
+  place-items: center;
+  z-index: 5;
+}
+.rsv-shell .tg-handle::after {
+  content: '';
+  border-radius: var(--radius-pill);
+  background: var(--brand);
+  box-shadow: 0 0 0 2px var(--white);
+}
+.rsv-shell .tg-sel.is-conflict .tg-handle::after {
+  background: var(--danger-button);
+}
+
+/* 세로(휴대폰): 왼쪽 시각, 30분 = 40px */
+.rsv-shell .tg-v {
+  grid-template-columns: 44px minmax(0, 1fr);
+}
+.rsv-shell .tg-v .tg-axis span {
+  left: 0;
+  top: calc(var(--p) * 100%);
+  transform: translateY(-50%);
+}
+.rsv-shell .tg-v .tg-axis span:first-child {
+  transform: none;
+}
+.rsv-shell .tg-v .tg-axis span:last-child {
+  transform: translateY(-100%);
+}
+.rsv-shell .tg-v .tg-body {
+  grid-template-rows: repeat(var(--slots), 36px);
+}
+.rsv-shell .tg-v .tg-slot + .tg-slot {
+  border-top: 1px dashed var(--blue-100);
+}
+.rsv-shell .tg-v .tg-slot.is-hour {
+  border-top: 1px solid var(--blue-200);
+}
+.rsv-shell .tg-v .tg-slot:first-child {
+  border-top: 0;
+}
+.rsv-shell .tg-v .tg-past,
+.rsv-shell .tg-v .tg-block,
+.rsv-shell .tg-v .tg-sel {
+  left: 4px;
+  right: 4px;
+  top: calc(var(--s) / var(--slots) * 100% + 2px);
+  height: calc((var(--e) - var(--s)) / var(--slots) * 100% - 4px);
+}
+.rsv-shell .tg-v .tg-past {
+  left: 0;
+  right: 0;
+  top: 0;
+}
+.rsv-shell .tg-v .tg-block {
+  align-items: flex-start;
+  flex-wrap: wrap;
+  align-content: flex-start;
+}
+.rsv-shell .tg-v .tg-handle {
+  left: 50%;
+  width: 56px;
+  height: 32px;
+  transform: translateX(-50%);
+}
+.rsv-shell .tg-v .tg-handle-start {
+  top: -17px;
+}
+.rsv-shell .tg-v .tg-handle-end {
+  bottom: -17px;
+}
+.rsv-shell .tg-v .tg-handle::after {
+  width: 28px;
+  height: 6px;
+}
+
+/* 가로(데스크톱): 위에 시각, 칸 24개 */
+.rsv-shell .tg-h {
+  grid-template-rows: 20px auto;
+  gap: 4px;
+}
+.rsv-shell .tg-h .tg-axis span {
+  top: 0;
+  left: calc(var(--p) * 100%);
+  transform: translateX(-50%);
+}
+.rsv-shell .tg-h .tg-axis span:first-child {
+  transform: none;
+}
+.rsv-shell .tg-h .tg-axis span:last-child {
+  transform: translateX(-100%);
+}
+.rsv-shell .tg-h .tg-body {
+  grid-template-columns: repeat(var(--slots), minmax(0, 1fr));
+  height: 112px;
+}
+.rsv-shell .tg-h .tg-slot + .tg-slot {
+  border-left: 1px dashed var(--blue-100);
+}
+.rsv-shell .tg-h .tg-slot.is-hour {
+  border-left: 1px solid var(--blue-200);
+}
+.rsv-shell .tg-h .tg-slot:first-child {
+  border-left: 0;
+}
+.rsv-shell .tg-h .tg-past,
+.rsv-shell .tg-h .tg-block,
+.rsv-shell .tg-h .tg-sel {
+  top: 6px;
+  bottom: 6px;
+  left: calc(var(--s) / var(--slots) * 100% + 2px);
+  width: calc((var(--e) - var(--s)) / var(--slots) * 100% - 4px);
+}
+.rsv-shell .tg-h .tg-past {
+  top: 0;
+  bottom: 0;
+  left: 0;
+}
+.rsv-shell .tg-h .tg-block {
+  top: 6px;
+  bottom: auto;
+  height: 52px;
+  flex-direction: column;
+  justify-content: center;
+}
+.rsv-shell .tg-h .tg-sel {
+  top: auto;
+  bottom: 6px;
+  height: 40px;
+}
+.rsv-shell .tg-h .tg-sel.is-pending,
+.rsv-shell .tg-h .tg-sel {
+  min-width: 0;
+}
+.rsv-shell .tg-h .tg-handle {
+  top: 50%;
+  width: 24px;
+  height: 44px;
+  transform: translateY(-50%);
+  cursor: ew-resize;
+}
+.rsv-shell .tg-h .tg-handle-start {
+  left: -13px;
+}
+.rsv-shell .tg-h .tg-handle-end {
+  right: -13px;
+}
+.rsv-shell .tg-h .tg-handle::after {
+  width: 6px;
+  height: 24px;
+}
+.rsv-shell .tg-h .tg-sel.is-narrow .tg-sel-text {
+  display: none;
+}
+.rsv-shell .rsv-day-list b {
+  font-weight: 600;
+  color: var(--text-body);
+}
+
+/* 3단계: 요약 카드 */
+.rsv-shell .rsv-summary {
+  display: grid;
+  grid-template-columns: 96px minmax(0, 1fr);
+  gap: 12px 16px;
+  align-items: center;
+  padding: 16px;
+  border: 1px solid var(--blue-200);
+  border-radius: var(--radius-control);
+  background: var(--surface-soft);
+}
+.rsv-shell .rsv-summary-img {
+  width: 96px;
+  height: 72px;
+  border-radius: var(--radius-control);
+  background: var(--white);
+  object-fit: cover;
+}
+.rsv-shell .rsv-summary-kv {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  margin: 0;
+}
+.rsv-shell .rsv-summary-kv div {
+  display: flex;
+  gap: 12px;
+  align-items: baseline;
+}
+.rsv-shell .rsv-summary-kv dt {
+  flex: none;
+  width: 32px;
+  font: 400 14px/20px var(--font);
+  color: var(--text-muted);
+}
+.rsv-shell .rsv-summary-kv dd {
+  margin: 0;
+  min-width: 0;
+  font: 500 16px/24px var(--font);
+  color: var(--text-title);
+  font-variant-numeric: tabular-nums;
+}
+.rsv-shell .rsv-summary-kv dd b {
+  font-weight: 600;
+}
+.rsv-shell .rsv-summary-time {
+  font-weight: 600 !important;
+}
+.rsv-shell .rsv-summary-err {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 12px;
+}
+.rsv-shell .rsv-flow .rsv-step3 .field + .field,
+.rsv-shell .rsv-flow .rsv-step3 .rsv-summary + .field {
+  margin-top: 8px;
+}
+
+/* 휴대폰: 2단계 아래 고정 영역이 더 높다(큰 글자 + 한 줄 + 버튼) */
+@media (max-width: 1023px) {
+  .rsv-shell .mobile.rsv.rsv-flow-step2 {
+    padding-bottom: calc(200px + env(safe-area-inset-bottom));
+  }
+  .rsv-shell .rsv-flow .action-bar {
+    border-top: 1px solid var(--line);
+  }
+  .rsv-shell .rsv-flow .action-bar-inner {
+    gap: 8px;
+  }
+}
+@media (min-width: 640px) and (max-width: 1023px) {
+  .rsv-shell .rsv-chips {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+/* 데스크톱: 왼쪽 차량 목록 + 오른쪽 단계 */
+@media (min-width: 1024px) {
+  .rsv-shell .mobile.rsv.rsv-flow {
+    max-width: calc(1120px + 2 * var(--page-pad));
+  }
+  .rsv-shell .rsv-flow-grid {
+    display: grid;
+    grid-template-columns: minmax(340px, 400px) minmax(0, 1fr);
+    gap: 24px;
+    align-items: start;
+  }
+  .rsv-shell .rsv-flow-right {
+    min-height: 420px;
+  }
+  .rsv-shell .rsv-panel-head {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .rsv-shell .rsv-panel-head h2 {
+    flex: 1;
+    min-width: 0;
+  }
+  .rsv-shell .rsv-panel-head .rsv-back-link {
+    margin-left: -8px;
+  }
+  .rsv-shell .rsv-chips {
+    grid-template-columns: repeat(4, max-content);
+  }
+  .rsv-shell .rsv-chip {
+    min-height: 38px;
+  }
+  .rsv-shell .rsv-time-selects {
+    grid-template-columns: repeat(2, minmax(0, 200px));
+  }
+  .rsv-shell .rsv-time-selects.is-multi {
+    grid-template-columns: repeat(3, minmax(0, 200px));
+  }
+  .rsv-shell .rsv-time-selects.is-multi > .field:first-child {
+    grid-column: auto;
+  }
+  .rsv-shell .rsv-mode {
+    max-width: 320px;
+  }
+  .rsv-shell .rsv-time-selects .input {
+    height: 40px;
+    font-size: 14px;
+  }
+  .rsv-shell .rsv-step3 {
+    max-width: 640px;
+  }
+}
+
+/* 휴대폰: 차량 고르기 목록은 화면 끝까지(단계 화면, 글자 칸 넓히기) */
+@media (max-width: 639px) {
+  .rsv-shell .rsv-step1 .lpanel {
+    margin: 0 calc(-1 * var(--page-pad));
+    border-radius: 0;
+    border-left: 0;
+    border-right: 0;
+  }
+}
+
+/* ===== 예약 목록: 탭 화면 공통 뼈대(components/TabScreen, styles/tab.css) 위에 예약만의 것 ===== */
+.tab-screen.rsv .rsv-list-action {
+  display: none;
+}
+.tab-screen.rsv .rsv-past summary {
+  cursor: pointer;
+  list-style: none;
+  min-height: 44px;
+}
+.tab-screen.rsv .rsv-past summary::-webkit-details-marker {
+  display: none;
+}
+.tab-screen.rsv .rsv-past summary .tab-section-aside::after {
+  content: '';
+  display: inline-block;
+  width: 7px;
+  height: 7px;
+  margin-left: 10px;
+  border-right: 2px solid var(--text-muted);
+  border-bottom: 2px solid var(--text-muted);
+  transform: translateY(-3px) rotate(45deg);
+  transition: transform var(--ease);
+}
+.tab-screen.rsv .rsv-past[open] summary .tab-section-aside::after {
+  transform: translateY(0) rotate(-135deg);
+}
+.tab-screen.rsv .rsv-past[open] summary {
+  margin-bottom: 8px;
+}
+@media (min-width: 1024px) {
+  .tab-screen.rsv .rsv-list-action {
+    display: inline-flex;
+  }
+  .tab-screen.rsv .action-bar {
+    display: none;
+  }
+}
+
+/* 확인 창 (모달) */
+.rsv-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 30;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  background: var(--modal-backdrop);
+}
+.rsv-modal {
+  width: 100%;
+  max-width: 480px;
+  padding: 32px;
+  border-radius: var(--radius-control);
+  background: var(--modal-bg);
+  box-shadow: var(--modal-shadow);
+}
+.rsv-modal-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+.rsv-modal-head .rsv-icon-btn {
+  margin: -8px -8px 0 0;
+}
+.rsv-modal-body {
+  font: 400 16px/24px var(--font);
+  color: var(--text-body);
+  font-variant-numeric: tabular-nums;
+}
+.rsv-modal-body strong {
+  display: block;
+  font-weight: 600;
+  color: var(--text-title);
+}
+.rsv-modal-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 12px;
+  margin-top: 24px;
+}
+@media (max-width: 639px) {
+  .rsv-modal {
+    padding: 24px;
+  }
+  .rsv-modal-actions .btn {
+    flex: 1;
+    min-height: 48px;
+  }
+}
+
+/* 토스트: 모바일은 아래 버튼 영역 바로 위, 데스크톱은 오른쪽 아래 */
+.rsv-toast {
+  bottom: calc(92px + env(safe-area-inset-bottom));
+}
+.rsv-toast.rsv-toast-bar-2 {
+  bottom: calc(148px + env(safe-area-inset-bottom));
+}
+@media (min-width: 1024px) {
+  .rsv-toast,
+  .rsv-toast.rsv-toast-bar-2 {
+    left: auto;
+    right: 32px;
+    bottom: 32px;
+    transform: none;
+  }
+}

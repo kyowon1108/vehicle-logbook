@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>운행 중 · 들른 곳·주유 없음</title>
+    <link rel="stylesheet" href="../../web/node_modules/pretendard/dist/web/variable/pretendardvariable-dynamic-subset.css" />
+    <link rel="stylesheet" href="../../web/src/styles/tokens.css" />
+    <link rel="stylesheet" href="../../web/src/styles/base.css" />
+    <link rel="stylesheet" href="../../web/src/styles/components.css" />
+    <link rel="stylesheet" href="../_kit/mock.css" />
+    <link rel="stylesheet" href="screen.css" />
+  </head>
+  <body>
+    <div class="topbar v2-topbar">
+      <span class="brand">법인차량 운행일지</span>
+      <nav class="nav" aria-label="주 메뉴"><a href="#" class="active" aria-current="page">홈</a><a href="#">예약</a><a href="#">내 기록</a></nav>
+      <span class="topbar-user">김하늘 · 영업1팀</span>
+    </div>
+    <main class="mobile v2">
+      <header class="appbar">
+        <button type="button" class="appbar-back" aria-label="뒤로"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M15 5l-7 7 7 7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" /></svg></button>
+        <h1>운행 중</h1>
+      </header>
+      <div class="cols">
+        <div class="stack">
+        <section class="panel stack-md" aria-label="지금 운행">
+          <div class="vehicle-block">
+          <img class="car-thumb" src="../../web/public/cars/carnival.jpg" alt="" />
+          <div class="vehicle-id"><span class="vehicle-model">카니발</span><span class="vehicle-plate">12가 3456</span></div>
+        </div>
+          <dl class="kv">
+            <dt>출발</dt><dd class="kv-stack"><span>오늘 09:10 · 본사</span><span class="badge badge-info">2시간째 운행 중</span></dd>
+            <dt>출발 누적 주행거리</dt><dd class="kv-strong">51,728km</dd>
+            <dt>돌아오는 날</dt><dd class="kv-action"><span>12/18(금) · 오늘</span><button type="button" class="btn btn-tertiary btn-sm">바꾸기</button></dd>
+          </dl>
+        </section>
+        </div>
+        <div class="stack">
+        <section class="panel stack-sm" aria-labelledby="s-stops">
+          <div class="panel-head"><h2 class="panel-title" id="s-stops">들른 곳</h2><button type="button" class="btn btn-secondary btn-sm"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="2" stroke-linecap="round" /></svg>들른 곳 추가</button></div>
+        </section>
+        <section class="panel stack-sm" aria-labelledby="s-fuel">
+          <div class="panel-head"><h2 class="panel-title" id="s-fuel">주유</h2><button type="button" class="btn btn-secondary btn-sm"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="2" stroke-linecap="round" /></svg>주유 기록</button></div>
+        </section>
+        </div>
+      </div>
+      <div class="action-bar"><div class="action-bar-inner">
+        <button type="button" class="btn btn-primary btn-block">도착 기록</button>
+        <button type="button" class="btn btn-tertiary btn-block">운행 취소</button>
+      </div></div>
+    </main>
+  </body>
+</html>

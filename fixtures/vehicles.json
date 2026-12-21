@@ -1,0 +1,80 @@
+[
+  {
+    "id": "V01",
+    "plateNo": "12가3456",
+    "model": "K5",
+    "kind": "corporate",
+    "ownerEmployeeId": null,
+    "lastOdo": 25143,
+    "deletedAt": null,
+    "registeredAt": "2022-03-15",
+    "ownership": "owned",
+    "inspectionDueAt": "2026-10-20",
+    "insuranceDueAt": "2027-05-01",
+    "harshUse": true,
+    "turbo": false
+  },
+  {
+    "id": "V02",
+    "plateNo": "34나5678",
+    "model": "카니발",
+    "kind": "corporate",
+    "ownerEmployeeId": null,
+    "lastOdo": 40108,
+    "deletedAt": null,
+    "registeredAt": "2023-02-01",
+    "ownership": "lease",
+    "inspectionDueAt": "2027-07-15",
+    "insuranceDueAt": "2027-03-20",
+    "harshUse": true,
+    "turbo": false
+  },
+  {
+    "id": "V03",
+    "plateNo": "56다7890",
+    "model": "아이오닉 5",
+    "kind": "corporate",
+    "ownerEmployeeId": null,
+    "lastOdo": 15260,
+    "deletedAt": null,
+    "registeredAt": "2024-05-20",
+    "ownership": "rent",
+    "inspectionDueAt": null,
+    "insuranceDueAt": "2027-05-20",
+    "harshUse": true,
+    "turbo": false
+  },
+  {
+    "id": "V04",
+    "plateNo": "78라9012",
+    "model": "쏘나타",
+    "kind": "corporate",
+    "ownerEmployeeId": null,
+    "lastOdo": 8105,
+    "deletedAt": null,
+    "registeredAt": "2025-06-10",
+    "ownership": "owned",
+    "inspectionDueAt": null,
+    "insuranceDueAt": "2027-01-08",
+    "harshUse": true,
+    "turbo": false
+  },
+  {
+    "id": "V05",
+    "plateNo": "90마1234",
+    "model": "아반떼",
+    "kind": "personal",
+    "ownerEmployeeId": "E01",
+    "lastOdo": 25256,
+    "deletedAt": null
+  },
+  {
+    "id": "V06",
+    "plateNo": "11바2345",
+    "model": "셀토스",
+    "kind": "personal",
+    "ownerEmployeeId": "E03",
+    "lastOdo": 6435,
+    "deletedAt": null
+  }
+]

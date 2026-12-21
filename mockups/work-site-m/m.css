@@ -1,0 +1,1025 @@
+/* 직원 모바일 목업(work-site-m) 전용. 색은 tokens.css 변수만 쓴다.
+   기준: docs/plan/18-screen-design.md 3장, docs/design-guide.md 8장, docs/ui-conventions.md 8.1·10.2 */
+
+body {
+  background: var(--page-bg);
+  font: 400 16px/24px var(--font);
+}
+.num {
+  font-variant-numeric: tabular-nums;
+}
+
+/* 화면 틀: 스크롤은 문서 하나. 아래 고정 요소 높이 + 24 만큼 비운다 */
+.m {
+  min-height: 100dvh;
+  padding: 0 20px 24px;
+}
+.m.has-tab {
+  padding-bottom: calc(64px + 24px + env(safe-area-inset-bottom));
+}
+.m.has-bar {
+  padding-bottom: calc(76px + 24px + env(safe-area-inset-bottom));
+}
+
+/* 머리: 홈(이름 팀 [나가기]) */
+.top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: 56px;
+}
+.who b {
+  font: 600 20px/28px var(--font);
+  color: var(--text-title);
+  letter-spacing: -0.02em;
+}
+.who span {
+  margin-left: 4px;
+  color: var(--text-muted);
+}
+/* 머리: 탭 화면 제목(예약, 내 기록) */
+.title {
+  font: 600 24px/32px var(--font);
+  padding: 12px 0;
+}
+/* 머리: 작업 화면(뒤로 + 제목) */
+.appbar {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  height: 56px;
+  margin: 0 -8px 0 -12px;
+}
+.appbar h1 {
+  font: 600 18px/26px var(--font);
+}
+.icon-btn {
+  display: inline-grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  flex: none;
+  border: 0;
+  border-radius: var(--radius-control);
+  background: transparent;
+  color: var(--text-title);
+}
+.icon-btn:active {
+  background: var(--blue-100);
+}
+.ic {
+  flex: none;
+}
+
+/* 버튼 */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 52px;
+  padding: 0 20px;
+  border: 0;
+  border-radius: var(--radius-control);
+  font: 600 16px/24px var(--font);
+  text-align: center;
+}
+.btn-block {
+  display: flex;
+  width: 100%;
+}
+.btn-primary {
+  background: var(--brand);
+  color: var(--white);
+}
+.btn-primary:disabled {
+  background: var(--blue-100);
+  color: var(--text-muted);
+}
+.btn-sec {
+  background: var(--blue-100);
+  color: var(--text-title);
+}
+.btn-sm {
+  min-height: 44px;
+  padding: 0 14px;
+  font: 650 14px/20px var(--font);
+}
+.btn-text {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 0 8px;
+  border: 0;
+  border-radius: var(--radius-control);
+  background: transparent;
+  color: var(--brand);
+  font: 600 15px/20px var(--font);
+}
+.btn-text.muted {
+  color: var(--text-muted);
+  font-weight: 500;
+}
+.btn-text:active {
+  background: var(--blue-100);
+}
+
+/* 아래 고정: 작업 화면의 주요 버튼 */
+.bar {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  padding: 12px 20px calc(12px + env(safe-area-inset-bottom));
+  background: var(--page-bg);
+  border-top: 1px solid var(--line);
+}
+
+/* 아래 탭: 홈 · 예약 · 내 기록 */
+.tabbar {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  display: flex;
+  gap: 8px;
+  padding: 4px 12px calc(4px + env(safe-area-inset-bottom));
+  background: var(--surface-soft);
+  border-top: 1px solid var(--blue-200);
+}
+.tabbar a {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  height: 56px;
+  border-radius: var(--radius-control);
+  color: var(--text-muted);
+  font: 500 13px/16px var(--font);
+}
+.tabbar a.on {
+  background: var(--blue-100);
+  color: var(--brand);
+  font-weight: 650;
+}
+
+/* 구역 */
+.sec {
+  margin-top: 24px;
+}
+.sec-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: 44px;
+  margin-bottom: 4px;
+}
+.sec-head h2 {
+  font: 600 18px/26px var(--font);
+}
+
+/* 패널(유리 패널의 대체 모양: 옅은 면 + 1px 선, 그림자 없음) */
+.panel {
+  overflow: hidden;
+  background: var(--surface-soft);
+  border: 1px solid var(--blue-200);
+  border-radius: var(--radius-card);
+}
+.card {
+  padding: 20px;
+}
+
+/* 목록 줄(ui-conventions 8.1, 차 그림 없이) */
+.li {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 56px;
+  padding: 12px 16px;
+  color: var(--text-body);
+}
+.li + .li {
+  border-top: 1px solid var(--line);
+}
+.li-main {
+  flex: 1;
+  min-width: 0;
+}
+.l1 {
+  font: 600 16px/24px var(--font);
+  color: var(--text-title);
+}
+.l2 {
+  font: 400 14px/20px var(--font);
+  color: var(--text-body);
+}
+.l3 {
+  font: 400 14px/20px var(--font);
+  color: var(--text-muted);
+}
+.todo {
+  font: 500 14px/20px var(--font);
+  color: var(--warning-fg);
+}
+.li-val {
+  flex: none;
+  align-self: flex-start;
+  font: 600 16px/24px var(--font);
+  color: var(--text-title);
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+.li-val.muted {
+  color: var(--text-muted);
+  font-weight: 500;
+}
+.chev {
+  color: var(--text-muted);
+}
+.li.sel {
+  background: var(--table-selected);
+}
+.li.off .l1,
+.li.off .car,
+.li.off .plate {
+  color: var(--text-muted);
+}
+.li.off .radio {
+  border-color: var(--blue-200);
+  background: var(--blue-100);
+}
+.miss {
+  color: var(--warning-fg);
+}
+
+/* 한 줄 목록(이름 | 값 ›) */
+.kv {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 52px;
+  padding: 4px 8px 4px 16px;
+}
+.kv + .kv {
+  border-top: 1px solid var(--line);
+}
+.kv .k {
+  flex: none;
+  width: 64px;
+  color: var(--text-muted);
+  font: 400 15px/22px var(--font);
+}
+.kv .v {
+  flex: 1;
+  min-width: 0;
+  color: var(--text-title);
+  font: 500 16px/24px var(--font);
+}
+.kv .v.add {
+  color: var(--brand);
+  font-weight: 600;
+}
+
+/* 차량 낱말: 차종 강조 + 번호 보조(DSP-111) */
+.car {
+  color: var(--text-title);
+}
+.car b {
+  font-weight: 600;
+}
+.plate {
+  margin-left: 2px;
+  color: var(--text-muted);
+  font-weight: 400;
+  font-size: 14px;
+  font-variant-numeric: tabular-nums;
+}
+
+/* 상태 낱말(옅은 바탕) */
+.badge {
+  display: inline-flex;
+  align-items: center;
+  flex: none;
+  min-height: 24px;
+  padding: 2px 10px;
+  border-radius: var(--radius-pill);
+  font: 650 13px/20px var(--font);
+  white-space: nowrap;
+}
+.badge.info {
+  background: var(--info-bg);
+  color: var(--info-fg);
+}
+.badge.danger {
+  background: var(--danger-bg);
+  color: var(--danger-fg);
+}
+.badge.neutral {
+  background: var(--surface-soft);
+  color: var(--text-muted);
+  box-shadow: inset 0 0 0 1px var(--blue-200);
+}
+
+/* 고르기 표시(라디오) */
+.radio {
+  flex: none;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  border: 2px solid var(--blue-300);
+  background: var(--white);
+}
+.radio.on {
+  border: 7px solid var(--brand);
+}
+
+/* 탭 묶음 [법인 | 개인] */
+.seg {
+  display: flex;
+  gap: 4px;
+  padding: 4px;
+  background: var(--surface-soft);
+  border: 1px solid var(--blue-200);
+  border-radius: var(--radius-control);
+}
+.seg button {
+  flex: 1;
+  min-height: 40px;
+  border: 0;
+  border-radius: var(--radius-tab);
+  background: transparent;
+  color: var(--text-body);
+  font: 650 14px/20px var(--font);
+}
+.seg button.on {
+  background: var(--brand);
+  color: var(--white);
+}
+
+/* 달 넘기기 ‹ 2026년 12월 › */
+.month {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 44px;
+}
+.month button.label {
+  border: 0;
+  background: transparent;
+  min-height: 44px;
+  padding: 0 12px;
+  border-radius: var(--radius-control);
+  font: 600 18px/26px var(--font);
+  color: var(--text-title);
+}
+.month.compact {
+  gap: 0;
+}
+.month.compact button.label {
+  font: 600 16px/24px var(--font);
+  padding: 0 4px;
+}
+
+/* 입력 */
+.field + .field {
+  margin-top: 16px;
+}
+.field > label,
+.field > .label {
+  display: block;
+  margin-bottom: 8px;
+  font: 500 15px/22px var(--font);
+  color: var(--text-body);
+}
+.input {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  min-height: 48px;
+  padding: 0 16px;
+  border: 1px solid var(--input-border);
+  border-radius: var(--radius-control);
+  background: var(--input-bg);
+  color: var(--text-title);
+  font: 400 16px/24px var(--font);
+}
+.input.ph {
+  color: var(--text-muted);
+}
+.input.focus {
+  border-color: var(--accent);
+  box-shadow: var(--focus-ring);
+}
+.input .unit {
+  margin-left: auto;
+  color: var(--text-muted);
+}
+.pair {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.pair .input {
+  flex: 1;
+}
+
+/* 계기판 사진(C8: 4:3, 여백 없이) */
+.photo {
+  position: relative;
+  display: grid;
+  place-items: center;
+  aspect-ratio: 4 / 3;
+  border-radius: var(--radius-control);
+  background: var(--text-title);
+  color: var(--blue-200);
+  font: 500 15px/22px var(--font);
+  overflow: hidden;
+}
+.photo .rot {
+  position: absolute;
+  top: 6px;
+  right: 6px;
+  color: var(--white);
+}
+.photo .retake {
+  position: absolute;
+  left: 8px;
+  bottom: 8px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 44px;
+  padding: 0 14px;
+  border-radius: var(--radius-control);
+  background: var(--modal-backdrop);
+  color: var(--white);
+  font: 600 14px/20px var(--font);
+}
+.photo.empty {
+  background: var(--surface-soft);
+  border: 1px solid var(--blue-200);
+  color: var(--brand);
+  align-content: center;
+  gap: 8px;
+  text-align: center;
+}
+.photo.empty b {
+  font: 600 16px/24px var(--font);
+}
+.photo.empty span {
+  font: 400 14px/20px var(--font);
+  color: var(--text-muted);
+}
+
+/* 읽은 값 */
+.reading {
+  margin-top: 20px;
+}
+.reading .k {
+  font: 500 15px/22px var(--font);
+  color: var(--text-muted);
+}
+.reading .row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+.big {
+  font: 600 40px/48px var(--font);
+  color: var(--text-title);
+  letter-spacing: -0.02em;
+  font-variant-numeric: tabular-nums;
+}
+.big small {
+  margin-left: 4px;
+  font: 600 20px/28px var(--font);
+  color: var(--text-muted);
+}
+.help {
+  margin-top: 4px;
+  font: 400 14px/20px var(--font);
+  color: var(--text-muted);
+}
+.help.warn {
+  color: var(--warning-fg);
+}
+.help b {
+  font-weight: 600;
+}
+
+/* 아래에서 올라오는 시트(확인 창, 주유) */
+.dim {
+  position: fixed;
+  inset: 0;
+  background: var(--modal-backdrop);
+}
+.sheet {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  padding: 8px 20px calc(20px + env(safe-area-inset-bottom));
+  background: var(--modal-bg);
+  border-radius: var(--radius-card) var(--radius-card) 0 0;
+  box-shadow: var(--modal-shadow);
+}
+.sheet .grip {
+  width: 36px;
+  height: 4px;
+  margin: 0 auto 12px;
+  border-radius: var(--radius-pill);
+  background: var(--blue-200);
+}
+.sheet h2 {
+  font: 600 20px/28px var(--font);
+}
+.sheet .body {
+  margin-top: 8px;
+  color: var(--text-body);
+}
+.sheet .acts {
+  display: flex;
+  gap: 12px;
+  margin-top: 20px;
+}
+.sheet .acts .btn {
+  flex: 1;
+  padding: 0 12px;
+}
+.sheet-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-right: -10px;
+}
+
+/* 주유 영수증 줄 */
+.rcp {
+  display: flex;
+  gap: 12px;
+  padding: 16px 0;
+}
+.rcp + .rcp {
+  border-top: 1px solid var(--line);
+}
+.thumb {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 56px;
+  height: 74px;
+  border-radius: var(--radius-control);
+  border: 1px solid var(--blue-200);
+  background: var(--blue-100);
+  color: var(--text-muted);
+  font: 500 12px/16px var(--font);
+}
+.rcp-main {
+  flex: 1;
+  min-width: 0;
+}
+.rcp-fields {
+  display: flex;
+  gap: 8px;
+}
+.rcp-fields .f {
+  flex: 1;
+  min-width: 0;
+}
+.rcp-fields .f > span:first-child {
+  display: block;
+  margin-bottom: 4px;
+  font: 500 13px/18px var(--font);
+  color: var(--text-muted);
+}
+.rcp-fields .input {
+  padding: 0 12px;
+}
+.rcp-foot {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 8px;
+}
+.rcp-foot .seg {
+  flex: 1;
+}
+.reading-now {
+  display: flex;
+  align-items: center;
+  min-height: 74px;
+  color: var(--text-muted);
+}
+
+/* 로그인 */
+.app-name {
+  padding: 32px 0 20px;
+  font: 600 24px/32px var(--font);
+}
+.team {
+  margin: 20px 0 8px;
+  font: 600 14px/20px var(--font);
+  color: var(--text-muted);
+}
+.name {
+  font: 500 17px/24px var(--font);
+  color: var(--text-title);
+}
+
+/* 정리하기 */
+.trip-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+.trip-head .car {
+  font-size: 18px;
+  line-height: 26px;
+}
+.trip-head .km {
+  flex: none;
+  font: 600 16px/24px var(--font);
+  color: var(--text-title);
+  font-variant-numeric: tabular-nums;
+}
+.tidy {
+  padding: 4px 16px 16px;
+}
+.tidy .kv {
+  padding-left: 0;
+  padding-right: 0;
+  margin-right: -8px;
+}
+.tidy .field {
+  margin-top: 12px;
+}
+.tidy .kv + .field,
+.tidy .field + .kv {
+  margin-top: 12px;
+}
+.tidy .field + .kv {
+  border-top: 1px solid var(--line);
+  margin-top: 16px;
+}
+.divider-gap {
+  height: 8px;
+}
+
+/* 예약 줄 안의 [예약 취소]: 줄 폭을 뺏지 않게 내용 아래에 */
+.cancel {
+  margin: 4px 0 -8px -8px;
+}
+
+/* ===== 2차: 차 그림, 단계, 큰 문장, 요약 표 ===== */
+
+/* 차 그림(web/public/cars). 그림 바탕이 옅은 면과 같아 테두리만 둔다 */
+.car-img {
+  flex: none;
+  display: block;
+  width: 56px;
+  height: 42px;
+  object-fit: cover;
+  border-radius: var(--radius-control);
+  background: var(--surface-soft);
+  border: 1px solid var(--blue-200);
+}
+.car-img.md {
+  width: 96px;
+  height: 72px;
+}
+.car-img.lg {
+  width: 120px;
+  height: 90px;
+}
+.li.off .car-img {
+  opacity: 0.5;
+}
+/* 차 머리: 그림 + 차종(굵게) + 번호 */
+.car-head {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.car-head .name {
+  font: 600 18px/26px var(--font);
+  color: var(--text-title);
+}
+.car-head .name .plate {
+  display: block;
+  margin: 0;
+  font-size: 15px;
+  line-height: 22px;
+}
+
+/* 홈 맨 위 큰 문장 */
+.lead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin: 8px 0 16px;
+}
+.lead h1 {
+  font: 600 24px/32px var(--font);
+}
+.lead h1 em {
+  font-style: normal;
+  color: var(--brand);
+}
+.mascot {
+  flex: none;
+  width: 64px;
+  height: 64px;
+}
+
+/* 운행 카드(홈·운행 중) */
+.trip-card {
+  padding: 20px;
+}
+.trip-card .facts {
+  display: flex;
+  margin-top: 16px;
+  border-top: 1px solid var(--line);
+  padding-top: 12px;
+}
+.trip-card .facts div {
+  flex: 1;
+}
+.trip-card .facts div + div {
+  border-left: 1px solid var(--line);
+  padding-left: 16px;
+}
+.fact-k {
+  font: 400 14px/20px var(--font);
+  color: var(--text-muted);
+}
+.fact-v {
+  font: 600 18px/26px var(--font);
+  color: var(--text-title);
+  font-variant-numeric: tabular-nums;
+}
+
+/* 동그라미 아이콘(할 일, 질문 화면) */
+.ic-circle {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: var(--blue-100);
+  color: var(--brand);
+}
+.ic-circle.warn {
+  background: var(--warning-bg);
+  color: var(--warning-fg);
+}
+.ic-circle.ok {
+  background: var(--success-bg);
+  color: var(--success-fg);
+}
+.ic-circle.xl {
+  width: 72px;
+  height: 72px;
+}
+.count {
+  flex: none;
+  min-width: 28px;
+  height: 28px;
+  padding: 0 8px;
+  border-radius: var(--radius-pill);
+  background: var(--brand);
+  color: var(--white);
+  font: 650 14px/28px var(--font);
+  text-align: center;
+}
+
+/* 숫자 요약 표(T맵 운전분석처럼 이름 | 값) */
+.stat {
+  display: flex;
+}
+.stat > div {
+  flex: 1;
+  padding: 14px 16px;
+}
+.stat > div + div {
+  border-left: 1px solid var(--line);
+}
+.stat .fact-v {
+  font-size: 22px;
+  line-height: 30px;
+}
+.sum-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  min-height: 48px;
+  align-items: center;
+  padding: 0 16px;
+}
+.sum-row + .sum-row {
+  border-top: 1px solid var(--line);
+}
+.sum-row .k {
+  color: var(--text-muted);
+  font: 400 15px/22px var(--font);
+  flex: none;
+}
+.sum-row .v {
+  color: var(--text-title);
+  font: 500 16px/24px var(--font);
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+/* 단계 표시(도착 1/4) */
+.appbar .step-no {
+  margin-left: auto;
+  padding-right: 8px;
+  font: 500 15px/22px var(--font);
+  color: var(--text-muted);
+  font-variant-numeric: tabular-nums;
+}
+.steps {
+  display: flex;
+  gap: 4px;
+  margin: 0 0 20px;
+}
+.steps i {
+  flex: 1;
+  height: 4px;
+  border-radius: var(--radius-pill);
+  background: var(--blue-200);
+}
+.steps i.on {
+  background: var(--brand);
+}
+/* 질문 화면의 질문 한 줄 */
+.q {
+  font: 600 22px/30px var(--font);
+  color: var(--text-title);
+  letter-spacing: -0.02em;
+}
+.q-sub {
+  margin-top: 4px;
+  color: var(--text-muted);
+  font: 400 15px/22px var(--font);
+}
+.q-center {
+  display: grid;
+  justify-items: center;
+  gap: 16px;
+  margin-top: 64px;
+  text-align: center;
+}
+
+/* 아래 고정 버튼 두 개(보조 1 : 주요 2) */
+.bar .two {
+  display: flex;
+  gap: 12px;
+}
+.bar .two .btn-sec {
+  flex: 1;
+}
+.bar .two .btn-primary {
+  flex: 2;
+}
+.bar .two.even .btn {
+  flex: 1;
+}
+
+/* 접어 둔 요약(정리하기) */
+.fold {
+  padding: 16px;
+}
+.fold .rows {
+  margin-top: 12px;
+  border-top: 1px solid var(--line);
+  padding-top: 8px;
+}
+.fold .r {
+  display: flex;
+  gap: 12px;
+  font: 400 15px/26px var(--font);
+}
+.fold .r .k {
+  flex: none;
+  width: 56px;
+  color: var(--text-muted);
+}
+.fold .r .v {
+  color: var(--text-title);
+  font-variant-numeric: tabular-nums;
+}
+
+/* 영수증 한 장 확인 */
+.rcp-one {
+  display: flex;
+  gap: 16px;
+}
+.rcp-photo {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 120px;
+  height: 160px;
+  border-radius: var(--radius-control);
+  background: var(--text-title);
+  color: var(--blue-200);
+  font: 500 14px/20px var(--font);
+}
+.rcp-one .fields {
+  flex: 1;
+  min-width: 0;
+}
+.rcp-one .field + .field {
+  margin-top: 12px;
+}
+
+/* 내 기록: 날짜 머리 묶음 */
+.day {
+  margin: 20px 0 8px;
+  font: 600 15px/22px var(--font);
+  color: var(--text-muted);
+}
+.li .car-img {
+  align-self: flex-start;
+  margin-top: 2px;
+}
+
+/* ===== 3차 ===== */
+/* 그림이 없는 차: 그림 자리에 차종 글자 */
+.car-img.txt {
+  display: grid;
+  place-items: center;
+  color: var(--text-muted);
+  font: 600 11px/14px var(--font);
+  text-align: center;
+  padding: 2px;
+}
+.car-img.lg.txt {
+  font-size: 15px;
+  line-height: 20px;
+}
+.car-head .side-link {
+  margin-left: auto;
+}
+.chip-row {
+  display: flex;
+  gap: 4px;
+  margin: 4px 0 -8px -8px;
+}
+.add-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 44px;
+  padding: 0 8px;
+  margin-left: -8px;
+  border: 0;
+  background: transparent;
+  color: var(--brand);
+  font: 600 15px/20px var(--font);
+}
+.via {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+.via .input {
+  flex: 1;
+}
+.field .hint {
+  margin-top: 4px;
+  font: 400 13px/18px var(--font);
+  color: var(--text-muted);
+}
+.group-k {
+  margin: 20px 0 8px;
+  font: 600 15px/22px var(--font);
+  color: var(--text-muted);
+}
+.why {
+  font: 500 13px/18px var(--font);
+  color: var(--text-muted);
+}
+.calc {
+  font: 400 13px/18px var(--font);
+  color: var(--text-muted);
+  margin-left: 6px;
+}
+.photo.blank {
+  background: var(--surface-soft);
+  border: 1px solid var(--blue-200);
+  color: var(--text-muted);
+}

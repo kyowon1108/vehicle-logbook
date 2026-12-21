@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>출발 기록 · 사진 없이 입력</title>
+    <link rel="stylesheet" href="../../web/node_modules/pretendard/dist/web/variable/pretendardvariable-dynamic-subset.css" />
+    <link rel="stylesheet" href="../../web/src/styles/tokens.css" />
+    <link rel="stylesheet" href="../../web/src/styles/base.css" />
+    <link rel="stylesheet" href="../../web/src/styles/components.css" />
+    <link rel="stylesheet" href="../_kit/mock.css" />
+    <link rel="stylesheet" href="screen.css" />
+  </head>
+  <body>
+    <main class="mobile">
+      <header class="appbar">
+        <button type="button" class="appbar-back" aria-label="뒤로"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M15 5l-7 7 7 7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" /></svg></button>
+        <h1>출발 기록</h1>
+      </header>
+      <ol class="steps" aria-label="3단계 중 2단계">
+        <li class="done">차량 선택</li><li aria-current="step">출발 기록</li><li>도착 기록</li>
+      </ol>
+      <div class="stack">
+        <div class="vehicle-block">
+          <img class="car-thumb" src="../../web/public/cars/carnival.jpg" alt="" />
+          <div class="vehicle-id"><span class="vehicle-model">카니발</span><span class="vehicle-plate">12가 3456</span></div>
+        </div>
+        <section class="panel stack-md">
+          <div class="field">
+            <label for="odo">출발 누적 주행거리</label>
+            <div class="input-unit input-unit-lg"><input id="odo" class="input input-reading" value="51,728" inputmode="numeric" aria-describedby="odo-line" /><span>km</span></div>
+            <p class="field-hint" id="odo-line">직전 운행 도착값입니다. 계기판과 다르면 고쳐 주세요.</p>
+          </div>
+          <div class="field">
+            <label for="reason">사진이 없는 이유</label>
+            <input id="reason" class="input" value="휴대폰 카메라가 고장 났습니다" aria-describedby="reason-line" />
+            <p class="field-hint" id="reason-line">사진 없이 저장한 기록은 관리자가 확인합니다.</p>
+          </div>
+        </section>
+        <section class="panel stack-md" aria-labelledby="s-start">
+          <h2 class="panel-title" id="s-start">출발 정보</h2>
+          <div class="field">
+            <label for="origin">출발지</label>
+            <div class="input-with-btn"><input id="origin" class="input" value="본사" /><button type="button" class="btn btn-secondary btn-sm"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="4" stroke="currentColor" stroke-width="2" /><path d="M12 2v3M12 19v3M2 12h3M19 12h3" stroke="currentColor" stroke-width="2" stroke-linecap="round" /></svg>현재 위치</button></div>
+          </div>
+          <div class="field">
+            <label for="start-at">출발 일시</label>
+            <input id="start-at" class="input" value="2026-12-19 09:10" />
+          </div>
+        </section>
+      </div>
+      <div class="action-bar"><div class="action-bar-inner">
+        <button type="button" class="btn btn-primary btn-block">출발 저장</button>
+        <button type="button" class="btn btn-tertiary btn-block">계기판 찍기</button>
+      </div></div>
+    </main>
+  </body>
+</html>

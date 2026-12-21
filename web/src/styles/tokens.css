@@ -1,0 +1,106 @@
+/* 인스케이프 디자인 기준(docs/design-guide.md 10장) 값 모음.
+   모든 화면은 이 변수만 쓴다. 여기 없는 색을 직접 적지 않는다. */
+:root {
+  /* 색 */
+  --brand: #003b90;
+  --brand-hover: #002b6b;
+  --accent: #2f6fe0;
+  --blue-100: #e1eafb;
+  --blue-200: #bfd3f6;
+  --blue-300: #6e96e3;
+  --page-bg: #edf1f6;
+  --surface-soft: #f5f8fe;
+  --white: #ffffff;
+  --text-title: #0b1f4d;
+  --text-body: #334155;
+  --text-muted: #526174;
+  --danger-button: #dc2626;
+  --danger-hover: #b91c1c;
+
+  --success-bg: #dcfce7;
+  --success-fg: #116530;
+  --info-bg: #dbeafe;
+  --info-fg: #003b90;
+  --warning-bg: #fef3c7;
+  --warning-fg: #8a4009;
+  --danger-bg: #fee2e2;
+  --danger-fg: #9f1239;
+
+  /* 상태 색(design-guide 차트 색). 배차 시간표 막대와 모든 표의 상태 네모가 같은 색을 쓴다 */
+  --st-late: var(--danger-button); /* 지연 */
+  --st-nogo: #f59e0b; /* 미출발 */
+  --st-run: var(--brand); /* 운행 중 */
+  --st-plan: #38bdf8; /* 예정 */
+  --st-ret: #10b981; /* 반납 */
+  --st-fix: #94a3b8; /* 운행 불가(정비·검사 만료) */
+  --st-off: var(--blue-200); /* 취소·없음 */
+
+  /* 유리 패널 */
+  --glass-bg: rgba(255, 255, 255, 0.2);
+  --glass-blur: 20px;
+  --glass-border: 1px solid rgba(255, 255, 255, 0.82);
+  --glass-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.6), 0 9px 20px rgba(33, 102, 203, 0.12),
+    0 2px 4px rgba(76, 138, 219, 0.06);
+
+  /* 입력칸 */
+  --input-border: rgba(163, 196, 239, 0.53);
+  --line: rgba(163, 196, 239, 0.53); /* 목록 행 구분선(ui-conventions 8.1) */
+  --input-bg: rgba(255, 255, 255, 0.72);
+  --focus-ring: 0 0 0 3px rgba(47, 111, 224, 0.3);
+
+  /* 표 */
+  --table-head: rgba(239, 247, 255, 0.5);
+  --table-odd: rgba(255, 255, 255, 0.35);
+  --table-even: rgba(243, 249, 255, 0.45);
+  --table-hover: rgba(235, 246, 255, 0.6);
+  --table-selected: rgba(211, 232, 255, 0.7);
+
+  /* 모달 */
+  --modal-bg: #f5f8fe;
+  --modal-backdrop: rgba(11, 31, 77, 0.28);
+  --modal-shadow: 0 24px 64px rgba(0, 59, 144, 0.3), 0 4px 16px rgba(0, 59, 144, 0.08);
+
+  /* 글씨 */
+  --font: 'Pretendard Variable', Pretendard, 'Noto Sans KR', sans-serif;
+
+  /* 모서리 */
+  --radius-card: 18px;
+  --radius-control: 12px;
+  --radius-tab: 9px;
+  --radius-pill: 999px;
+
+  /* 크기: 웹 기준. 모바일 화면(.mobile)에서 아래 값이 바뀐다 */
+  --button-height: 38px;
+  --button-pad-x: 14px;
+  --button-font: 650 14px/20px var(--font);
+  --input-height: 40px;
+  --input-pad-x: 12px;
+  --card-padding: 24px;
+  --page-pad: 16px;
+  --section-gap: 24px;
+  --page-max: 1800px;
+
+  --ease: 0.15s ease;
+}
+
+@media (min-width: 640px) {
+  :root {
+    --page-pad: 24px;
+  }
+}
+@media (min-width: 1024px) {
+  :root {
+    --page-pad: 32px;
+  }
+}
+
+/* 모바일 화면 값(design-guide 8장) */
+.mobile {
+  --button-height: 52px;
+  --button-pad-x: 20px;
+  --button-font: 600 16px/24px var(--font);
+  --input-height: 56px;
+  --input-pad-x: 16px;
+  --card-padding: 20px;
+  --page-pad: 20px;
+}

@@ -1,0 +1,516 @@
+/* 운전자 흐름 목업 전용. 색·크기는 web/src/styles/tokens.css 변수만 쓴다.
+   공용으로 올릴 만한 것은 components.css / mock.css 로 옮긴다. */
+
+/* 한글이 낱말 중간에서 끊기지 않게, 숫자는 고정폭 */
+.mobile {
+  word-break: keep-all;
+  font-variant-numeric: tabular-nums;
+}
+.mobile .notice,
+.mobile .modal-body,
+.mobile .action-hint,
+.mobile .field-hint,
+.mobile .field-warn,
+.mobile .field-error {
+  text-wrap: pretty;
+}
+.mobile .photo-guide {
+  text-wrap: balance;
+}
+
+/* 아래 고정 버튼 영역 높이에 맞춘 아래 여백 */
+.mobile.bar-one {
+  padding-bottom: calc(104px + env(safe-area-inset-bottom));
+}
+.mobile.bar-tall {
+  padding-bottom: calc(212px + env(safe-area-inset-bottom));
+}
+/* 고정 버튼 영역과 내용 사이 경계 한 줄 */
+.action-bar {
+  border-top: 1px solid var(--blue-200);
+}
+.action-hint {
+  text-align: center;
+  font: 500 14px/20px var(--font);
+  color: var(--text-muted);
+}
+.btn-tertiary {
+  min-height: 44px;
+  background: transparent;
+  color: var(--brand);
+}
+.btn-tertiary:not(:disabled):hover {
+  background: var(--blue-100);
+}
+.btn-sm {
+  min-height: 44px;
+  padding: 0 12px;
+  font: 600 14px/20px var(--font);
+}
+.icon-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  width: 44px;
+  height: 44px;
+  border: 0;
+  border-radius: var(--radius-control);
+  background: transparent;
+  color: var(--text-title);
+  cursor: pointer;
+}
+.icon-btn:hover {
+  background: var(--blue-100);
+}
+.appbar-back {
+  width: 44px;
+  height: 44px;
+  color: var(--text-title);
+}
+
+/* 단계 표시: 차량 → 출발 → 도착 */
+.steps {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+  margin: 0 0 20px;
+  padding: 0;
+  list-style: none;
+}
+.steps li {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font: 500 14px/20px var(--font);
+  color: var(--text-muted);
+}
+.steps li::before {
+  content: '';
+  height: 4px;
+  border-radius: var(--radius-pill);
+  background: var(--blue-200);
+}
+.steps li.done {
+  color: var(--text-body);
+}
+.steps li.done::before,
+.steps li[aria-current='step']::before {
+  background: var(--brand);
+}
+.steps li[aria-current='step'] {
+  color: var(--brand);
+  font-weight: 600;
+}
+
+/* 차량 블록: 사진 + 차종(굵게) + 차량번호 + 오른쪽 숫자 하나 */
+.car-thumb,
+.car-hero {
+  border: 1px solid var(--blue-200);
+}
+.vehicle-block {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+}
+.vehicle-id {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-width: 0;
+}
+.vehicle-model {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font: 600 18px/26px var(--font);
+  color: var(--text-title);
+  letter-spacing: -0.01em;
+}
+.vehicle-plate {
+  font: 500 16px/24px var(--font);
+  color: var(--text-body);
+  font-variant-numeric: tabular-nums;
+}
+.vehicle-stat {
+  flex: none;
+  margin: 0;
+  text-align: right;
+}
+.vehicle-stat dt {
+  font: 400 14px/20px var(--font);
+  color: var(--text-muted);
+}
+.vehicle-stat dd {
+  margin: 0;
+  font: 600 16px/24px var(--font);
+  color: var(--text-title);
+  font-variant-numeric: tabular-nums;
+}
+
+/* 목록 안 차량 줄 */
+.choice-plate {
+  font: 500 15px/22px var(--font);
+  color: var(--text-body);
+}
+.choice-body {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+.choice-check {
+  flex: none;
+  color: var(--brand);
+}
+.choice:disabled {
+  cursor: not-allowed;
+}
+.choice:disabled .car-thumb,
+.choice:disabled .choice-body {
+  opacity: 0.55;
+}
+
+/* 패널 안 구역 */
+.panel-title {
+  font: 600 18px/26px var(--font);
+  color: var(--text-title);
+}
+.stack-md {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+/* 사진 자리 표시와 사진 위 버튼 */
+.photo-ph {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+  background: var(--blue-100);
+  color: var(--text-muted);
+  font: 500 16px/24px var(--font);
+}
+.photo-tools .btn {
+  border: 1px solid var(--blue-200);
+  background: var(--surface-soft);
+  color: var(--text-title);
+}
+
+/* 큰 숫자 입력칸의 단위 */
+.input-unit-lg .input {
+  padding-right: 60px;
+}
+.input-unit-lg > span {
+  right: 18px;
+  font: 500 18px/26px var(--font);
+}
+/* 값을 읽는 중인 큰 숫자 칸 */
+.input-pending {
+  display: flex;
+  align-items: center;
+  background: var(--blue-100);
+}
+
+/* 주행거리 합계 줄 */
+.trip-sum {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 16px;
+  margin: 0;
+  padding-top: 16px;
+  border-top: 1px solid var(--blue-200);
+}
+.trip-sum dt {
+  font: 500 16px/24px var(--font);
+  color: var(--text-muted);
+}
+.trip-sum dd {
+  margin: 0;
+  font: 600 20px/28px var(--font);
+  color: var(--text-title);
+  font-variant-numeric: tabular-nums;
+}
+
+/* 폭을 채우는 탭 묶음(법인차량/개인차량, 카드 구분) */
+.tabs-block {
+  display: flex;
+  width: 100%;
+}
+.tabs-block button {
+  flex: 1;
+  min-height: 44px;
+  cursor: pointer;
+}
+
+/* 이름-값 목록 */
+.kv {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 12px 16px;
+  margin: 0;
+  font: 400 16px/24px var(--font);
+}
+.kv > div {
+  display: contents;
+}
+.kv dt {
+  color: var(--text-muted);
+  font: 400 16px/24px var(--font);
+}
+.kv dd {
+  margin: 0;
+  text-align: right;
+  color: var(--text-title);
+  font: 500 16px/24px var(--font);
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
+}
+.kv .kv-strong {
+  font: 600 18px/26px var(--font);
+}
+.kv-sub {
+  display: block;
+  color: var(--text-muted);
+  font: 400 14px/20px var(--font);
+}
+.grid-2 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+.field-label {
+  font: 500 16px/24px var(--font);
+  color: var(--text-title);
+}
+.field-optional {
+  font-weight: 400;
+  color: var(--text-muted);
+}
+
+/* 결과 화면 머리 */
+.result-head {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding-top: 8px;
+}
+.result-head .reading {
+  font-size: 40px;
+}
+
+/* 확인 창 */
+.modal-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+.modal-head .icon-btn {
+  margin: -8px -8px 0 0;
+}
+.modal-body {
+  font: 400 16px/24px var(--font);
+}
+@media (max-width: 639px) {
+  .modal {
+    padding: 24px;
+  }
+}
+
+/* 선택 상자: 화살표를 입력칸 안 오른쪽에 둔다 */
+.select-wrap {
+  position: relative;
+}
+.select-wrap select.input {
+  padding-right: 44px;
+  -webkit-appearance: none;
+  appearance: none;
+}
+.select-wrap > svg {
+  position: absolute;
+  right: 14px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--text-muted);
+  pointer-events: none;
+}
+
+/* 아래 버튼 영역에 이유 한 줄 + 버튼 2개 */
+.mobile.bar-hint {
+  padding-bottom: calc(172px + env(safe-area-inset-bottom));
+}
+
+/* 상단 바 오른쪽 */
+.appbar-end,
+.appbar-user {
+  margin-left: auto;
+}
+.appbar-user {
+  font: 500 14px/20px var(--font);
+  color: var(--text-muted);
+}
+
+/* 찍은 사진 썸네일: 누르면 크게 보기(회전은 크게 보는 창에서) */
+.photo-shot {
+  display: block;
+  width: 100%;
+  padding: 0;
+  aspect-ratio: 16 / 9;
+  cursor: zoom-in;
+}
+.photo-shot .photo-ph {
+  height: 100%;
+}
+.photo-expand {
+  position: absolute;
+  right: 8px;
+  bottom: 8px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  border: 1px solid var(--blue-200);
+  border-radius: var(--radius-control);
+  background: var(--surface-soft);
+  color: var(--text-title);
+}
+
+/* 읽는 중인 큰 숫자 칸 */
+.input-pending {
+  gap: 12px;
+  font: 500 18px/26px var(--font);
+  color: var(--text-muted);
+  letter-spacing: 0;
+}
+
+/* 입력칸 + 오른쪽 버튼(현재 위치) */
+.input-with-btn {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 8px;
+}
+.input-with-btn .btn {
+  min-height: var(--input-height);
+}
+
+/* 촬영 화면: 카메라 미리보기 자리 + 숫자 틀 */
+.camera {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  width: min(100%, 420px);
+  margin-inline: auto;
+  aspect-ratio: 3 / 4;
+  padding: 24px;
+  border: 1px solid var(--blue-200);
+  border-radius: var(--radius-control);
+  background: var(--blue-100);
+}
+.camera-guide {
+  font: 500 16px/24px var(--font);
+  color: var(--text-title);
+  text-align: center;
+  text-wrap: balance;
+}
+.camera-frame {
+  width: 88%;
+  aspect-ratio: 3 / 1;
+  border: 2px dashed var(--blue-300);
+  border-radius: var(--radius-control);
+  background: var(--surface-soft);
+}
+
+/* 고른 사용자 한 줄 */
+.user-picked {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+/* 차량 목록 줄: 사진 + 차종 크게 + 번호 */
+.choice-car {
+  padding: 12px 16px 12px 12px;
+}
+.choice-car .choice-sub {
+  margin-top: 2px;
+}
+
+/* 최근 운행 목록 */
+.trip-list {
+  display: flex;
+  flex-direction: column;
+  margin: 0 -12px;
+  padding: 0;
+  list-style: none;
+}
+.trip-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 12px;
+  border-radius: var(--radius-control);
+}
+.trip-row + .trip-row {
+  border-top: 1px solid var(--blue-200);
+  border-radius: 0;
+}
+.trip-row-new {
+  background: var(--table-selected);
+}
+.trip-row-new + .trip-row {
+  border-top-color: transparent;
+}
+.trip-main,
+.trip-side {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+.trip-side {
+  flex: none;
+  align-items: flex-end;
+  gap: 4px;
+}
+.trip-when {
+  font: 400 14px/20px var(--font);
+  color: var(--text-muted);
+}
+.trip-car {
+  font: 600 16px/24px var(--font);
+  color: var(--text-title);
+}
+.trip-route {
+  font: 400 16px/24px var(--font);
+  color: var(--text-body);
+}
+.trip-dist {
+  font: 600 20px/28px var(--font);
+  color: var(--text-title);
+  font-variant-numeric: tabular-nums;
+}
+.trip-dist small {
+  margin-left: 2px;
+  font: 500 14px/20px var(--font);
+  color: var(--text-muted);
+}
+/* 구역 제목 줄 오른쪽 글자 버튼: 패널 안쪽 선에 맞춘다 */
+.row-between > .btn-tertiary:last-child {
+  margin-right: -12px;
+}
+/* 넓은 화면에서 사진이 입력칸을 화면 밖으로 밀지 않게 높이를 묶는다 */
+.photo-shot {
+  max-height: 220px;
+}
+.mobile .car-hero {
+  max-height: 280px;
+}

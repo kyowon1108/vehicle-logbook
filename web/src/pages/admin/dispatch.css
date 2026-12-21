@@ -1,0 +1,409 @@
+/* 배차 현황 시간표 — 목업 build.py DISPATCH_CSS */
+.dp-day {
+  min-width: 96px;
+  padding: 0 4px;
+  text-align: center;
+  font: 600 14px/20px var(--font);
+  color: var(--text-title);
+  font-variant-numeric: tabular-nums;
+}
+.dp-sum {
+  display: flex;
+  flex-wrap: wrap;
+  max-width: 100%;
+  gap: 2px;
+}
+.dp-sum button {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 32px;
+  padding: 0 9px;
+  border: 0;
+  border-radius: 8px;
+  background: none;
+  font: 500 14px/20px var(--font);
+  color: var(--text-body);
+  white-space: nowrap;
+  cursor: pointer;
+}
+.dp-sum button:hover {
+  background: var(--blue-100);
+}
+.dp-sum button.is-on {
+  background: var(--blue-100);
+  box-shadow: inset 0 0 0 1px var(--blue-300);
+}
+.dp-sum button:focus-visible {
+  outline: none;
+  box-shadow: var(--focus-ring);
+}
+.dp-sum i {
+  width: 14px;
+  height: 14px;
+  border-radius: 2px;
+}
+.dp-sum b {
+  font-weight: 650;
+  color: var(--text-title);
+  font-variant-numeric: tabular-nums;
+}
+.sw-late { background: var(--st-late); }
+.sw-nogo { background: var(--st-nogo); }
+.sw-run { background: var(--st-run); }
+.sw-plan { background: var(--st-plan); }
+.sw-ret { background: var(--st-ret); }
+.sw-fix { background: var(--st-fix); }
+.dp-fail {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 16px;
+  color: var(--text-muted);
+}
+
+/* 고정 칸 폭은 시간표 틀(.tt-scroll) 폭에 맞춰 줄어든다: 차량 180~196px, 지금 176~216px.
+   틀이 1076px(1366 화면) 이상이면 시간 영역 720px(30분 칸 24px) 이상이 지금 칸 앞에 다 들어가 가로로 밀 일이 없다.
+   cqw는 .tt-scroll(크기 틀) 안에서 쓰일 때 풀린다 */
+.tt {
+  --tt-car: clamp(180px, 100cqw - 216px - 720px, 196px);
+  --tt-now: clamp(176px, 100cqw - 180px - 720px, 216px);
+  /* 오른쪽에 고정된 "지금" 칸 폭(휴대폰 폭은 고정하지 않아 0) */
+  --tt-now-stick: var(--tt-now);
+  position: relative;
+  margin-top: 12px;
+  border: 1px solid var(--blue-200);
+  border-radius: var(--radius-control);
+  background: var(--white);
+  overflow: hidden;
+}
+/* 좁으면 시간 영역만 가로로 민다: 차종·차량번호는 왼쪽, 지금 칸은 오른쪽에 고정 */
+.tt-scroll {
+  container-type: inline-size;
+  overflow-x: auto;
+}
+.tt-grid {
+  position: relative;
+  /* 30분 칸 24px 이상(시간 15칸 × 48px) */
+  min-width: calc(var(--tt-car) + 720px + var(--tt-now));
+}
+.tt-row {
+  display: grid;
+  grid-template-columns: var(--tt-car) minmax(720px, 1fr) var(--tt-now);
+  height: 44px;
+  border-top: 1px solid var(--blue-200);
+}
+.tt-row:first-child {
+  border-top: 0;
+}
+.tt-head {
+  height: 32px;
+  background: var(--surface-soft);
+  font: 600 13px/18px var(--font);
+  color: var(--text-title);
+}
+.tt-car {
+  position: sticky;
+  left: 0;
+  z-index: 3;
+  display: grid;
+  grid-template-columns: 24px minmax(0, 1fr) 84px;
+  align-items: stretch;
+  min-width: 0;
+  border-right: 1px solid var(--blue-300);
+  background: var(--white);
+  font: 600 14px/18px var(--font);
+}
+.tt-head .tt-car,
+.tt-head .tt-now {
+  background: var(--surface-soft);
+}
+.tt-car > * {
+  display: flex;
+  align-items: center;
+  min-width: 0;
+}
+.tt-model {
+  padding-right: 8px;
+  color: var(--text-title);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.tt-plate {
+  padding: 0 10px;
+  border-left: 1px solid var(--blue-200);
+  font-weight: 400;
+  color: var(--text-body);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.tt-head .tt-plate {
+  font-weight: 600;
+  color: var(--text-title);
+}
+/* 순서 옮기기 손잡이: 줄에 마우스를 올리거나 포커스하면 보인다 */
+.tt-grip {
+  justify-content: center;
+  width: 24px;
+  height: 100%;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--text-muted);
+  opacity: 0;
+  cursor: grab;
+  touch-action: none;
+  transition: opacity var(--ease);
+}
+.tt-row:hover .tt-grip,
+.tt-row.is-drag .tt-grip,
+.tt-grip:focus-visible {
+  opacity: 1;
+}
+.tt-grip:hover {
+  color: var(--text-title);
+}
+.tt-grip:focus-visible {
+  outline: none;
+  box-shadow: inset 0 0 0 2px var(--accent);
+}
+.tt-grid.is-dragging,
+.tt-grid.is-dragging .tt-grip {
+  cursor: grabbing;
+  user-select: none;
+}
+.tt-row.is-drag > * {
+  opacity: 0.55;
+}
+.tt-drop {
+  position: absolute;
+  left: 0;
+  right: 0;
+  z-index: 6;
+  height: 2px;
+  background: var(--accent);
+  pointer-events: none;
+}
+.tt-now {
+  position: sticky;
+  right: 0;
+  z-index: 3;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  min-width: 0;
+  padding: 0 8px 0 12px;
+  border-left: 1px solid var(--blue-300);
+  background: var(--white);
+  font-size: 13px;
+  white-space: nowrap;
+}
+.tt-head .tt-now {
+  font-size: 13px;
+}
+/* 지금 칸이 좁아지면(1366 화면) 상태 글은 두 줄로 접고 버튼은 그대로 둔다 */
+.tt-now > span {
+  min-width: 0;
+  white-space: normal;
+  word-break: keep-all;
+  line-height: 16px;
+}
+.tt-now > .btn {
+  flex: none;
+}
+/* 지금 선(.tt-nowline)은 줄 사이 선까지 1px 올라온다. 고정 칸 밑으로 들어간 선 조각이 그 1px로 비치지 않게 고정 칸이 줄 선을 1px 덮는다 */
+.tt-row:not(.tt-head) > .tt-car,
+.tt-row:not(.tt-head) > .tt-now {
+  box-shadow: 0 -1px 0 var(--blue-200);
+}
+.tt-lane {
+  position: relative;
+  z-index: 1;
+  background-image:
+    linear-gradient(to right, var(--blue-200) 1px, transparent 1px),
+    linear-gradient(to right, var(--blue-100) 1px, transparent 1px);
+  background-size: calc(100% / 15) 100%, calc(100% / 30) 100%;
+}
+.tt-lane.is-open {
+  cursor: copy;
+}
+.tt-hours {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(15, 1fr);
+  align-items: center;
+}
+.tt-hours span {
+  text-align: center;
+  font: 500 12px/18px var(--font);
+  color: var(--text-muted);
+  font-variant-numeric: tabular-nums;
+  border-left: 1px solid var(--blue-200);
+}
+.tt-hours span:first-child {
+  border-left: 0;
+}
+.tt-nowline {
+  position: absolute;
+  top: -1px;
+  bottom: 0;
+  width: 2px;
+  margin-left: -1px;
+  background: var(--text-title);
+  z-index: 0;
+  pointer-events: none;
+}
+.bar-b {
+  position: absolute;
+  z-index: 2;
+  top: 1px;
+  bottom: 1px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 0;
+  padding: 0 6px;
+  border: 0;
+  border-radius: 0;
+  font: 600 13px/18px var(--font);
+  white-space: nowrap;
+  /* clip(스크롤 틀이 아님): 안의 이름(.bar-lbl)이 시간표 가로 스크롤(.tt-scroll)을 기준으로 붙어 있을 수 있게 */
+  overflow: clip;
+  cursor: pointer;
+}
+/* 막대 이름: 막대가 고정 칸(차량·지금) 밑으로 들어가면 보이는 쪽 끝에 붙는다 */
+.bar-lbl {
+  position: sticky;
+  left: calc(var(--tt-car) + 6px);
+  right: calc(var(--tt-now-stick) + 6px);
+  min-width: 0;
+}
+.bar-b[data-cut] > .bar-lbl {
+  visibility: hidden;
+}
+.bar-b:focus-visible {
+  outline: none;
+  box-shadow: inset 0 0 0 3px var(--accent);
+}
+.bar-b.plan { background: var(--st-plan); color: var(--text-title); }
+.bar-b.run { background: var(--st-run); color: var(--white); }
+.bar-b.ret { background: var(--st-ret); color: var(--text-title); }
+.bar-b.late { background: var(--st-late); color: var(--white); }
+.bar-b.nogo { background: var(--st-nogo); color: var(--text-title); }
+.bar-b.fix { background: var(--st-fix); color: var(--text-title); }
+.bar-b.sel { box-shadow: inset 0 0 0 3px var(--text-title); }
+.bar-b.tt-block {
+  left: 0;
+  right: 0;
+  z-index: 1;
+  cursor: default;
+}
+
+/* 오른쪽 패널 */
+.dp-panel {
+  position: fixed;
+  z-index: 30;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  width: 380px;
+  padding: 24px;
+  overflow-y: auto;
+  background: var(--modal-bg);
+  box-shadow: var(--modal-shadow);
+}
+.dp-panel:focus {
+  outline: none;
+}
+.dp-panel h2 {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  padding-right: 32px;
+  font: 600 18px/26px var(--font);
+  color: var(--text-title);
+}
+.dp-panel h2 small {
+  font: 400 14px/20px var(--font);
+  color: var(--text-muted);
+  font-variant-numeric: tabular-nums;
+}
+.dp-x {
+  position: absolute;
+  right: 16px;
+  top: 20px;
+  display: inline-flex;
+  width: 32px;
+  height: 32px;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  border: 0;
+  border-radius: 8px;
+  background: none;
+  color: var(--text-muted);
+  cursor: pointer;
+}
+.dp-x:hover {
+  background: var(--blue-100);
+}
+.dp-chip {
+  margin-top: 6px;
+}
+.dp-rows {
+  margin-top: 14px;
+}
+.dp-row {
+  display: grid;
+  grid-template-columns: 76px 1fr;
+  gap: 12px;
+  padding: 9px 0;
+  border-bottom: 1px solid var(--blue-200);
+  font: 400 14px/20px var(--font);
+  color: var(--text-body);
+}
+.dp-row > span:first-child {
+  color: var(--text-muted);
+}
+.dp-acts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 20px;
+}
+
+.dp-ask {
+  margin-top: 16px;
+  font: 400 15px/22px var(--font);
+  color: var(--text-body);
+}
+.dp-req {
+  align-self: center;
+  font: 500 14px/20px var(--font);
+}
+/* 휴대폰 폭: 차량 칸을 줄이고 지금 칸은 고정하지 않는다(두 칸이 화면을 다 덮지 않게) */
+@media (max-width: 639px) {
+  .tt {
+    --tt-car: 150px;
+    --tt-now: 190px;
+  }
+  .tt-car {
+    grid-template-columns: 20px minmax(0, 1fr) 70px;
+    font-size: 13px;
+  }
+  .tt-plate {
+    padding: 0 6px;
+  }
+  .tt {
+    --tt-now-stick: 0px;
+  }
+  .tt-now {
+    position: static;
+  }
+  .tt-grip {
+    width: 20px;
+    opacity: 1;
+  }
+}

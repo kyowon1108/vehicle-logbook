@@ -1,0 +1,247 @@
+[
+  {
+    "id": "X01",
+    "vehicleId": "V01",
+    "kind": "corporate",
+    "employeeId": "E01",
+    "employeeName": "한서진",
+    "department": "영업1팀",
+    "projectCode": "P02",
+    "origin": "용인 본사",
+    "destination": "평택 사업장",
+    "startedAt": "2026-12-18T08:30:00+09:00",
+    "endedAt": "2026-12-18T10:30:00+09:00",
+    "startPhotoUrl": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI0ODAiIGhlaWdodD0iMjQwIiB2aWV3Qm94PSIwIDAgNDgwIDI0MCI+PHJlY3Qgd2lkdGg9IjQ4MCIgaGVpZ2h0PSIyNDAiIHJ4PSIxNiIgZmlsbD0iIzE0MjAzMyIvPjxnIGZvbnQtZmFtaWx5PSJzYW5zLXNlcmlmIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIj48dGV4dCB4PSIyNDAiIHk9IjU0IiBmb250LXNpemU9IjE3IiBmaWxsPSIjOWNjNmVhIj5PRE88L3RleHQ+PHRleHQgeD0iMjQwIiB5PSIxNDIiIGZvbnQtc2l6ZT0iNTQiIGZpbGw9IiNmZmYiPjI1LDAwMCBrbTwvdGV4dD48dGV4dCB4PSIyNDAiIHk9IjIwMiIgZm9udC1zaXplPSIxNiIgZmlsbD0iI2IxYzFkMSI+REVNTyAvIFgwMSAvIFNUQVJUPC90ZXh0PjwvZz48L3N2Zz4=",
+    "endPhotoUrl": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI0ODAiIGhlaWdodD0iMjQwIiB2aWV3Qm94PSIwIDAgNDgwIDI0MCI+PHJlY3Qgd2lkdGg9IjQ4MCIgaGVpZ2h0PSIyNDAiIHJ4PSIxNiIgZmlsbD0iIzE0MjAzMyIvPjxnIGZvbnQtZmFtaWx5PSJzYW5zLXNlcmlmIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIj48dGV4dCB4PSIyNDAiIHk9IjU0IiBmb250LXNpemU9IjE3IiBmaWxsPSIjOWNjNmVhIj5PRE88L3RleHQ+PHRleHQgeD0iMjQwIiB5PSIxNDIiIGZvbnQtc2l6ZT0iNTQiIGZpbGw9IiNmZmYiPjI0LDk4MCBrbTwvdGV4dD48dGV4dCB4PSIyNDAiIHk9IjIwMiIgZm9udC1zaXplPSIxNiIgZmlsbD0iI2IxYzFkMSI+REVNTyAvIFgwMSAvIEVORDwvdGV4dD48L2c+PC9zdmc+",
+    "startPhotoHash": "b57ab8772ce1470d51ee61aeb8c072955ea65128f106a4b4890ab36c45ce0ed7",
+    "endPhotoHash": "1648667eddbe87802b90340157ab42d388b1f4645e82cfa224d87b471f49b5b9",
+    "startOdo": 25000,
+    "endOdo": 24980,
+    "odoAi": {
+      "start": {
+        "value": 25000,
+        "confidence": "high",
+        "displayRead": "ODO",
+        "rawText": "ODO 25000 km"
+      },
+      "end": {
+        "value": 24980,
+        "confidence": "high",
+        "displayRead": "ODO",
+        "rawText": "ODO 24980 km"
+      }
+    },
+    "userEdited": false,
+    "distanceKm": null,
+    "usage": "general",
+    "fuel": null,
+    "waypoint": "",
+    "docNo": "",
+    "accountTitle": "",
+    "tripType": "",
+    "clientName": "",
+    "tollCost": 0,
+    "parkingCost": 0,
+    "dailyAllowance": 0,
+    "holidayPay": 0,
+    "etcCost": 0,
+    "startPhotoTakenAt": null,
+    "endPhotoTakenAt": null,
+    "checks": [
+      {
+        "code": "ODO_REVERSED",
+        "level": "mismatch",
+        "reason": "도착 누적거리가 출발보다 작습니다."
+      }
+    ],
+    "level": "mismatch",
+    "reviewStatus": "unconfirmed",
+    "confirmedBy": null,
+    "confirmedAt": null
+  },
+  {
+    "id": "X02",
+    "vehicleId": "V01",
+    "kind": "corporate",
+    "employeeId": "E01",
+    "employeeName": "한서진",
+    "department": "영업1팀",
+    "projectCode": "P02",
+    "origin": "용인 본사",
+    "destination": "평택 사업장",
+    "startedAt": "2026-12-18T08:30:00+09:00",
+    "endedAt": "2026-12-18T08:00:00+09:00",
+    "startPhotoUrl": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI0ODAiIGhlaWdodD0iMjQwIiB2aWV3Qm94PSIwIDAgNDgwIDI0MCI+PHJlY3Qgd2lkdGg9IjQ4MCIgaGVpZ2h0PSIyNDAiIHJ4PSIxNiIgZmlsbD0iIzE0MjAzMyIvPjxnIGZvbnQtZmFtaWx5PSJzYW5zLXNlcmlmIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIj48dGV4dCB4PSIyNDAiIHk9IjU0IiBmb250LXNpemU9IjE3IiBmaWxsPSIjOWNjNmVhIj5PRE88L3RleHQ+PHRleHQgeD0iMjQwIiB5PSIxNDIiIGZvbnQtc2l6ZT0iNTQiIGZpbGw9IiNmZmYiPjI1LDAwMCBrbTwvdGV4dD48dGV4dCB4PSIyNDAiIHk9IjIwMiIgZm9udC1zaXplPSIxNiIgZmlsbD0iI2IxYzFkMSI+REVNTyAvIFgwMiAvIFNUQVJUPC90ZXh0PjwvZz48L3N2Zz4=",
+    "endPhotoUrl": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI0ODAiIGhlaWdodD0iMjQwIiB2aWV3Qm94PSIwIDAgNDgwIDI0MCI+PHJlY3Qgd2lkdGg9IjQ4MCIgaGVpZ2h0PSIyNDAiIHJ4PSIxNiIgZmlsbD0iIzE0MjAzMyIvPjxnIGZvbnQtZmFtaWx5PSJzYW5zLXNlcmlmIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIj48dGV4dCB4PSIyNDAiIHk9IjU0IiBmb250LXNpemU9IjE3IiBmaWxsPSIjOWNjNmVhIj5PRE88L3RleHQ+PHRleHQgeD0iMjQwIiB5PSIxNDIiIGZvbnQtc2l6ZT0iNTQiIGZpbGw9IiNmZmYiPjI1LDA1OCBrbTwvdGV4dD48dGV4dCB4PSIyNDAiIHk9IjIwMiIgZm9udC1zaXplPSIxNiIgZmlsbD0iI2IxYzFkMSI+REVNTyAvIFgwMiAvIEVORDwvdGV4dD48L2c+PC9zdmc+",
+    "startPhotoHash": "e8984b1b30f0aadba292532fc8e384631baa3a58f83f7178fd644789d477c4cf",
+    "endPhotoHash": "82a70e3a541dc84013f755227ec0863715ce6a99d092de8c13bf872d6b2777f6",
+    "startOdo": 25000,
+    "endOdo": 25058,
+    "odoAi": {
+      "start": {
+        "value": 25000,
+        "confidence": "high",
+        "displayRead": "ODO",
+        "rawText": "ODO 25000 km"
+      },
+      "end": {
+        "value": 25058,
+        "confidence": "high",
+        "displayRead": "ODO",
+        "rawText": "ODO 25058 km"
+      }
+    },
+    "userEdited": false,
+    "distanceKm": 58,
+    "usage": "general",
+    "fuel": null,
+    "waypoint": "",
+    "docNo": "",
+    "accountTitle": "",
+    "tripType": "",
+    "clientName": "",
+    "tollCost": 0,
+    "parkingCost": 0,
+    "dailyAllowance": 0,
+    "holidayPay": 0,
+    "etcCost": 0,
+    "startPhotoTakenAt": null,
+    "endPhotoTakenAt": null,
+    "checks": [
+      {
+        "code": "TIME_REVERSED",
+        "level": "mismatch",
+        "reason": "도착 시각이 출발보다 이릅니다."
+      }
+    ],
+    "level": "mismatch",
+    "reviewStatus": "unconfirmed",
+    "confirmedBy": null,
+    "confirmedAt": null
+  },
+  {
+    "id": "X03",
+    "vehicleId": "V01",
+    "kind": "corporate",
+    "employeeId": "E01",
+    "employeeName": "한서진",
+    "department": "영업1팀",
+    "projectCode": "P02",
+    "origin": "용인 본사",
+    "destination": "평택 사업장",
+    "startedAt": "2026-12-18T08:30:00+09:00",
+    "endedAt": "2026-12-18T10:30:00+09:00",
+    "startPhotoUrl": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI0ODAiIGhlaWdodD0iMjQwIiB2aWV3Qm94PSIwIDAgNDgwIDI0MCI+PHJlY3Qgd2lkdGg9IjQ4MCIgaGVpZ2h0PSIyNDAiIHJ4PSIxNiIgZmlsbD0iIzE0MjAzMyIvPjxnIGZvbnQtZmFtaWx5PSJzYW5zLXNlcmlmIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIj48dGV4dCB4PSIyNDAiIHk9IjU0IiBmb250LXNpemU9IjE3IiBmaWxsPSIjOWNjNmVhIj5PRE88L3RleHQ+PHRleHQgeD0iMjQwIiB5PSIxNDIiIGZvbnQtc2l6ZT0iNTQiIGZpbGw9IiNmZmYiPjI1LDAwMCBrbTwvdGV4dD48dGV4dCB4PSIyNDAiIHk9IjIwMiIgZm9udC1zaXplPSIxNiIgZmlsbD0iI2IxYzFkMSI+REVNTyAvIFgwMyAvIFNUQVJUPC90ZXh0PjwvZz48L3N2Zz4=",
+    "endPhotoUrl": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI0ODAiIGhlaWdodD0iMjQwIiB2aWV3Qm94PSIwIDAgNDgwIDI0MCI+PHJlY3Qgd2lkdGg9IjQ4MCIgaGVpZ2h0PSIyNDAiIHJ4PSIxNiIgZmlsbD0iIzE0MjAzMyIvPjxnIGZvbnQtZmFtaWx5PSJzYW5zLXNlcmlmIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIj48dGV4dCB4PSIyNDAiIHk9IjU0IiBmb250LXNpemU9IjE3IiBmaWxsPSIjOWNjNmVhIj5PRE88L3RleHQ+PHRleHQgeD0iMjQwIiB5PSIxNDIiIGZvbnQtc2l6ZT0iNTQiIGZpbGw9IiNmZmYiPjI1LDAwMCBrbTwvdGV4dD48dGV4dCB4PSIyNDAiIHk9IjIwMiIgZm9udC1zaXplPSIxNiIgZmlsbD0iI2IxYzFkMSI+REVNTyAvIFgwMyAvIFNUQVJUPC90ZXh0PjwvZz48L3N2Zz4=",
+    "startPhotoHash": "9fc260d5e4e8dbeba6dd7817729fcc2944f0ed604917bb708aeee81ce9613661",
+    "endPhotoHash": "9fc260d5e4e8dbeba6dd7817729fcc2944f0ed604917bb708aeee81ce9613661",
+    "startOdo": 25000,
+    "endOdo": 25000,
+    "odoAi": {
+      "start": {
+        "value": 25000,
+        "confidence": "high",
+        "displayRead": "ODO",
+        "rawText": "ODO 25000 km"
+      },
+      "end": {
+        "value": 25000,
+        "confidence": "high",
+        "displayRead": "ODO",
+        "rawText": "ODO 25000 km"
+      }
+    },
+    "userEdited": false,
+    "distanceKm": 0,
+    "usage": "general",
+    "fuel": null,
+    "waypoint": "",
+    "docNo": "",
+    "accountTitle": "",
+    "tripType": "",
+    "clientName": "",
+    "tollCost": 0,
+    "parkingCost": 0,
+    "dailyAllowance": 0,
+    "holidayPay": 0,
+    "etcCost": 0,
+    "startPhotoTakenAt": null,
+    "endPhotoTakenAt": null,
+    "checks": [
+      {
+        "code": "DUPLICATE_PHOTO",
+        "level": "mismatch",
+        "reason": "같은 사진이 두 번 등록되어 운행거리가 0km입니다."
+      }
+    ],
+    "level": "mismatch",
+    "reviewStatus": "unconfirmed",
+    "confirmedBy": null,
+    "confirmedAt": null
+  },
+  {
+    "id": "X04",
+    "vehicleId": "V01",
+    "kind": "corporate",
+    "employeeId": "E01",
+    "employeeName": "한서진",
+    "department": "영업1팀",
+    "projectCode": "P02",
+    "origin": "용인 본사",
+    "destination": "평택 사업장",
+    "startedAt": "2026-12-18T08:30:00+09:00",
+    "endedAt": "2026-12-18T10:30:00+09:00",
+    "startPhotoUrl": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI0ODAiIGhlaWdodD0iMjQwIiB2aWV3Qm94PSIwIDAgNDgwIDI0MCI+PHJlY3Qgd2lkdGg9IjQ4MCIgaGVpZ2h0PSIyNDAiIHJ4PSIxNiIgZmlsbD0iIzE0MjAzMyIvPjxnIGZvbnQtZmFtaWx5PSJzYW5zLXNlcmlmIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIj48dGV4dCB4PSIyNDAiIHk9IjU0IiBmb250LXNpemU9IjE3IiBmaWxsPSIjOWNjNmVhIj5PRE88L3RleHQ+PHRleHQgeD0iMjQwIiB5PSIxNDIiIGZvbnQtc2l6ZT0iNTQiIGZpbGw9IiNmZmYiPjI1LDAwMCBrbTwvdGV4dD48dGV4dCB4PSIyNDAiIHk9IjIwMiIgZm9udC1zaXplPSIxNiIgZmlsbD0iI2IxYzFkMSI+REVNTyAvIFQwMSAvIFNUQVJUPC90ZXh0PjwvZz48L3N2Zz4=",
+    "endPhotoUrl": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI0ODAiIGhlaWdodD0iMjQwIiB2aWV3Qm94PSIwIDAgNDgwIDI0MCI+PHJlY3Qgd2lkdGg9IjQ4MCIgaGVpZ2h0PSIyNDAiIHJ4PSIxNiIgZmlsbD0iIzE0MjAzMyIvPjxnIGZvbnQtZmFtaWx5PSJzYW5zLXNlcmlmIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIj48dGV4dCB4PSIyNDAiIHk9IjU0IiBmb250LXNpemU9IjE3IiBmaWxsPSIjOWNjNmVhIj5PRE88L3RleHQ+PHRleHQgeD0iMjQwIiB5PSIxNDIiIGZvbnQtc2l6ZT0iNTQiIGZpbGw9IiNmZmYiPjI1LDA1OCBrbTwvdGV4dD48dGV4dCB4PSIyNDAiIHk9IjIwMiIgZm9udC1zaXplPSIxNiIgZmlsbD0iI2IxYzFkMSI+REVNTyAvIFQwMSAvIEVORDwvdGV4dD48L2c+PC9zdmc+",
+    "startPhotoHash": "1ce8718e4326ed968132a75264cd3dbc15a7a62e2a00740b778fae39ca2b9002",
+    "endPhotoHash": "db60812d006304cde501d1c21b6dacbb7ae0be306fc48dcf69ad9a5ab613360d",
+    "startOdo": 25000,
+    "endOdo": 25058,
+    "odoAi": {
+      "start": {
+        "value": 25000,
+        "confidence": "high",
+        "displayRead": "ODO",
+        "rawText": "ODO 25000 km"
+      },
+      "end": {
+        "value": 25058,
+        "confidence": "high",
+        "displayRead": "ODO",
+        "rawText": "ODO 25058 km"
+      }
+    },
+    "userEdited": false,
+    "distanceKm": 58,
+    "usage": "general",
+    "fuel": {
+      "liters": 32.5,
+      "amount": 55250,
+      "card": "corporate",
+      "receiptUrl": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI0ODAiIGhlaWdodD0iMjQwIiB2aWV3Qm94PSIwIDAgNDgwIDI0MCI+PHJlY3Qgd2lkdGg9IjQ4MCIgaGVpZ2h0PSIyNDAiIHJ4PSIxNiIgZmlsbD0iIzE0MjAzMyIvPjxnIGZvbnQtZmFtaWx5PSJzYW5zLXNlcmlmIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIj48dGV4dCB4PSIyNDAiIHk9IjU0IiBmb250LXNpemU9IjE3IiBmaWxsPSIjOWNjNmVhIj5GVUVMPC90ZXh0Pjx0ZXh0IHg9IjI0MCIgeT0iMTQyIiBmb250LXNpemU9IjU0IiBmaWxsPSIjZmZmIj41NTI1MCBLUlc8L3RleHQ+PHRleHQgeD0iMjQwIiB5PSIyMDIiIGZvbnQtc2l6ZT0iMTYiIGZpbGw9IiNiMWMxZDEiPjMyLjUgTCAvIERFTU88L3RleHQ+PC9nPjwvc3ZnPg=="
+    },
+    "waypoint": "",
+    "docNo": "",
+    "accountTitle": "",
+    "tripType": "",
+    "clientName": "",
+    "tollCost": 0,
+    "parkingCost": 0,
+    "dailyAllowance": 0,
+    "holidayPay": 0,
+    "etcCost": 0,
+    "startPhotoTakenAt": null,
+    "endPhotoTakenAt": null,
+    "checks": [
+      {
+        "code": "DUPLICATE_TRIP",
+        "level": "mismatch",
+        "reason": "T01과 차량, 시간, 운행 정보가 같습니다."
+      }
+    ],
+    "level": "mismatch",
+    "reviewStatus": "unconfirmed",
+    "confirmedBy": null,
+    "confirmedAt": null
+  }
+]

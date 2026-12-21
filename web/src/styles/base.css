@@ -1,0 +1,121 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+html {
+  -webkit-text-size-adjust: 100%;
+}
+body {
+  margin: 0;
+  background: var(--page-bg);
+  color: var(--text-body);
+  font: 400 18px/28px var(--font);
+  -webkit-font-smoothing: antialiased;
+  /* 한국어는 낱말(어절) 단위로 줄을 바꾼다. 긴 영문·주소·숫자는 칸을 넘지 않게 끊는다 */
+  word-break: keep-all;
+  overflow-wrap: break-word;
+}
+h1,
+h2,
+h3,
+p {
+  margin: 0;
+}
+h1,
+h2,
+h3 {
+  color: var(--text-title);
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+button,
+input,
+select,
+textarea {
+  font: inherit;
+  color: inherit;
+}
+a {
+  color: inherit;
+  text-decoration: none;
+}
+:focus-visible {
+  outline: none;
+  box-shadow: var(--focus-ring);
+}
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* 글씨 단계 */
+.t-page {
+  font: 600 30px/38px var(--font);
+}
+.t-h2 {
+  font: 600 24px/32px var(--font);
+}
+.t-section {
+  font: 600 20px/28px var(--font);
+}
+.t-sub {
+  font: 600 18px/26px var(--font);
+}
+.t-label {
+  font: 500 16px/24px var(--font);
+}
+.t-control {
+  font: 400 14px/20px var(--font);
+}
+.t-muted {
+  color: var(--text-muted);
+}
+.num {
+  font-variant-numeric: tabular-nums;
+}
+
+/* 화면 틀 */
+.page {
+  max-width: var(--page-max);
+  margin: 0 auto;
+  padding: 24px var(--page-pad) 48px;
+}
+.mobile {
+  max-width: 640px;
+  margin: 0 auto;
+  min-height: 100dvh;
+  padding: 0 var(--page-pad) calc(140px + env(safe-area-inset-bottom));
+}
+.stack {
+  display: flex;
+  flex-direction: column;
+  gap: var(--section-gap);
+}
+.stack-sm {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.row-between {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition: none !important;
+    animation: none !important;
+  }
+}

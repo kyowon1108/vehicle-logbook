@@ -1,0 +1,8 @@
+# <type>(<scope>): <제목>   (72자 이내, 마침표 없음)
+#
+# type: feat | fix | docs | style | refactor | test | chore | design | ci | build | perf
+# 예) feat(auth): 카카오 로그인 추가
+#
+# 본문: 무엇을, 왜 바꿨는지 (선택)
+#
+# AI agent trailer(Co-Authored-By 등)는 넣지 않습니다.

@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>관리자 · 운행 상세(다음 운행 출발값으로 닫힘)</title>
+    <link rel="stylesheet" href="../../web/node_modules/pretendard/dist/web/variable/pretendardvariable-dynamic-subset.css" />
+    <link rel="stylesheet" href="../../web/src/styles/tokens.css" />
+    <link rel="stylesheet" href="../../web/src/styles/base.css" />
+    <link rel="stylesheet" href="../../web/src/styles/components.css" />
+    <link rel="stylesheet" href="../../web/src/styles/admin.css" />
+    <link rel="stylesheet" href="../../web/src/styles/list.css" />
+    <link rel="stylesheet" href="../_kit/mock.css" />
+    <link rel="stylesheet" href="screen.css" />
+  </head>
+  <body>
+    <div class="admin-shell">
+      <aside class="admin-side" aria-label="관리자">
+        <a href="01-trips.html" class="side-brand" title="차량 운행일지 · 관리자"><span class="side-brand-full">차량 운행일지 <span class="side-brand-sub">· 관리자</span></span><span class="side-brand-short" aria-hidden="true">운행<br />일지</span></a>
+        <nav class="side-nav" aria-label="관리자 메뉴">
+          <a href="01-trips.html" class="side-link active" aria-current="page" title="운행 기록"><svg class="side-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 5h14M5 12h14M5 19h9" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" /></svg><span class="side-label">운행 기록</span><span class="side-short" aria-hidden="true">운행</span></a>
+          <a href="#" class="side-link" title="차량"><svg class="side-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 16V11l2-5h10l2 5v5M5 16h14M5 16v2M19 16v2M8 13h.01M16 13h.01" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" /></svg><span class="side-label">차량</span><span class="side-short" aria-hidden="true">차량</span></a>
+          <a href="#" class="side-link" title="예약"><svg class="side-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 7h16v13H4zM4 11h16M8 3v4M16 3v4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" /></svg><span class="side-label">예약</span><span class="side-short" aria-hidden="true">예약</span></a>
+          <a href="#" class="side-link" title="정비"><svg class="side-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M14.5 5.5a4 4 0 0 0 4.9 4.9L20 11l-9 9-3-3 9-9 .6.6M4 20l3-3" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" /></svg><span class="side-label">정비</span><span class="side-short" aria-hidden="true">정비</span><span class="nav-count side-count nav-count-warning" aria-hidden="true">2</span><span class="sr-only">, 확인할 알림 2건</span></a>
+          <a href="#" class="side-link" title="통계"><svg class="side-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 20V10M12 20V4M19 20v-7" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" /></svg><span class="side-label">통계</span><span class="side-short" aria-hidden="true">통계</span></a>
+          <a href="07-quality.html" class="side-link" title="품질"><svg class="side-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM8 12l3 3 5-6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" /></svg><span class="side-label">품질</span><span class="side-short" aria-hidden="true">품질</span></a>
+          <a href="08-settings.html" class="side-link" title="설정"><svg class="side-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 9a3 3 0 1 0 0 6 3 3 0 0 0 0-6zM12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M5.6 18.4l2.1-2.1M16.3 7.7l2.1-2.1" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" /></svg><span class="side-label">설정</span><span class="side-short" aria-hidden="true">설정</span></a>
+        </nav>
+        <div class="side-foot">
+          <span class="side-user"><span class="side-user-name">최서연</span><span class="side-user-team">P&amp;C팀</span></span>
+          <a href="#" class="side-out">직원 화면으로</a>
+        </div>
+      </aside>
+      <header class="admin-topbar">
+        <button type="button" class="icon-btn" aria-label="메뉴 열기" aria-expanded="false"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="2" stroke-linecap="round" /></svg></button>
+        <a href="01-trips.html" class="brand-name">차량 운행일지 · 관리자</a>
+        <a href="#" class="admin-topbar-alert">정비<span class="nav-count nav-count-warning">2</span></a>
+      </header>
+      <main class="page admin-main admin-fill">
+        <a href="01-trips.html" class="back-link back-link-narrow">‹ 운행 기록</a>
+        <div class="page-head detail-page-head"><h1 class="t-page">운행 기록</h1></div>
+        <div class="split dash-fill">
+          <section class="panel panel-table split-list" aria-label="운행 기록 목록">
+            <div class="table-wrap">
+              <table class="table table-compact">
+                <thead><tr><th>상태</th><th>일시</th><th>차량</th><th class="num">주행거리</th></tr></thead>
+                <tbody>
+                <tr tabindex="0"><td><span class="badge badge-danger">불일치</span></td><td class="tnum">12/19 13:20</td><td><span class="cell-vehicle cell-id">아반떼 · 56다 7890</span></td><td class="num cell-metric t-danger">−40km</td></tr>
+                <tr tabindex="0"><td><span class="badge badge-info">운행 중</span></td><td class="tnum">12/18 17:10</td><td><span class="cell-vehicle cell-id">쏘나타 · 90마 2345</span></td><td class="num cell-sub">—</td></tr>
+                <tr tabindex="0"><td><span class="badge badge-warning">확인 필요</span></td><td class="tnum">12/18 09:00</td><td><span class="cell-vehicle cell-id">그랜저 · 78라 1234</span></td><td class="num cell-metric">80km</td></tr>
+                <tr tabindex="0" class="is-selected" aria-selected="true"><td><span class="badge badge-warning">확인 필요</span></td><td class="tnum">12/17 08:10</td><td><span class="cell-vehicle cell-id">K5 · 34나 5678</span></td><td class="num cell-metric">162km</td></tr>
+                <tr tabindex="0"><td><span class="badge badge-warning">확인 필요</span></td><td class="tnum">12/16 14:00</td><td><span class="cell-vehicle cell-id">아반떼 · 56다 7890</span></td><td class="num cell-metric">120km</td></tr>
+                <tr tabindex="0"><td><span class="badge badge-warning">확인 필요</span></td><td class="tnum">12/16 13:00</td><td><span class="cell-vehicle cell-id">카니발 · 12가 3456</span></td><td class="num cell-metric">60km</td></tr>
+                <tr tabindex="0"><td><span class="badge badge-info">운행 중</span></td><td class="tnum">12/16 09:00</td><td><span class="cell-vehicle cell-id">싼타페 · 23라 4455</span></td><td class="num cell-sub">—</td></tr>
+                <tr tabindex="0"><td><span class="badge badge-warning">확인 필요</span></td><td class="tnum">12/15 07:30</td><td><span class="cell-vehicle cell-id">레이 · 45바 6789</span></td><td class="num cell-metric">1,920km</td></tr>
+                <tr tabindex="0"><td><span class="badge badge-warning">확인 필요</span></td><td class="tnum">12/10 10:00</td><td><span class="cell-vehicle cell-id">카니발 · 12가 3456</span></td><td class="num cell-metric">78km</td></tr>
+                <tr tabindex="0"><td><span class="badge badge-neutral">정리 전</span></td><td class="tnum">12/19 15:40</td><td><span class="cell-vehicle cell-id">카니발 · 12가 3456</span></td><td class="num cell-metric">59km</td></tr>
+                <tr tabindex="0"><td><span class="badge badge-success">정상</span></td><td class="tnum">12/18 13:00</td><td><span class="cell-vehicle cell-id">K5 · 34나 5678</span></td><td class="num cell-metric">58km</td></tr>
+                <tr tabindex="0"><td><span class="badge badge-success">정상</span></td><td class="tnum">12/18 10:00</td><td><span class="cell-vehicle cell-id">레이 · 45바 6789</span></td><td class="num cell-metric">45km</td></tr>
+                <tr tabindex="0"><td><span class="badge badge-success">정상</span></td><td class="tnum">12/17 08:30</td><td><span class="cell-vehicle cell-id">카니발 · 12가 3456</span></td><td class="num cell-metric">407km</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </section>
+          <section class="panel detail" aria-labelledby="h-detail">
+            <div class="detail-head">
+              <div class="detail-title"><h2 class="t-section" id="h-detail">운행 상세</h2><span class="badge badge-warning">확인 필요</span><span class="badge badge-neutral">미확인</span></div>
+              <div class="head-actions"><button type="button" class="btn btn-primary">확인 처리</button><button type="button" class="icon-btn detail-close-desktop" aria-label="상세 닫기"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round" /></svg></button></div>
+            </div>
+            <div class="vehicle-row"><img class="car-thumb" src="../../web/public/cars/k5.jpg" alt="" /><div class="vehicle-text"><span class="choice-title">K5</span><span class="plate">34나 5678</span></div><div class="vehicle-value"><span class="vehicle-value-label">주행거리</span><span>162km</span></div></div>
+            <dl class="meta"><div><dt>사용자</dt><dd>오세훈 · 기술지원팀</dd></div><div><dt>출발</dt><dd class="tnum">2026-12-17 08:10</dd></div><div><dt>도착</dt><dd class="tnum">2026-12-17 18:20</dd></div><div><dt>경로</dt><dd>본사 → 수원 고객사</dd></div><div><dt>경로 대조</dt><dd>도로 최단 거리 약 74km · 기록 162km</dd></div><div><dt>닫은 사람</dt><dd>서지민 · 경영지원팀</dd></div><div><dt>닫은 일시</dt><dd class="tnum">2026-12-18 13:00 · 다음 운행 출발</dd></div></dl>
+            <section class="detail-block" aria-labelledby="h-reason">
+              <h3 class="t-sub" id="h-reason">판정 이유</h3>
+              <ul class="reason-list"><li><span class="badge badge-warning">확인 필요</span><span>도착 기록이 없어 다음 운행 출발 <strong class="num-em">24,472km</strong>로 닫았습니다.</span></li><li><span class="badge badge-warning">확인 필요</span><span>오세훈님이 도착 <strong class="num-em">24,472km</strong>가 실제와 다르다고 남겼습니다. 사유: 반납할 때 계기판은 24,455km였습니다.</span></li></ul>
+            </section>
+            <section class="detail-block" aria-labelledby="h-photo">
+              <div class="section-head"><h3 class="t-sub" id="h-photo">계기판 사진</h3><button type="button" class="btn btn-secondary" disabled>누적 주행거리 수정</button></div>
+              <div class="photos">
+              <div class="photo-col">
+                <div class="photo has-odo-box"><button type="button" class="photo-open" aria-label="출발 계기판 사진 크게 보기"><div class="photo-ph has-box" role="img" aria-label="출발 계기판 사진"><span>출발 계기판 사진</span><span class="t-control tnum">24,310km</span><span class="odo-box" style="left:54%;top:72%;width:34%;height:11%"><span class="odo-box-label">24,310km</span></span></div></button><div class="photo-tools"><button type="button" class="btn btn-secondary btn-sm"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M20 11a8 8 0 1 0-2.3 5.7M20 4v7h-7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" /></svg> 회전</button></div></div>
+                <p class="photo-cap">AI 24,310km → 최종 <strong>24,310km</strong></p>
+                <div class="field">
+                  <label class="odo-label" for="odo-s">출발 누적 주행거리 <span class="badge badge-neutral">사진</span></label>
+                  <div class="input-unit"><input id="odo-s" class="input num" inputmode="numeric" value="24,310" /><span>km</span></div>
+                </div>
+                <p class="policy-line">출발 사진 정책 조건부 · 직전 도착 뒤 12시간 지남</p>
+              </div>
+              <div class="photo-col">
+                <div class="photo has-odo-box"><button type="button" class="photo-open" aria-label="다음 운행 출발 사진 크게 보기"><div class="photo-ph has-box" role="img" aria-label="다음 운행 출발 사진"><span>다음 운행 출발 사진</span><span class="t-control tnum">24,472km</span><span class="odo-box" style="left:54%;top:72%;width:34%;height:11%"><span class="odo-box-label">24,472km</span></span></div></button><div class="photo-tools"><button type="button" class="btn btn-secondary btn-sm"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M20 11a8 8 0 1 0-2.3 5.7M20 4v7h-7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" /></svg> 회전</button></div></div>
+                <p class="photo-cap">AI 24,472km → 최종 <strong>24,472km</strong></p>
+                <div class="field">
+                  <label class="odo-label" for="odo-e">도착 누적 주행거리 <span class="badge badge-neutral">다음 운행 출발값</span></label>
+                  <div class="input-unit"><input id="odo-e" class="input num" inputmode="numeric" value="24,472" /><span>km</span></div>
+                  <p class="field-hint" id="odo-e-help">다음 사용자가 출발할 때 찍은 값입니다. 다르면 사유를 적어 주세요.</p>
+                </div>
+              </div>
+              </div>
+            </section>
+          </section>
+        </div>
+      </main>
+    </div>
+  </body>
+</html>

@@ -1,0 +1,352 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>관리자 · 운행 기록</title>
+    <link rel="stylesheet" href="../../web/node_modules/pretendard/dist/web/variable/pretendardvariable-dynamic-subset.css" />
+    <link rel="stylesheet" href="../../web/src/styles/tokens.css" />
+    <link rel="stylesheet" href="../../web/src/styles/base.css" />
+    <link rel="stylesheet" href="../../web/src/styles/components.css" />
+    <link rel="stylesheet" href="../_kit/mock.css" />
+    <link rel="stylesheet" href="screen.css" />
+  </head>
+  <body>
+    <div class="topbar">
+      <div class="topbar-left">
+        <strong class="brand-name">차량 운행일지</strong>
+        <nav class="nav" aria-label="관리자 메뉴">
+          <a href="01-trips.html" class="active" aria-current="page">운행 기록</a>
+          <a href="05-reservations.html">예약</a>
+          <a href="04-vehicles.html">차량</a>
+          <a href="06-settings.html">설정</a>
+        </nav>
+      </div>
+      <span class="topbar-user">최서연 · P&amp;C팀</span>
+    </div>
+    <main class="page">
+      <div class="page-head">
+        <h1 class="t-page">운행 기록</h1>
+        <div class="head-actions">
+          <a class="btn btn-secondary" href="08-batch-upload.html">사진 일괄 가져오기</a>
+          <button type="button" class="btn btn-secondary">엑셀 받기</button>
+        </div>
+      </div>
+      <div class="toolbar">
+        <p class="summary">전체 42건 · 불일치 <b class="t-danger">3</b> · 확인 필요 <b class="t-warning">6</b> · 정상 <b>33</b></p>
+        <div class="filters" role="group" aria-label="필터">
+          <span class="select-wrap"><select class="input" aria-label="구분"><option selected>구분 전체</option><option>법인차량</option><option>개인차량</option></select><svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" /></svg></span>
+          <span class="select-wrap"><select class="input" aria-label="차량"><option selected>차량 전체</option><option>카니발 · 12가 3456</option><option>K5 · 34나 5678</option></select><svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" /></svg></span>
+          <input class="input input-user" aria-label="사용자" placeholder="사용자 이름" value="" />
+          <span class="range"><input class="input input-date is-set" aria-label="시작일" value="2026-12-01" />~<input class="input input-date is-set" aria-label="종료일" value="2026-12-19" /></span>
+          <span class="select-wrap"><select class="input" aria-label="상태"><option selected>상태 전체</option><option>불일치</option><option>확인 필요</option><option>정상</option></select><svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" /></svg></span>
+          <span class="select-wrap"><select class="input" aria-label="확인 여부"><option selected>확인 여부 전체</option><option>미확인</option><option>확인 완료</option></select><svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" /></svg></span>
+          <div class="filters-end"><span class="tnum">필터 1개</span><button type="button" class="btn btn-text">초기화</button></div>
+        </div>
+      </div>
+      <section class="panel panel-table" aria-label="운행 기록 목록">
+        <div class="table-wrap">
+          <table class="table">
+            <thead>
+              <tr>
+                <th class="col-check"><input type="checkbox" class="check" aria-label="모두 선택" /></th>
+                <th>상태</th><th>확인 여부</th><th>일시</th><th>차량</th><th>사용자</th><th>경로</th>
+                <th class="num">누적 주행거리</th><th class="num">주행거리</th><th>이유</th>
+              </tr>
+            </thead>
+            <tbody>
+            <tr tabindex="0">
+              <td class="col-check"><input type="checkbox" class="check" aria-label="12/19 09:10 카니발 · 12가 3456 선택" /></td>
+              <td><span class="badge badge-danger">불일치</span></td>
+              <td><span class="badge badge-neutral">미확인</span></td>
+              <td class="tnum">12/19 09:10</td>
+              <td>카니발 · 12가 3456</td>
+              <td>김하늘 <span class="cell-sub">영업1팀</span></td>
+              <td>본사 → 판교 고객사</td>
+              <td class="num">32,335 → 32,142km</td>
+              <td class="num t-danger">−193km</td>
+              <td class="cell-reason"><div class="reason-cell"><span title="도착 누적 주행거리 32,142km가 출발 32,335km보다 작습니다." class="reason-text t-danger">도착 누적 주행거리 32,142km가 출발 32,335km보다 작습니다.</span><span class="more">외 1건</span></div></td>
+            </tr>
+            <tr tabindex="0">
+              <td class="col-check"><input type="checkbox" class="check" aria-label="12/18 17:40 K5 · 34나 5678 선택" /></td>
+              <td><span class="badge badge-danger">불일치</span></td>
+              <td><span class="badge badge-neutral">미확인</span></td>
+              <td class="tnum">12/18 17:40</td>
+              <td>K5 · 34나 5678</td>
+              <td>박지우 <span class="cell-sub">기술지원팀</span></td>
+              <td>본사 → 평택 고객사</td>
+              <td class="num">51,728 → 51,846km</td>
+              <td class="num">118km</td>
+              <td class="cell-reason"><div class="reason-cell"><span title="도착 일시가 출발 일시보다 빠릅니다." class="reason-text t-danger">도착 일시가 출발 일시보다 빠릅니다.</span></div></td>
+            </tr>
+            <tr tabindex="0">
+              <td class="col-check"><input type="checkbox" class="check" aria-label="12/18 09:05 아반떼 · 56다 7890 선택" /></td>
+              <td><span class="badge badge-danger">불일치</span></td>
+              <td><span class="badge badge-neutral">미확인</span></td>
+              <td class="tnum">12/18 09:05</td>
+              <td>아반떼 · 56다 7890</td>
+              <td>정민준 <span class="cell-sub">설계팀</span></td>
+              <td>본사 → 화성 협력사</td>
+              <td class="num">18,204 → 18,204km</td>
+              <td class="num">0km</td>
+              <td class="cell-reason"><div class="reason-cell"><span title="출발 사진과 도착 사진이 같은 파일입니다." class="reason-text t-danger">출발 사진과 도착 사진이 같은 파일입니다.</span><span class="more">외 1건</span></div></td>
+            </tr>
+            <tr tabindex="0">
+              <td class="col-check"><input type="checkbox" class="check" aria-label="12/19 08:50 그랜저 · 78라 1234 선택" /></td>
+              <td><span class="badge badge-warning">확인 필요</span></td>
+              <td><span class="badge badge-neutral">미확인</span></td>
+              <td class="tnum">12/19 08:50</td>
+              <td>그랜저 · 78라 1234</td>
+              <td>한유진 <span class="cell-sub">영업1팀</span></td>
+              <td>본사 → 평택 고객사</td>
+              <td class="num">45,950 → 46,038km</td>
+              <td class="num">88km</td>
+              <td class="cell-reason"><div class="reason-cell"><span title="직전 도착 45,880km와 출발 45,950km 사이 70km의 기록이 없습니다." class="reason-text t-warning">직전 도착 45,880km와 출발 45,950km 사이 70km의 기록이 없습니다.</span></div></td>
+            </tr>
+            <tr tabindex="0">
+              <td class="col-check"><input type="checkbox" class="check" aria-label="12/19 08:30 K5 · 34나 5678 선택" /></td>
+              <td><span class="badge badge-warning">확인 필요</span></td>
+              <td><span class="badge badge-neutral">미확인</span></td>
+              <td class="tnum">12/19 08:30</td>
+              <td>K5 · 34나 5678</td>
+              <td>이도윤 <span class="cell-sub">영업2팀</span></td>
+              <td>본사 → 판교 고객사</td>
+              <td class="num">51,846 → 51,903km</td>
+              <td class="num">57km</td>
+              <td class="cell-reason"><div class="reason-cell"><span title="사진 없이 직접 입력한 값입니다. 사유: 출발할 때 휴대폰 배터리가 꺼졌습니다." class="reason-text t-warning">사진 없이 직접 입력한 값입니다. 사유: 출발할 때 휴대폰 배터리가 꺼졌습니다.</span></div></td>
+            </tr>
+            <tr tabindex="0">
+              <td class="col-check"><input type="checkbox" class="check" aria-label="12/19 07:50 싼타페 · 23라 4455 선택" /></td>
+              <td><span class="badge badge-warning">확인 필요</span></td>
+              <td><span class="badge badge-neutral">미확인</span></td>
+              <td class="tnum">12/19 07:50</td>
+              <td>싼타페 · 23라 4455</td>
+              <td>윤재호 <span class="cell-sub">설계팀</span></td>
+              <td>본사 → 화성 협력사</td>
+              <td class="num">61,204 → 61,262km</td>
+              <td class="num">58km</td>
+              <td class="cell-reason"><div class="reason-cell"><span title="인식이 불확실한 값입니다. 사진과 비교해 주세요." class="reason-text t-warning">인식이 불확실한 값입니다. 사진과 비교해 주세요.</span></div></td>
+            </tr>
+            <tr tabindex="0">
+              <td class="col-check"><input type="checkbox" class="check" aria-label="12/18 16:00 아반떼 · 157다 2468 선택" /></td>
+              <td><span class="badge badge-warning">확인 필요</span></td>
+              <td><span class="badge badge-neutral">미확인</span></td>
+              <td class="tnum">12/18 16:00</td>
+              <td><span class="cell-vehicle">아반떼 · 157다 2468<span class="badge badge-neutral">개인</span></span></td>
+              <td>정하은 <span class="cell-sub">영업1팀</span></td>
+              <td>본사 → 수원 고객사</td>
+              <td class="num">41,068 → 41,131km</td>
+              <td class="num">63km</td>
+              <td class="cell-reason"><div class="reason-cell"><span title="사진 촬영 시각을 확인하지 못했습니다." class="reason-text t-warning">사진 촬영 시각을 확인하지 못했습니다.</span></div></td>
+            </tr>
+            <tr tabindex="0">
+              <td class="col-check"><input type="checkbox" class="check" aria-label="12/18 11:00 레이 · 45바 6789 선택" /></td>
+              <td><span class="badge badge-warning">확인 필요</span></td>
+              <td><span class="badge badge-neutral">미확인</span></td>
+              <td class="tnum">12/18 11:00</td>
+              <td>레이 · 45바 6789</td>
+              <td>서지민 <span class="cell-sub">경영지원팀</span></td>
+              <td>본사 → 시청</td>
+              <td class="num">9,846 → 9,872km</td>
+              <td class="num">26km</td>
+              <td class="cell-reason"><div class="reason-cell"><span title="인식값 9,812km와 입력값 9,872km가 다릅니다." class="reason-text t-warning">인식값 9,812km와 입력값 9,872km가 다릅니다.</span></div></td>
+            </tr>
+            <tr tabindex="0">
+              <td class="col-check"><input type="checkbox" class="check" aria-label="12/18 07:30 쏘나타 · 90마 2345 선택" /></td>
+              <td><span class="badge badge-warning">확인 필요</span></td>
+              <td><span class="badge badge-neutral">미확인</span></td>
+              <td class="tnum">12/18 07:30</td>
+              <td>쏘나타 · 90마 2345</td>
+              <td>강민서 <span class="cell-sub">영업2팀</span></td>
+              <td>본사 → 부산 고객사</td>
+              <td class="num">23,118 → 23,530km</td>
+              <td class="num">412km</td>
+              <td class="cell-reason"><div class="reason-cell"><span title="주행거리 412km는 한 번 운행으로는 깁니다." class="reason-text t-warning">주행거리 412km는 한 번 운행으로는 깁니다.</span></div></td>
+            </tr>
+            <tr tabindex="0">
+              <td class="col-check"><input type="checkbox" class="check" aria-label="12/18 15:20 그랜저 · 78라 1234 선택" /></td>
+              <td><span class="badge badge-success">정상</span></td>
+              <td><span class="badge badge-neutral">미확인</span></td>
+              <td class="tnum">12/18 15:20</td>
+              <td>그랜저 · 78라 1234</td>
+              <td>오세훈 <span class="cell-sub">기술지원팀</span></td>
+              <td>본사 → 평택 고객사</td>
+              <td class="num">45,792 → 45,880km</td>
+              <td class="num">88km</td>
+              <td class="cell-reason"><span class="cell-sub">—</span></td>
+            </tr>
+            <tr tabindex="0">
+              <td class="col-check"><input type="checkbox" class="check" aria-label="12/18 13:30 카니발 · 12가 3456 선택" /></td>
+              <td><span class="badge badge-success">정상</span></td>
+              <td><span class="badge badge-neutral">미확인</span></td>
+              <td class="tnum">12/18 13:30</td>
+              <td>카니발 · 12가 3456</td>
+              <td>김하늘 <span class="cell-sub">영업1팀</span></td>
+              <td>본사 → 평택 고객사</td>
+              <td class="num">32,210 → 32,335km</td>
+              <td class="num">125km</td>
+              <td class="cell-reason"><span class="cell-sub">—</span></td>
+            </tr>
+            <tr tabindex="0">
+              <td class="col-check"><input type="checkbox" class="check" aria-label="12/17 16:10 아반떼 · 56다 7890 선택" /></td>
+              <td><span class="badge badge-success">정상</span></td>
+              <td><span class="badge badge-neutral">미확인</span></td>
+              <td class="tnum">12/17 16:10</td>
+              <td>아반떼 · 56다 7890</td>
+              <td>정민준 <span class="cell-sub">설계팀</span></td>
+              <td>화성 협력사 → 본사</td>
+              <td class="num">18,151 → 18,204km</td>
+              <td class="num">53km</td>
+              <td class="cell-reason"><span class="cell-sub">—</span></td>
+            </tr>
+            <tr tabindex="0">
+              <td class="col-check"><input type="checkbox" class="check" aria-label="12/17 13:00 쏘나타 · 90마 2345 선택" /></td>
+              <td><span class="badge badge-success">정상</span></td>
+              <td><span class="badge badge-neutral">미확인</span></td>
+              <td class="tnum">12/17 13:00</td>
+              <td>쏘나타 · 90마 2345</td>
+              <td>강민서 <span class="cell-sub">영업2팀</span></td>
+              <td>본사 → 판교 고객사</td>
+              <td class="num">23,061 → 23,118km</td>
+              <td class="num">57km</td>
+              <td class="cell-reason"><span class="cell-sub">—</span></td>
+            </tr>
+            <tr tabindex="0">
+              <td class="col-check"><input type="checkbox" class="check" aria-label="12/17 10:00 그랜저 · 78라 1234 선택" /></td>
+              <td><span class="badge badge-success">정상</span></td>
+              <td><span class="badge badge-neutral">미확인</span></td>
+              <td class="tnum">12/17 10:00</td>
+              <td>그랜저 · 78라 1234</td>
+              <td>한유진 <span class="cell-sub">영업1팀</span></td>
+              <td>본사 → 판교 고객사</td>
+              <td class="num">45,735 → 45,792km</td>
+              <td class="num">57km</td>
+              <td class="cell-reason"><span class="cell-sub">—</span></td>
+            </tr>
+            <tr tabindex="0">
+              <td class="col-check"><input type="checkbox" class="check" aria-label="12/17 09:00 K5 · 34나 5678 선택" /></td>
+              <td><span class="badge badge-success">정상</span></td>
+              <td><span class="badge badge-neutral">미확인</span></td>
+              <td class="tnum">12/17 09:00</td>
+              <td>K5 · 34나 5678</td>
+              <td>오세훈 <span class="cell-sub">기술지원팀</span></td>
+              <td>본사 → 수원 고객사</td>
+              <td class="num">51,640 → 51,728km</td>
+              <td class="num">88km</td>
+              <td class="cell-reason"><span class="cell-sub">—</span></td>
+            </tr>
+            <tr tabindex="0">
+              <td class="col-check"><input type="checkbox" class="check" aria-label="12/17 08:40 싼타페 · 23라 4455 선택" /></td>
+              <td><span class="badge badge-success">정상</span></td>
+              <td><span class="badge badge-neutral">미확인</span></td>
+              <td class="tnum">12/17 08:40</td>
+              <td>싼타페 · 23라 4455</td>
+              <td>윤재호 <span class="cell-sub">설계팀</span></td>
+              <td>본사 → 화성 협력사</td>
+              <td class="num">61,146 → 61,204km</td>
+              <td class="num">58km</td>
+              <td class="cell-reason"><span class="cell-sub">—</span></td>
+            </tr>
+            <tr tabindex="0">
+              <td class="col-check"><input type="checkbox" class="check" aria-label="12/17 08:20 아반떼 · 56다 7890 선택" /></td>
+              <td><span class="badge badge-success">정상</span></td>
+              <td><span class="badge badge-neutral">미확인</span></td>
+              <td class="tnum">12/17 08:20</td>
+              <td>아반떼 · 56다 7890</td>
+              <td>정민준 <span class="cell-sub">설계팀</span></td>
+              <td>본사 → 화성 협력사</td>
+              <td class="num">18,098 → 18,151km</td>
+              <td class="num">53km</td>
+              <td class="cell-reason"><span class="cell-sub">—</span></td>
+            </tr>
+            <tr tabindex="0">
+              <td class="col-check"><input type="checkbox" class="check" aria-label="12/16 15:00 레이 · 45바 6789 선택" /></td>
+              <td><span class="badge badge-success">정상</span></td>
+              <td><span class="badge badge-info">확인 완료</span></td>
+              <td class="tnum">12/16 15:00</td>
+              <td>레이 · 45바 6789</td>
+              <td>서지민 <span class="cell-sub">경영지원팀</span></td>
+              <td>본사 → 시청</td>
+              <td class="num">9,820 → 9,846km</td>
+              <td class="num">26km</td>
+              <td class="cell-reason"><span class="cell-sub">—</span></td>
+            </tr>
+            <tr tabindex="0">
+              <td class="col-check"><input type="checkbox" class="check" aria-label="12/16 14:00 아반떼 · 157다 2468 선택" /></td>
+              <td><span class="badge badge-success">정상</span></td>
+              <td><span class="badge badge-info">확인 완료</span></td>
+              <td class="tnum">12/16 14:00</td>
+              <td><span class="cell-vehicle">아반떼 · 157다 2468<span class="badge badge-neutral">개인</span></span></td>
+              <td>정하은 <span class="cell-sub">영업1팀</span></td>
+              <td>본사 → 수원 고객사</td>
+              <td class="num">41,020 → 41,068km</td>
+              <td class="num">48km</td>
+              <td class="cell-reason"><span class="cell-sub">—</span></td>
+            </tr>
+            <tr tabindex="0">
+              <td class="col-check"><input type="checkbox" class="check" aria-label="12/16 13:20 K5 · 34나 5678 선택" /></td>
+              <td><span class="badge badge-success">정상</span></td>
+              <td><span class="badge badge-info">확인 완료</span></td>
+              <td class="tnum">12/16 13:20</td>
+              <td>K5 · 34나 5678</td>
+              <td>박지우 <span class="cell-sub">기술지원팀</span></td>
+              <td>본사 → 평택 고객사</td>
+              <td class="num">51,522 → 51,640km</td>
+              <td class="num">118km</td>
+              <td class="cell-reason"><span class="cell-sub">—</span></td>
+            </tr>
+            <tr tabindex="0">
+              <td class="col-check"><input type="checkbox" class="check" aria-label="12/16 10:00 카니발 · 12가 3456 선택" /></td>
+              <td><span class="badge badge-success">정상</span></td>
+              <td><span class="badge badge-info">확인 완료</span></td>
+              <td class="tnum">12/16 10:00</td>
+              <td>카니발 · 12가 3456</td>
+              <td>이도윤 <span class="cell-sub">영업2팀</span></td>
+              <td>본사 → 수원 고객사</td>
+              <td class="num">32,152 → 32,210km</td>
+              <td class="num">58km</td>
+              <td class="cell-reason"><span class="cell-sub">—</span></td>
+            </tr>
+            <tr tabindex="0">
+              <td class="col-check"><input type="checkbox" class="check" aria-label="12/16 09:30 쏘나타 · 90마 2345 선택" /></td>
+              <td><span class="badge badge-success">정상</span></td>
+              <td><span class="badge badge-info">확인 완료</span></td>
+              <td class="tnum">12/16 09:30</td>
+              <td>쏘나타 · 90마 2345</td>
+              <td>강민서 <span class="cell-sub">영업2팀</span></td>
+              <td>본사 → 수원 고객사</td>
+              <td class="num">23,003 → 23,061km</td>
+              <td class="num">58km</td>
+              <td class="cell-reason"><span class="cell-sub">—</span></td>
+            </tr>
+            <tr tabindex="0">
+              <td class="col-check"><input type="checkbox" class="check" aria-label="12/15 16:00 싼타페 · 23라 4455 선택" /></td>
+              <td><span class="badge badge-success">정상</span></td>
+              <td><span class="badge badge-info">확인 완료</span></td>
+              <td class="tnum">12/15 16:00</td>
+              <td>싼타페 · 23라 4455</td>
+              <td>윤재호 <span class="cell-sub">설계팀</span></td>
+              <td>화성 협력사 → 본사</td>
+              <td class="num">61,088 → 61,146km</td>
+              <td class="num">58km</td>
+              <td class="cell-reason"><span class="cell-sub">—</span></td>
+            </tr>
+            <tr tabindex="0">
+              <td class="col-check"><input type="checkbox" class="check" aria-label="12/15 14:00 카니발 · 12가 3456 선택" /></td>
+              <td><span class="badge badge-success">정상</span></td>
+              <td><span class="badge badge-info">확인 완료</span></td>
+              <td class="tnum">12/15 14:00</td>
+              <td>카니발 · 12가 3456</td>
+              <td>김하늘 <span class="cell-sub">영업1팀</span></td>
+              <td>본사 → 평택 고객사</td>
+              <td class="num">32,027 → 32,152km</td>
+              <td class="num">125km</td>
+              <td class="cell-reason"><span class="cell-sub">—</span></td>
+            </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+  </body>
+</html>

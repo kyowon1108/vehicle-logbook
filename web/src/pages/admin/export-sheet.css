@@ -1,0 +1,130 @@
+/* 엑셀 받기(목업 a4·a4b, mockups/work-site/build.py EXPORT_CSS) */
+.xp {
+  display: flex;
+  flex-direction: column;
+  height: calc(100dvh - 56px);
+}
+.xp .ws-bar > * {
+  flex-shrink: 0;
+}
+.xp .ws-select > select {
+  flex: none;
+  min-width: 190px;
+}
+.xp-label {
+  font: 500 13px/18px var(--font);
+  color: var(--text-muted);
+}
+.xp-gap {
+  margin-left: 8px;
+}
+.xp-pick {
+  position: relative;
+}
+.xp-pick-btn {
+  justify-content: space-between;
+  min-width: 230px;
+  font-weight: 600;
+  color: var(--text-title);
+  cursor: pointer;
+}
+.xp-pick-btn > svg {
+  color: var(--text-muted);
+}
+.xp-pick-btn:disabled {
+  cursor: default;
+}
+.xp-dd {
+  position: absolute;
+  z-index: 20;
+  top: 42px;
+  left: 0;
+  width: 360px;
+  max-height: 60vh;
+  overflow: auto;
+  border: 1px solid var(--blue-300);
+  border-radius: var(--radius-control);
+  background: var(--white);
+  box-shadow: var(--modal-shadow);
+}
+.xp-dd .gt-wrap {
+  border: 0;
+  border-radius: 0;
+}
+.xp-pager > span {
+  min-width: 56px;
+  font-weight: 500;
+}
+.xp-pager > button:disabled {
+  opacity: 0.35;
+  cursor: default;
+}
+.xp-fail {
+  margin-top: 16px;
+  font: 400 14px/20px var(--font);
+  color: var(--danger-fg);
+}
+.xp-fail button {
+  border: 0;
+  background: none;
+  font: 600 14px/20px var(--font);
+  color: var(--brand);
+  cursor: pointer;
+}
+
+/* 시트: 엑셀에서 연 모양. 표 안 서식(글꼴·색·테두리)은 파일 값이 칸마다 붙는다 */
+.xs {
+  flex: 1;
+  margin-top: 16px;
+  min-height: 240px;
+  overflow: auto;
+  border: 1px solid var(--blue-200);
+  border-radius: var(--radius-control);
+  background: var(--white);
+}
+.xl {
+  table-layout: fixed;
+  border-collapse: separate;
+  border-spacing: 0;
+  font: 400 14.67px/1.2 var(--font);
+  color: #000000;
+}
+.xl td {
+  padding: 0 3px;
+  overflow: hidden;
+  border-right: 1px solid var(--blue-100);
+  border-bottom: 1px solid var(--blue-100);
+  background: var(--white);
+}
+.xl-spill {
+  position: relative;
+  z-index: 1;
+}
+.xl-colh,
+.xl-rowh,
+.xl-corner {
+  padding: 0;
+  background: var(--page-bg);
+  font: 500 11px/1 var(--font);
+  color: var(--text-muted);
+  text-align: center;
+  border-right: 1px solid var(--blue-200);
+  border-bottom: 1px solid var(--blue-200);
+}
+.xl-colh {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+}
+.xl-rowh {
+  position: sticky;
+  left: 0;
+  z-index: 1;
+  font-variant-numeric: tabular-nums;
+}
+.xl-corner {
+  position: sticky;
+  top: 0;
+  left: 0;
+  z-index: 3;
+}

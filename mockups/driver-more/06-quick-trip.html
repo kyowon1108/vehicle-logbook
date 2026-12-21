@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>다녀온 기록</title>
+    <link rel="stylesheet" href="../../web/node_modules/pretendard/dist/web/variable/pretendardvariable-dynamic-subset.css" />
+    <link rel="stylesheet" href="../../web/src/styles/tokens.css" />
+    <link rel="stylesheet" href="../../web/src/styles/base.css" />
+    <link rel="stylesheet" href="../../web/src/styles/components.css" />
+    <link rel="stylesheet" href="../_kit/mock.css" />
+    <link rel="stylesheet" href="screen.css" />
+  </head>
+  <body>
+    <div class="topbar v2-topbar">
+      <span class="brand">법인차량 운행일지</span>
+      <nav class="nav" aria-label="주 메뉴"><a href="#" class="active" aria-current="page">홈</a><a href="#">예약</a><a href="#">내 기록</a></nav>
+      <span class="topbar-user">김하늘 · 영업1팀</span>
+    </div>
+    <main class="mobile v2">
+      <header class="appbar">
+        <button type="button" class="appbar-back" aria-label="뒤로"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M15 5l-7 7 7 7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" /></svg></button>
+        <h1>다녀온 기록</h1>
+      </header>
+      <div class="cols">
+        <div class="stack">
+        <div class="vehicle-block">
+          <img class="car-thumb" src="../../web/public/cars/ray.jpg" alt="" />
+          <div class="vehicle-id"><span class="vehicle-model">레이</span><span class="vehicle-plate">67바 3021</span></div><button type="button" class="btn btn-tertiary btn-sm">바꾸기</button>
+        </div>
+        <section class="panel stack-md" aria-label="도착 계기판">
+          <button type="button" class="photo photo-shot" aria-label="도착 계기판 사진 크게 보기">
+            <span class="photo-ph">계기판 사진</span>
+            <span class="photo-expand"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M14 4h6v6M10 20H4v-6M20 4l-7 7M4 20l7-7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" /></svg></span>
+          </button>
+          <div class="field">
+            <label for="odo">도착 누적 주행거리</label>
+            <div class="input-unit input-unit-lg"><input id="odo" class="input input-reading" value="22,622" inputmode="numeric" aria-describedby="odo-line" /><span>km</span></div>
+            <div class="hint-row"><p class="field-hint" id="odo-line">출발 22,604km · 이번 +18km</p><button type="button" class="btn-link">출발값 고치기</button></div>
+          </div>
+        </section>
+        </div>
+        <div class="stack">
+        <section class="panel stack-md" aria-label="다녀온 곳과 시각">
+          <div class="field">
+            <label for="dest">목적지</label>
+            <div class="chips" role="group" aria-label="자주 가는 곳"><button type="button" class="chip" aria-pressed="true">판교 고객사</button><button type="button" class="chip" aria-pressed="false">평택 고객사</button><button type="button" class="chip" aria-pressed="false">수원 협력사</button></div>
+            <input id="dest" class="input" value="판교 고객사" />
+          </div>
+          <div class="field">
+            <span class="field-label" id="when-label">출발 시각</span>
+            <div class="tabs tabs-block" role="radiogroup" aria-labelledby="when-label" aria-describedby="when-line"><button type="button" role="radio" aria-checked="false">30분 전</button><button type="button" role="radio" aria-checked="true">1시간 전</button><button type="button" role="radio" aria-checked="false">직접 입력</button></div>
+            <p class="field-hint" id="when-line">출발 10:20 · 도착 11:20</p>
+          </div>
+        </section>
+        </div>
+      </div>
+      <div class="action-bar"><div class="action-bar-inner">
+        <button type="button" class="btn btn-primary btn-block">기록 저장</button>
+        <button type="button" class="btn btn-tertiary btn-block">다시 찍기</button>
+      </div></div>
+    </main>
+  </body>
+</html>

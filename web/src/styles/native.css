@@ -1,0 +1,366 @@
+/* 휴대폰·PC 앱처럼 보이게(ui-conventions 10.2). 색·글자 단계·모서리는 design-guide 값 그대로, 동작과 배치만 앱 관례.
+   다른 스타일 뒤에 불러와 덮어쓴다(main.tsx 맨 끝). */
+
+/* ── 눌림: 배경색 변화(모든 폭) ── */
+.btn-primary:not(:disabled):active {
+  background: var(--brand-hover);
+}
+.btn-secondary:not(:disabled):active {
+  background: var(--blue-200);
+}
+.btn-danger:not(:disabled):active {
+  background: var(--danger-hover);
+}
+.choice:not(:disabled):active {
+  background: var(--table-selected);
+}
+/* 터치 기기는 hover가 눌린 뒤에도 남으므로 hover 색을 쓰지 않는다 */
+@media (hover: none) {
+  .btn-primary:not(:disabled):hover {
+    background: var(--brand);
+  }
+  .btn-secondary:not(:disabled):hover {
+    background: var(--blue-100);
+  }
+  .choice:hover {
+    background: var(--input-bg);
+  }
+  .choice[aria-pressed='true']:hover {
+    background: var(--table-selected);
+  }
+}
+
+/* ── 사진 고르기 버튼 묶음(PhotoPicker) ── */
+.photo-pick-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.photo-pick-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+/* ── 목록 행: 고른 표시 ── */
+.lrow-check {
+  font: 600 16px/24px var(--font);
+  color: var(--brand);
+}
+
+/* ── 사용자 고르기: 최근 사용 + 고른 사용자 줄 ── */
+.emp-picker {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+.emp-recent {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.emp-recent-label {
+  font: 500 14px/20px var(--font);
+  color: var(--text-muted);
+}
+.emp-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.emp-chip {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 6px;
+  min-height: 44px;
+  padding: 10px 14px;
+  border: 1px solid var(--input-border);
+  border-radius: var(--radius-control);
+  background: var(--input-bg);
+  cursor: pointer;
+  transition: background var(--ease);
+}
+.emp-chip:active {
+  background: var(--table-selected);
+}
+@media (hover: hover) {
+  .emp-chip:hover {
+    background: var(--table-hover);
+  }
+}
+.emp-chip-name {
+  font: 600 16px/24px var(--font);
+  color: var(--text-title);
+}
+.emp-chip-dept {
+  font: 400 14px/20px var(--font);
+  color: var(--text-muted);
+}
+.sel-who {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 8px 8px 8px 16px;
+  border: 1px solid var(--input-border);
+  border-radius: var(--radius-control);
+  background: var(--input-bg);
+}
+.sel-who-text {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.sel-who-name {
+  font: 600 16px/24px var(--font);
+  color: var(--text-title);
+}
+.sel-who-dept {
+  font: 400 14px/20px var(--font);
+  color: var(--text-muted);
+}
+.sel-search-open {
+  text-align: left;
+  color: var(--text-muted);
+  cursor: pointer;
+}
+
+/* ── 아래 시트(Sheet) ── */
+.sheet-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 40;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  background: var(--modal-backdrop);
+}
+.sheet {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  max-width: 640px;
+  max-height: 92dvh;
+  padding: 8px 20px calc(20px + env(safe-area-inset-bottom));
+  border-radius: var(--radius-card) var(--radius-card) 0 0;
+  background: var(--modal-bg);
+  box-shadow: var(--modal-shadow);
+  outline: none;
+  animation: sheet-up 0.2s ease;
+}
+.sheet-full {
+  height: 92dvh;
+}
+.sheet-handle,
+.modal-handle {
+  flex: none;
+  width: 36px;
+  height: 4px;
+  margin: 4px auto 12px;
+  border-radius: var(--radius-pill);
+  background: var(--blue-200);
+}
+.sheet-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+/* 시트 안 스크롤은 결과 칸 하나(뒤 화면은 멈춤) */
+.sheet-body {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+@keyframes sheet-up {
+  from {
+    transform: translateY(24px);
+    opacity: 0;
+  }
+  to {
+    transform: none;
+    opacity: 1;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .sheet,
+  .modal {
+    animation: none !important;
+  }
+}
+
+/* ── 휴대폰(640px 미만) ── */
+@media (max-width: 639px) {
+  /* 입력칸 16px · 48px(아이폰이 확대하지 않게) */
+  :root,
+  .mobile {
+    --input-height: 48px;
+  }
+  .input {
+    font-size: 16px;
+  }
+  /* 큰 숫자 칸(누적 주행거리)은 휴대폰에서도 큰 글씨 그대로. 위 규칙이 덮지 않게 */
+  .input.input-reading {
+    font-size: 30px;
+  }
+  /* 상단 바 56px: 뒤로 + 제목 18/26 600 */
+  .appbar {
+    min-height: 56px;
+  }
+  .appbar h1 {
+    font: 600 18px/26px var(--font);
+  }
+  .appbar-back {
+    width: 44px;
+    height: 44px;
+  }
+
+  /* 아래 탭이 있는 화면: 고정 버튼은 탭 바로 위에 */
+  .mobile.has-tabs {
+    padding-bottom: calc(96px + env(safe-area-inset-bottom));
+  }
+  .mobile.has-tabs .action-bar {
+    bottom: calc(61px + env(safe-area-inset-bottom));
+    padding-bottom: 12px;
+  }
+  .mobile.has-tabs:has(.action-bar) {
+    padding-bottom: calc(176px + env(safe-area-inset-bottom));
+  }
+
+  /* 관리자 확인 창·입력 창 → 아래 시트(손잡이 막대, 버튼 두 개 가로 반반) */
+  .backdrop {
+    align-items: flex-end;
+    padding: 0;
+  }
+  .modal,
+  .modal-wide,
+  .modal-photo {
+    max-width: none;
+    max-height: 92dvh;
+    padding: 8px 20px calc(20px + env(safe-area-inset-bottom));
+    border-radius: var(--radius-card) var(--radius-card) 0 0;
+    animation: sheet-up 0.2s ease;
+  }
+  .modal::before {
+    content: '';
+    display: block;
+    width: 36px;
+    height: 4px;
+    margin: 4px auto 16px;
+    border-radius: var(--radius-pill);
+    background: var(--blue-200);
+  }
+  .modal-actions {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+  }
+  .modal-actions > .btn {
+    width: 100%;
+    min-height: 52px;
+  }
+  .modal-actions > :only-child {
+    grid-column: 1 / -1;
+  }
+  .modal-foot {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .modal-foot .modal-actions {
+    width: 100%;
+  }
+}
+
+/* ── 데스크톱(1024px 이상): 입력 14px · 40px, 가운데 창 ── */
+@media (min-width: 1024px) {
+  .input {
+    font-size: 14px;
+  }
+  .sheet-backdrop {
+    align-items: center;
+    padding: 24px;
+  }
+  .sheet {
+    max-width: 560px;
+    border-radius: var(--radius-control);
+    padding: 24px 32px 32px;
+  }
+  .sheet-handle {
+    display: none;
+  }
+}
+
+/* 차량 구분(승용·SUV·승합·화물)은 글자가 짧아 좁은 창에서도 한 줄 */
+@container (max-width: 360px) {
+  .tabs-block[aria-labelledby='v-kind'] {
+    flex-direction: row;
+  }
+  .tabs-block[aria-labelledby='v-kind'] button {
+    flex: 1 1 0;
+    padding: 0 4px;
+  }
+}
+
+/* ── 마스코트(9.2): 모바일 72~96, 데스크톱 96~120 ── */
+.mascot {
+  display: flex;
+  justify-content: center;
+  flex: none;
+  height: var(--mascot-h);
+}
+.mascot img {
+  display: block;
+  height: var(--mascot-h);
+  width: var(--mascot-h);
+  max-width: 100%;
+  object-fit: contain;
+}
+.mascot-hero {
+  --mascot-h: clamp(96px, 16dvh, 140px);
+}
+.mascot-md {
+  --mascot-h: 88px;
+}
+.mascot-sm {
+  --mascot-h: 72px;
+}
+@media (min-width: 1024px) {
+  .mascot-hero {
+    --mascot-h: 160px;
+  }
+  .mascot-md {
+    --mascot-h: 112px;
+  }
+  .mascot-sm {
+    --mascot-h: 96px;
+  }
+}
+/* 사진 고르기 전 안내 틀 안: 마스코트 + 한 줄 */
+.photo-guide .mascot {
+  margin-bottom: 8px;
+}
+/* AI 읽는 중 · 다시 찍기 안내: 마스코트 + 글자 한 줄 */
+.drv-mascot-line {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font: 400 14px/20px var(--font);
+  color: var(--text-body);
+}
+.empty .mascot {
+  margin-bottom: 8px;
+}
+
+/* ── 달력(Calendar / DateSheet / DateInput): 오늘 칸·가장자리 테두리가 시트나 좁은 패널에서 잘리지 않게 음수 여백·고정 최소 폭 해제(D4) ── */
+.cal > .cal-head {
+  margin: 0 0 4px;
+}
+.cal > .cal-week,
+.cal > .cal-grid {
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  margin: 0;
+  padding: 2px;
+}

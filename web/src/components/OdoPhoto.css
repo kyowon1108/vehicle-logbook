@@ -1,0 +1,27 @@
+/* 계기판 사진(사진 위 덧그림 금지, 17-final-scope §2.3). 부모 크기 안에 사진 비율 그대로 맞춘다(컨테이너 단위). */
+.odo-photo {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  container-type: size;
+}
+.odo-photo-frame {
+  position: relative;
+  flex: none;
+  aspect-ratio: var(--odo-ar, 4 / 3);
+  width: min(100cqw, calc(100cqh * var(--odo-ar, 4 / 3)));
+  transition: transform 0.2s ease;
+}
+/* 90°·270°로 돌리면 가로·세로가 바뀌므로 반대 변에 맞춘다 */
+.odo-photo-frame.is-turned {
+  width: min(100cqh, calc(100cqw * var(--odo-ar, 4 / 3)));
+}
+.odo-photo-frame > img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: fill;
+  transition: none;
+}

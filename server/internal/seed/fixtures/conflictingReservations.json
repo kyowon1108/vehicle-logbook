@@ -1,0 +1,15 @@
+[
+  {
+    "id": "X05",
+    "vehicleId": "V01",
+    "employeeId": "E02",
+    "employeeName": "김지호",
+    "startAt": "2026-12-19T14:30:00+09:00",
+    "endAt": "2026-12-19T15:30:00+09:00",
+    "destination": "평택 사업장",
+    "status": "active",
+    "tripId": null,
+    "cancelReason": null,
+    "updatedAt": "2026-12-16T10:00:00+09:00"
+  }
+]

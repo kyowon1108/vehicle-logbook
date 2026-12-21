@@ -1,0 +1,134 @@
+/* 차량 고르기(VehiclePicker): 닫힌 버튼과 펼친 목록 모두 차종 | 차량번호 두 칸 */
+.vp {
+  position: relative;
+  display: inline-flex;
+  flex: none;
+  /* 지정한 폭보다 차종·번호가 길면 버튼이 늘어난다. 말줄임이나 아이콘과 겹침이 없게. */
+  min-width: max-content;
+}
+.vp-btn {
+  width: 100%;
+  min-width: max-content;
+  gap: 8px;
+  justify-content: space-between;
+  text-align: left;
+  cursor: pointer;
+}
+.vp-btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+.vp-btn > svg {
+  flex: none;
+  color: var(--text-muted);
+}
+.vp-btn:focus-visible {
+  outline: none;
+  box-shadow: var(--focus-ring);
+}
+.vp-row {
+  display: grid;
+  grid-template-columns: 88px minmax(max-content, 1fr);
+  gap: 8px;
+  flex: 1 0 auto;
+}
+.vp-m {
+  white-space: nowrap;
+  font-weight: 600;
+  color: var(--text-title);
+}
+.vp-p {
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+  color: var(--text-body);
+}
+.vp-all {
+  flex: 1;
+  color: var(--text-body);
+}
+.vp-pop {
+  position: fixed;
+  z-index: 60;
+  display: flex;
+  flex-direction: column;
+  padding: 6px;
+  border: 1px solid var(--blue-200);
+  border-radius: var(--radius-control);
+  background: var(--modal-bg);
+  box-shadow: var(--modal-shadow);
+}
+/* 창 안의 `.wsd-form label { display: grid }` 같은 규칙보다 앞서도록 선택자를 높인다. */
+.vp-pop label.vp-search {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  height: 34px;
+  padding: 0 10px;
+  border: 1px solid var(--input-border);
+  border-radius: 8px;
+  background: var(--white);
+  color: var(--text-muted);
+}
+.vp-pop label.vp-search:focus-within {
+  border-color: var(--accent);
+  box-shadow: var(--focus-ring);
+}
+.vp-pop label.vp-search input,
+.vp-pop label.vp-search input:focus,
+.vp-pop label.vp-search input:focus-visible {
+  flex: 1;
+  min-width: 0;
+  height: 30px;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  outline: none;
+  box-shadow: none;
+  appearance: none;
+  background: none;
+  font: 400 14px/20px var(--font);
+  color: var(--text-body);
+}
+.vp-list {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  margin: 6px 0 0;
+  padding: 0;
+  list-style: none;
+}
+.vp-opt {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: 36px;
+  padding: 0 10px;
+  border-radius: 8px;
+  font: 400 14px/20px var(--font);
+  color: var(--text-body);
+  cursor: pointer;
+}
+.vp-opt.is-active {
+  background: var(--blue-100);
+}
+.vp-opt.is-sel {
+  background: var(--table-selected);
+}
+.vp-opt.is-sel.is-active {
+  background: var(--blue-200);
+}
+.vp-check {
+  flex: none;
+  color: var(--brand);
+}
+.vp-none {
+  padding: 10px;
+  font: 400 14px/20px var(--font);
+  color: var(--text-muted);
+}
+.vp-ph {
+  color: var(--text-muted);
+}
+.vp-btn.is-invalid {
+  border-color: var(--danger-fg);
+}

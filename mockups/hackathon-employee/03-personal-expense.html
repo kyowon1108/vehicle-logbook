@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>개인차량 정산</title>
+    <link rel="stylesheet" href="../../web/node_modules/pretendard/dist/web/variable/pretendardvariable-dynamic-subset.css" />
+    <link rel="stylesheet" href="../../web/src/styles/tokens.css" />
+    <link rel="stylesheet" href="../../web/src/styles/base.css" />
+    <link rel="stylesheet" href="../../web/src/styles/components.css" />
+    <link rel="stylesheet" href="../_kit/mock.css" />
+    <link rel="stylesheet" href="screen.css" />
+  </head>
+  <body>
+    <div class="topbar">
+      <span class="brand">법인차량 운행일지</span>
+      <nav class="nav" aria-label="주 메뉴"><a href="01-my-trips.html">운행 기록</a><a href="03-personal-expense.html" class="active" aria-current="page">개인차량 정산</a><a href="04-reservations.html">예약</a></nav>
+      <span class="topbar-user">김하늘 · 영업1팀</span>
+    </div>
+    <main class="page">
+      <div class="page-head">
+        <div class="head-title"><h1 class="t-page">개인차량 정산</h1></div>
+        <div class="head-actions"><button type="button" class="btn btn-primary">정산서 엑셀 받기</button></div>
+      </div>
+      <section class="panel stack" aria-label="12월 개인차량 정산">
+        <div class="panel-head">
+          <div class="month-nav">
+            <button type="button" class="icon-btn" aria-label="이전 달"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M15 5l-7 7 7 7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" /></svg></button>
+            <span class="month">2026년 12월</span>
+            <button type="button" class="icon-btn" aria-label="다음 달" disabled><svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M9 5l7 7-7 7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" /></svg></button>
+          </div>
+          <div class="veh-line">
+            <img class="car-thumb" src="../../web/public/cars/avante.jpg" alt="" />
+            <span class="veh-text"><span class="veh-model">아반떼</span><span class="plate">123가 4567</span></span>
+          </div>
+        </div>
+        <dl class="totals">
+          <div><dt>주행거리 · 5건</dt><dd>289<small>km</small></dd></div>
+          <div><dt>유류환산 · 190원/km</dt><dd>54,910<small>원</small></dd></div>
+          <div><dt>통행료</dt><dd>11,300<small>원</small></dd></div>
+          <div class="total-main"><dt>정산 합계</dt><dd>66,210<small>원</small></dd></div>
+        </dl>
+        <div class="table-wrap">
+          <table class="table table-sticky">
+            <thead>
+              <tr><th scope="col">상태</th><th scope="col">일자</th><th scope="col">경로</th><th scope="col">업무 내용 · 문서번호</th><th scope="col" class="num">주행거리</th><th scope="col" class="num">유류환산</th><th scope="col" class="num">통행료</th><th scope="col" class="num">합계</th></tr>
+            </thead>
+            <tbody>
+              <tr tabindex="0">
+                <td><span class="badge badge-warning">확인 필요</span></td>
+                <td class="date">12/17</td>
+                <td>본사 → 화성 협력사 → 본사<span class="cell-sub t-warning">사진 촬영 시각을 확인하지 못했습니다.</span></td>
+                <td><span class="cell-strong">화성 협력사 납품 협의</span><span class="cell-sub">SA-2412-031</span></td>
+                <td class="num">62km</td>
+                <td class="num">11,780원</td>
+                <td class="num">2,400원</td>
+                <td class="num cell-strong">14,180원</td>
+              </tr>
+              <tr tabindex="0">
+                <td><span class="badge badge-success">정상</span></td>
+                <td class="date">12/15</td>
+                <td>본사 → 판교 고객사</td>
+                <td><span class="cell-strong">판교 고객사 정기 미팅</span><span class="cell-sub">SA-2412-024</span></td>
+                <td class="num">21km</td>
+                <td class="num">3,990원</td>
+                <td class="num">—</td>
+                <td class="num cell-strong">3,990원</td>
+              </tr>
+              <tr tabindex="0">
+                <td><span class="badge badge-success">정상</span></td>
+                <td class="date">12/11</td>
+                <td>본사 → 평택 고객사 → 본사</td>
+                <td><span class="cell-strong">평택 현장 점검</span><span class="cell-sub">SA-2412-017</span></td>
+                <td class="num">118km</td>
+                <td class="num">22,420원</td>
+                <td class="num">5,600원</td>
+                <td class="num cell-strong">28,020원</td>
+              </tr>
+              <tr tabindex="0">
+                <td><span class="badge badge-success">정상</span></td>
+                <td class="date">12/08</td>
+                <td>본사 → 인천 물류센터</td>
+                <td><span class="cell-strong">물류센터 입고 확인</span><span class="cell-sub">SA-2412-009</span></td>
+                <td class="num">54km</td>
+                <td class="num">10,260원</td>
+                <td class="num">3,300원</td>
+                <td class="num cell-strong">13,560원</td>
+              </tr>
+              <tr tabindex="0">
+                <td><span class="badge badge-success">정상</span></td>
+                <td class="date">12/03</td>
+                <td>본사 → 수원 협력사</td>
+                <td><span class="cell-strong">협력사 계약 서류 전달</span><span class="cell-sub">SA-2412-002</span></td>
+                <td class="num">34km</td>
+                <td class="num">6,460원</td>
+                <td class="num">—</td>
+                <td class="num cell-strong">6,460원</td>
+              </tr>
+            </tbody>
+            <tfoot>
+              <tr><td colspan="4">합계 5건</td><td class="num">289km</td><td class="num">54,910원</td><td class="num">11,300원</td><td class="num">66,210원</td></tr>
+            </tfoot>
+          </table>
+        </div>
+        <ul class="cards">
+              <li><a class="card-item" href="02-trip-detail.html">
+                <span class="card-top"><span class="badge badge-warning">확인 필요</span>12/17 · SA-2412-031</span>
+                <span class="card-title">화성 협력사 납품 협의</span>
+                <span class="card-route">본사 → 화성 협력사 → 본사</span>
+                <span class="card-num">14,180원<small>62km</small></span>
+                <p class="card-reason t-warning">사진 촬영 시각을 확인하지 못했습니다.</p>
+              </a></li>
+              <li><a class="card-item" href="02-trip-detail.html">
+                <span class="card-top"><span class="badge badge-success">정상</span>12/15 · SA-2412-024</span>
+                <span class="card-title">판교 고객사 정기 미팅</span>
+                <span class="card-route">본사 → 판교 고객사</span>
+                <span class="card-num">3,990원<small>21km</small></span>
+              </a></li>
+              <li><a class="card-item" href="02-trip-detail.html">
+                <span class="card-top"><span class="badge badge-success">정상</span>12/11 · SA-2412-017</span>
+                <span class="card-title">평택 현장 점검</span>
+                <span class="card-route">본사 → 평택 고객사 → 본사</span>
+                <span class="card-num">28,020원<small>118km</small></span>
+              </a></li>
+              <li><a class="card-item" href="02-trip-detail.html">
+                <span class="card-top"><span class="badge badge-success">정상</span>12/08 · SA-2412-009</span>
+                <span class="card-title">물류센터 입고 확인</span>
+                <span class="card-route">본사 → 인천 물류센터</span>
+                <span class="card-num">13,560원<small>54km</small></span>
+              </a></li>
+              <li><a class="card-item" href="02-trip-detail.html">
+                <span class="card-top"><span class="badge badge-success">정상</span>12/03 · SA-2412-002</span>
+                <span class="card-title">협력사 계약 서류 전달</span>
+                <span class="card-route">본사 → 수원 협력사</span>
+                <span class="card-num">6,460원<small>34km</small></span>
+              </a></li>
+        </ul>
+      </section>
+    </main>
+  </body>
+</html>

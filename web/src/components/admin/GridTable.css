@@ -1,0 +1,412 @@
+/* 관리자 표(GridTable): 회사 엑셀 양식처럼 모든 칸에 선, 줄 높이 36px 고정 */
+.gt-wrap {
+  border: 1px solid var(--blue-200);
+  border-radius: var(--radius-control);
+  overflow-x: auto;
+  overflow-y: hidden;
+  background: var(--input-bg);
+}
+.gt-wrap.gt-scroll {
+  overflow-x: auto;
+  /* 가로로 밀다 멈추면 칸 경계에 선다(scroll-padding-left = 고정 칸 폭, GridTable이 넣는다) */
+  scroll-snap-type: x proximity;
+}
+.gt-wrap.gt-scroll .gt tbody tr[data-row] > td:not(.gt-stick) {
+  scroll-snap-align: start;
+}
+.gt {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  font: 400 13.5px/20px var(--font);
+  color: var(--text-body);
+}
+.gt th,
+.gt td {
+  height: 36px;
+  box-sizing: border-box;
+  padding: 0 8px;
+  border-right: 1px solid var(--blue-200);
+  border-bottom: 1px solid var(--blue-200);
+  white-space: nowrap;
+  text-align: left;
+  vertical-align: middle;
+}
+.gt tr > :last-child {
+  border-right: 0;
+}
+.gt tbody tr:last-child > *,
+.gt.no-foot tbody tr:last-child > * {
+  border-bottom: 0;
+}
+.gt tfoot td {
+  border-bottom: 0;
+  border-top: 1px solid var(--blue-200);
+}
+/* 묶은 머리 줄의 rowspan 칸 오른쪽 선 */
+.gt thead tr:nth-child(2) > :last-child {
+  border-right: 1px solid var(--blue-200);
+}
+.gt thead tr:first-child > :last-child,
+.gt thead tr > th.gt-lastcol:last-child {
+  border-right: 0;
+}
+.gt th {
+  background: var(--surface-soft);
+  color: var(--text-title);
+  font: 600 13px/18px var(--font);
+}
+.gt th.gt-grp {
+  text-align: center;
+}
+.gt td {
+  background: transparent;
+}
+.gt .gt-r {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+.gt .gt-c {
+  text-align: center;
+}
+.gt .gt-num {
+  font-variant-numeric: tabular-nums;
+}
+.gt td.gt-act {
+  padding: 0 6px;
+}
+
+/* 머리 칸 정렬 */
+.gt-sort {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  height: 24px;
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+}
+.gt-sort-ic {
+  display: inline-flex;
+  color: var(--text-muted);
+}
+.gt th.is-sorted,
+.gt th.is-sorted .gt-sort-ic {
+  color: var(--brand);
+}
+.gt-sort:focus-visible {
+  outline: none;
+  box-shadow: var(--focus-ring);
+  border-radius: 4px;
+}
+
+/* 체크 */
+.gt .gt-chk {
+  width: 40px;
+  min-width: 40px;
+  max-width: 40px;
+  padding: 0;
+  text-align: center;
+}
+.gt input[type='checkbox'] {
+  width: 16px;
+  height: 16px;
+  margin: 0;
+  accent-color: var(--brand);
+  vertical-align: -3px;
+  cursor: pointer;
+}
+
+/* 줄 상태 */
+.gt tbody tr.is-click {
+  cursor: pointer;
+}
+.gt tbody tr.is-click:hover > td {
+  background: var(--table-hover);
+}
+.gt tbody tr.is-sel > td {
+  background: var(--table-selected);
+}
+.gt tbody tr.is-done > td {
+  color: var(--text-muted);
+}
+.gt tfoot td {
+  background: var(--surface-soft);
+  color: var(--text-title);
+  font-weight: 600;
+}
+.gt tr.gt-empty td {
+  color: var(--text-muted);
+  text-align: center;
+}
+
+/* 끼움 줄(기록 없는 구간 등) */
+.gt td.gt-gap {
+  background: var(--warning-bg);
+  color: var(--warning-fg);
+  font-weight: 500;
+}
+.gt td.gt-gap .gt-btn {
+  margin-left: 8px;
+}
+
+/* 칸 안 버튼은 줄 높이(36px)를 넘지 않게 24px */
+.gt .gt-btn {
+  min-height: 24px;
+  height: 24px;
+  padding: 0 8px;
+  font: 650 12px/16px var(--font);
+  border-radius: 8px;
+}
+.gt .btn-link.gt-btn {
+  height: auto;
+  min-height: 0;
+  padding: 0;
+  background: none;
+  font-size: 13px;
+}
+
+/* 차량 두 칸(vehicleColumns): 차종은 굵게, 번호는 고정폭 숫자 */
+.gt td.gt-model {
+  font-weight: 600;
+  color: var(--text-title);
+}
+.gt td.gt-plate {
+  font-variant-numeric: tabular-nums;
+}
+
+/* 차량 칸(한 칸에 함께 쓸 때): 차종 폭을 맞춰 번호가 한 줄로 선다 */
+.vc {
+  display: inline-flex;
+  align-items: baseline;
+  white-space: nowrap;
+}
+.vc-m {
+  display: inline-block;
+  width: 78px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  font-weight: 600;
+  color: var(--text-title);
+}
+.vc-p {
+  font-weight: 400;
+  color: var(--text-body);
+  font-variant-numeric: tabular-nums;
+}
+
+/* 상태: 색 네모 + 글자 */
+.stm {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-weight: 600;
+  color: var(--text-title);
+  white-space: nowrap;
+}
+.stm > i {
+  width: 12px;
+  height: 12px;
+  border-radius: 2px;
+  flex: none;
+}
+.stm.is-muted {
+  color: var(--text-muted);
+  font-weight: 500;
+}
+.stm-late > i { background: var(--st-late); }
+.stm-nogo > i { background: var(--st-nogo); }
+.stm-run > i { background: var(--st-run); }
+.stm-plan > i { background: var(--st-plan); }
+.stm-ret > i { background: var(--st-ret); }
+.stm-fix > i { background: var(--st-fix); }
+.stm-off > i { background: var(--st-off); }
+
+/* 첫 칸 고정(가로로 밀 때): 배경은 늘 불투명, 고정 칸 오른쪽 끝에 진한 선. left는 GridTable이 실제 폭으로 넣는다 */
+.gt .gt-stick {
+  position: sticky;
+  left: 0;
+  z-index: 1;
+  background: var(--white);
+}
+.gt th.gt-stick,
+.gt tfoot .gt-stick {
+  background: var(--surface-soft);
+}
+.gt .gt-stick-end {
+  border-right-color: var(--blue-300);
+}
+.gt tr.is-sel > .gt-stick {
+  background: linear-gradient(var(--table-selected), var(--table-selected)), var(--white);
+}
+.gt tbody tr.is-click:hover > .gt-stick {
+  background: linear-gradient(var(--table-hover), var(--table-hover)), var(--white);
+}
+.gt tr.gt-child > .gt-stick {
+  background: var(--surface-soft);
+}
+
+/* 빈 줄 채움 */
+.gt tr.gt-pad td {
+  background: transparent;
+}
+
+/* 기간 고르기 */
+.pp {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+.pp-mon,
+.pp-range {
+  flex: none;
+}
+.pp-mon {
+  display: inline-flex;
+  align-items: center;
+  height: 36px;
+  border: 1px solid var(--input-border);
+  border-radius: var(--radius-control);
+  background: var(--input-bg);
+}
+.pp-mon > span {
+  min-width: 96px;
+  padding: 0 4px;
+  text-align: center;
+  font: 600 14px/20px var(--font);
+  color: var(--text-title);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.pp-mon > button {
+  display: inline-flex;
+  width: 32px;
+  height: 34px;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--text-muted);
+  cursor: pointer;
+  border-radius: var(--radius-control);
+}
+.pp-mon > button:hover {
+  color: var(--text-title);
+}
+.pp-mon > button:focus-visible,
+.pp-range input:focus-visible {
+  outline: none;
+  box-shadow: var(--focus-ring);
+}
+.pp-range {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  height: 36px;
+  padding: 0 12px;
+  border: 1px solid var(--input-border);
+  border-radius: var(--radius-control);
+  background: var(--input-bg);
+  font: 400 14px/20px var(--font);
+  color: var(--text-body);
+}
+.pp-range input {
+  flex: none;
+  width: 84px;
+  height: 26px;
+  padding: 0 2px;
+  border: 0;
+  border-radius: 4px;
+  background: transparent;
+  font: inherit;
+  color: inherit;
+  font-variant-numeric: tabular-nums;
+  text-align: center;
+}
+.pp-range input[aria-invalid='true'] {
+  color: var(--danger-fg);
+}
+
+/* 화면 아래 고정 선택 막대 */
+.selbar-space {
+  height: 76px;
+}
+.selbar {
+  position: fixed;
+  z-index: 15;
+  left: calc(var(--admin-side-w, 0px) + 32px);
+  right: 32px;
+  bottom: 20px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 60px;
+  padding: 10px 16px;
+  border: 1px solid var(--blue-300);
+  border-radius: var(--radius-control);
+  background: var(--surface-soft);
+  box-shadow: var(--glass-shadow);
+}
+.selbar > b {
+  flex: 1;
+  font: 600 14px/20px var(--font);
+  color: var(--text-title);
+  font-variant-numeric: tabular-nums;
+}
+@media (max-width: 1023px) {
+  .selbar {
+    left: 16px;
+    right: 16px;
+  }
+}
+
+/* 펼친 하위 줄(엑셀 그룹) */
+.gt tbody tr.gt-child > td {
+  background: var(--surface-soft);
+}
+
+@media (max-width: 639px) {
+  .pp {
+    flex-wrap: wrap;
+    max-width: 100%;
+  }
+}
+
+/* 머리 줄·합계 줄 고정: 표 틀(.gt-wrap)이 세로로 스크롤할 때만 효과가 있다(줄 높이 36px 고정이라 둘째 머리 줄은 36px 아래) */
+.gt-wrap .gt thead th {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+}
+.gt-wrap .gt thead tr + tr th {
+  top: 36px;
+}
+.gt-wrap .gt tfoot td {
+  position: sticky;
+  bottom: 0;
+  z-index: 2;
+}
+.gt-wrap .gt thead th.gt-stick,
+.gt-wrap .gt tfoot td.gt-stick {
+  z-index: 3;
+}
+
+/* 화면 높이에 맞춘 관리자 화면(.admin-fill): 표만 안쪽에서 스크롤하고 위 제목·필터 줄은 그대로 둔다 */
+@media (min-width: 1024px) and (min-height: 720px) {
+  .admin-shell .admin-main.admin-fill > .gt-wrap,
+  .admin-shell .admin-main.admin-fill > .gt-fillbox > .gt-wrap {
+    flex: 0 1 auto;
+    min-height: 0;
+    overflow: auto;
+  }
+  .admin-shell .admin-main.admin-fill > .gt-fillbox {
+    display: flex;
+    flex-direction: column;
+    flex: 0 1 auto;
+    min-height: 0;
+  }
+}

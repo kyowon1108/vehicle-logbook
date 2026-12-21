@@ -1,0 +1,133 @@
+/* 관리자 목업 공통 스타일. 색은 web/src/styles/tokens.css 변수만 쓴다. */
+body { font-size: 15px; line-height: 22px; }
+.ic { flex: none; }
+.num { font-variant-numeric: tabular-nums; }
+.muted { color: var(--text-muted); }
+.danger-t { color: var(--danger-fg); }
+.warn-t { color: var(--warning-fg); }
+
+/* 틀 */
+.shell { display: grid; grid-template-columns: 224px 1fr; min-height: 100vh; }
+.side {
+  display: flex; flex-direction: column; gap: 4px;
+  padding: 20px 12px 16px; border-right: 1px solid var(--blue-200); background: var(--surface-soft);
+  position: sticky; top: 0; height: 100vh;
+}
+.brand { display: flex; align-items: center; gap: 8px; padding: 0 8px 18px; }
+.brand img { width: 28px; height: 28px; }
+.brand b { font: 650 15px/20px var(--font); color: var(--text-title); }
+.brand span { display: block; font: 500 12px/16px var(--font); color: var(--text-muted); }
+.nav a {
+  display: flex; align-items: center; gap: 10px; height: 40px; padding: 0 12px;
+  border-radius: var(--radius-control); color: var(--text-body); font: 500 15px/20px var(--font); text-decoration: none;
+}
+.nav a .cnt { margin-left: auto; min-width: 22px; padding: 0 7px; border-radius: var(--radius-pill); background: var(--warning-bg); color: var(--warning-fg); font: 650 12px/20px var(--font); text-align: center; }
+.nav a.on { background: var(--brand); color: var(--white); }
+.nav a.on .cnt { background: var(--white); color: var(--brand); }
+.side .grow { flex: 1; }
+.side .util a { display: flex; align-items: center; gap: 10px; height: 36px; padding: 0 12px; color: var(--text-body); font: 500 14px/20px var(--font); text-decoration: none; border-radius: var(--radius-control); }
+.side .me { display: flex; align-items: center; justify-content: space-between; margin-top: 8px; padding: 12px 12px 0; border-top: 1px solid var(--blue-200); font: 500 14px/20px var(--font); }
+.side .me small { color: var(--text-muted); font-size: 13px; margin-left: 6px; }
+.side .me a { color: var(--text-muted); font-size: 13px; }
+
+.main { padding: 24px 32px 32px; min-width: 0; }
+.head { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 40px; }
+.head h1 { font: 600 26px/34px var(--font); }
+.head .act { display: flex; align-items: center; gap: 12px; }
+.bar { display: flex; align-items: center; gap: 12px; margin-top: 16px; flex-wrap: wrap; }
+.bar .sp { flex: 1; }
+
+/* 부품 */
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 6px; height: 38px; padding: 0 14px; border: 0; border-radius: var(--radius-control); font: 650 14px/20px var(--font); white-space: nowrap; cursor: pointer; }
+.btn-p { background: var(--brand); color: var(--white); }
+.btn-s { background: var(--blue-100); color: var(--text-title); }
+.btn-sm { height: 30px; padding: 0 10px; font-size: 13px; }
+.btn-link { background: none; padding: 0; height: auto; color: var(--brand); font-weight: 600; }
+.btn[disabled] { opacity: .45; }
+.tabs { display: inline-flex; gap: 2px; padding: 3px; border-radius: var(--radius-control); background: var(--blue-100); }
+.tabs b { display: inline-flex; align-items: center; gap: 6px; height: 32px; padding: 0 14px; border-radius: var(--radius-tab); font: 500 14px/20px var(--font); color: var(--text-title); }
+.tabs b.on { background: var(--brand); color: var(--white); }
+.tabs b i { font-style: normal; font-weight: 650; }
+.field { display: inline-flex; align-items: center; gap: 6px; height: 36px; padding: 0 12px; border: 1px solid var(--input-border); border-radius: var(--radius-control); background: var(--input-bg); font: 400 14px/20px var(--font); color: var(--text-body); white-space: nowrap; }
+.field .ic { width: 16px; height: 16px; color: var(--text-muted); }
+.field.ph { color: var(--text-muted); }
+.period { display: inline-flex; align-items: center; gap: 8px; }
+.period .mon { display: inline-flex; align-items: center; height: 36px; border: 1px solid var(--input-border); border-radius: var(--radius-control); background: var(--input-bg); }
+.period .mon span { padding: 0 6px; font: 600 14px/20px var(--font); color: var(--text-title); }
+.period .mon i { display: inline-flex; width: 32px; height: 34px; align-items: center; justify-content: center; color: var(--text-muted); }
+.period .mon .ic { width: 16px; height: 16px; }
+.label { font: 500 13px/18px var(--font); color: var(--text-muted); }
+.chip { display: inline-flex; align-items: center; padding: 0 8px; height: 22px; border-radius: var(--radius-pill); font: 650 12px/22px var(--font); white-space: nowrap; }
+.chip-w { background: var(--warning-bg); color: var(--warning-fg); }
+.chip-d { background: var(--danger-bg); color: var(--danger-fg); }
+.chip-i { background: var(--info-bg); color: var(--info-fg); }
+.chip-ok { background: var(--success-bg); color: var(--success-fg); }
+.chip-n { background: var(--surface-soft); color: var(--text-muted); box-shadow: inset 0 0 0 1px var(--blue-200); }
+
+/* 표: 회사 양식처럼 모든 칸에 선 */
+.grid-wrap { margin-top: 16px; border: 1px solid var(--blue-200); border-radius: var(--radius-control); overflow: hidden; background: var(--input-bg); }
+table.grid { width: 100%; border-collapse: collapse; font: 400 13.5px/20px var(--font); color: var(--text-body); }
+.grid th, .grid td { height: 36px; padding: 0 8px; border: 1px solid var(--blue-200); white-space: nowrap; text-align: left; }
+.grid tr > :first-child { border-left: 0; }
+.grid tr > :last-child { border-right: 0; }
+.grid thead tr:first-child > * { border-top: 0; }
+.grid tbody tr:last-child > *, .grid tfoot tr:last-child > * { border-bottom: 0; }
+.grid th { background: var(--surface-soft); color: var(--text-title); font-weight: 600; font-size: 13px; }
+.grid th.grp { text-align: center; }
+.grid th .srt { display: inline-flex; vertical-align: -3px; margin-left: 2px; color: var(--text-muted); }
+.grid th .srt .ic { width: 14px; height: 14px; }
+.grid th.sorted { color: var(--brand); }
+.grid th.sorted .srt { color: var(--brand); }
+.grid .r { text-align: right; font-variant-numeric: tabular-nums; }
+.grid .c { text-align: center; }
+.grid td.k { color: var(--text-title); font-weight: 600; }
+.grid td.k small { font-weight: 400; color: var(--text-muted); margin-left: 6px; font-size: 13px; }
+.grid tr.sel td { background: var(--table-selected); }
+.grid tr.done td { color: var(--text-muted); }
+.grid tfoot td { background: var(--surface-soft); font-weight: 600; color: var(--text-title); }
+.grid input[type=checkbox] { width: 16px; height: 16px; margin: 0; accent-color: var(--brand); vertical-align: -3px; }
+.grid td.gap { background: var(--warning-bg); color: var(--warning-fg); font-weight: 500; }
+.grid td.gap .btn { margin-left: 8px; }
+.grid td .why { color: var(--text-muted); margin-left: 6px; font-size: 13px; }
+
+.selbar { position: fixed; left: 256px; right: 32px; bottom: 20px; display: flex; align-items: center; gap: 12px; padding: 10px 16px; border: 1px solid var(--blue-300); border-radius: var(--radius-control); background: var(--surface-soft); box-shadow: var(--glass-shadow); }
+.selbar b { font: 600 14px/20px var(--font); color: var(--text-title); }
+
+/* 오른쪽 패널(한 대·한 건) */
+.split { display: grid; grid-template-columns: 1fr 360px; gap: 16px; align-items: start; }
+.pane { margin-top: 16px; border: 1px solid var(--blue-200); border-radius: var(--radius-control); background: var(--surface-soft); padding: 20px; }
+.pane h2 { font: 600 18px/26px var(--font); display: flex; align-items: center; gap: 8px; }
+.pane h2 small { font: 400 14px/20px var(--font); color: var(--text-muted); }
+.pane h3 { margin-top: 20px; font: 600 14px/20px var(--font); color: var(--text-title); }
+.pane .row { display: flex; justify-content: space-between; gap: 12px; padding: 7px 0; border-bottom: 1px solid var(--blue-200); font-size: 14px; }
+.pane .row > span:first-child { color: var(--text-muted); }
+.pane .acts { display: flex; gap: 8px; margin-top: 16px; }
+.pane table.grid { background: var(--input-bg); margin-top: 8px; border: 1px solid var(--blue-200); border-radius: 8px; }
+
+/* 창 */
+.dim { position: fixed; inset: 0; z-index: 10; background: var(--modal-backdrop); display: flex; align-items: flex-start; justify-content: center; padding-top: 96px; }
+.modal { width: 560px; padding: 28px 32px 32px; border-radius: var(--radius-control); background: var(--modal-bg); box-shadow: var(--modal-shadow); }
+.modal h2 { font: 600 20px/28px var(--font); display: flex; justify-content: space-between; align-items: center; }
+.modal h2 .ic { color: var(--text-muted); }
+.form { display: grid; gap: 16px; margin-top: 20px; }
+.form label { display: grid; gap: 6px; font: 500 14px/20px var(--font); color: var(--text-title); }
+.form .in { display: flex; align-items: center; height: 40px; padding: 0 12px; border: 1px solid var(--input-border); border-radius: var(--radius-control); background: var(--white); font: 400 15px/20px var(--font); color: var(--text-body); }
+.form .in.focus { border-color: var(--accent); box-shadow: var(--focus-ring); }
+.form .help { font: 400 13px/18px var(--font); color: var(--text-muted); }
+.modal .foot { display: flex; justify-content: flex-end; gap: 12px; margin-top: 24px; }
+
+/* 표 안 버튼은 줄 높이(36px)를 넘지 않게 */
+.grid td .btn-sm { height: 24px; padding: 0 8px; font-size: 12px; }
+.grid td .btn-link.btn-sm { height: auto; padding: 0; }
+/* 상태 색: 배차 현황 범례와 같은 색을 모든 화면에서 쓴다(design-guide 차트 색) */
+:root { --st-plan: #38bdf8; --st-run: var(--brand); --st-ret: #10b981; --st-late: var(--danger-button); --st-nogo: #f59e0b; --st-fix: #94a3b8; --st-off: var(--blue-200); }
+.st { display: inline-flex; align-items: center; gap: 6px; font-weight: 600; color: var(--text-title); }
+.st i { width: 12px; height: 12px; border-radius: 2px; flex: none; }
+.st.off { color: var(--text-muted); font-weight: 500; }
+
+/* 차량 칸: 차종 폭을 맞춰 번호가 한 줄로 선다 */
+.vm { display: inline-block; width: 78px; font-weight: 600; color: var(--text-title); }
+.vp { font-weight: 400; color: var(--text-body); font-variant-numeric: tabular-nums; }
+/* 정렬 규칙: 숫자 오른쪽, 날짜·시각·상태 가운데, 나머지 글자 왼쪽 */
+.grid td.dt, .grid th.dt { text-align: center; font-variant-numeric: tabular-nums; }
+.grid td.stc { text-align: center; }

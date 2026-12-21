@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>관리자 · 판독 품질(빈 상태)</title>
+    <link rel="stylesheet" href="../../web/node_modules/pretendard/dist/web/variable/pretendardvariable-dynamic-subset.css" />
+    <link rel="stylesheet" href="../../web/src/styles/tokens.css" />
+    <link rel="stylesheet" href="../../web/src/styles/base.css" />
+    <link rel="stylesheet" href="../../web/src/styles/components.css" />
+    <link rel="stylesheet" href="../../web/src/styles/admin.css" />
+    <link rel="stylesheet" href="../../web/src/styles/list.css" />
+    <link rel="stylesheet" href="../_kit/mock.css" />
+    <link rel="stylesheet" href="screen.css" />
+  </head>
+  <body>
+    <div class="admin-shell">
+      <aside class="admin-side" aria-label="관리자">
+        <a href="01-trips.html" class="side-brand" title="차량 운행일지 · 관리자"><span class="side-brand-full">차량 운행일지 <span class="side-brand-sub">· 관리자</span></span><span class="side-brand-short" aria-hidden="true">운행<br />일지</span></a>
+        <nav class="side-nav" aria-label="관리자 메뉴">
+          <a href="01-trips.html" class="side-link" title="운행 기록"><svg class="side-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 5h14M5 12h14M5 19h9" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" /></svg><span class="side-label">운행 기록</span><span class="side-short" aria-hidden="true">운행</span></a>
+          <a href="#" class="side-link" title="차량"><svg class="side-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 16V11l2-5h10l2 5v5M5 16h14M5 16v2M19 16v2M8 13h.01M16 13h.01" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" /></svg><span class="side-label">차량</span><span class="side-short" aria-hidden="true">차량</span></a>
+          <a href="#" class="side-link" title="예약"><svg class="side-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 7h16v13H4zM4 11h16M8 3v4M16 3v4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" /></svg><span class="side-label">예약</span><span class="side-short" aria-hidden="true">예약</span></a>
+          <a href="#" class="side-link" title="정비"><svg class="side-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M14.5 5.5a4 4 0 0 0 4.9 4.9L20 11l-9 9-3-3 9-9 .6.6M4 20l3-3" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" /></svg><span class="side-label">정비</span><span class="side-short" aria-hidden="true">정비</span><span class="nav-count side-count nav-count-warning" aria-hidden="true">2</span><span class="sr-only">, 확인할 알림 2건</span></a>
+          <a href="#" class="side-link" title="통계"><svg class="side-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 20V10M12 20V4M19 20v-7" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" /></svg><span class="side-label">통계</span><span class="side-short" aria-hidden="true">통계</span></a>
+          <a href="07-quality.html" class="side-link active" aria-current="page" title="품질"><svg class="side-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM8 12l3 3 5-6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" /></svg><span class="side-label">품질</span><span class="side-short" aria-hidden="true">품질</span></a>
+          <a href="08-settings.html" class="side-link" title="설정"><svg class="side-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 9a3 3 0 1 0 0 6 3 3 0 0 0 0-6zM12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M5.6 18.4l2.1-2.1M16.3 7.7l2.1-2.1" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" /></svg><span class="side-label">설정</span><span class="side-short" aria-hidden="true">설정</span></a>
+        </nav>
+        <div class="side-foot">
+          <span class="side-user"><span class="side-user-name">최서연</span><span class="side-user-team">P&amp;C팀</span></span>
+          <a href="#" class="side-out">직원 화면으로</a>
+        </div>
+      </aside>
+      <header class="admin-topbar">
+        <button type="button" class="icon-btn" aria-label="메뉴 열기" aria-expanded="false"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="2" stroke-linecap="round" /></svg></button>
+        <a href="01-trips.html" class="brand-name">차량 운행일지 · 관리자</a>
+        <a href="#" class="admin-topbar-alert">정비<span class="nav-count nav-count-warning">2</span></a>
+      </header>
+      <main class="page admin-main admin-fill">
+        <div class="page-head">
+          <div>
+            <h1 class="t-page">판독 품질</h1>
+            <p class="page-sub tnum">2026-12-05 ~ 2026-12-06</p>
+          </div>
+        </div>
+        <div class="stats-filters q-filters" role="group" aria-label="기간과 구분">
+          <div class="tabs" role="radiogroup" aria-label="기간"><button type="button" role="radio" aria-checked="false" aria-selected="false">이번 달</button><button type="button" role="radio" aria-checked="false" aria-selected="false">지난달</button><button type="button" role="radio" aria-checked="true" aria-selected="true">직접 선택</button></div><span class="stats-range"><input type="text" class="input input-date" aria-label="시작일" value="2026-12-05" /><span class="range-sep" aria-hidden="true">~</span><input type="text" class="input input-date" aria-label="종료일" value="2026-12-06" /></span>
+          <div class="tabs" role="radiogroup" aria-label="구분"><button type="button" role="radio" aria-checked="true" aria-selected="true">운영 호출</button><button type="button" role="radio" aria-checked="false" aria-selected="false">평가 호출</button></div>
+        </div>
+        <section class="panel dash-fill q-empty" aria-label="판독 품질"><p class="empty">이 기간에 판독한 사진이 없습니다</p></section>
+      </main>
+    </div>
+  </body>
+</html>

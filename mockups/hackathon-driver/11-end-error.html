@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>도착 기록 · 출발보다 작음</title>
+    <link rel="stylesheet" href="../../web/node_modules/pretendard/dist/web/variable/pretendardvariable-dynamic-subset.css" />
+    <link rel="stylesheet" href="../../web/src/styles/tokens.css" />
+    <link rel="stylesheet" href="../../web/src/styles/base.css" />
+    <link rel="stylesheet" href="../../web/src/styles/components.css" />
+    <link rel="stylesheet" href="../_kit/mock.css" />
+    <link rel="stylesheet" href="screen.css" />
+  </head>
+  <body>
+    <main class="mobile bar-hint">
+      <header class="appbar">
+        <button type="button" class="appbar-back" aria-label="뒤로"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M15 5l-7 7 7 7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" /></svg></button>
+        <h1>도착 기록</h1>
+      </header>
+      <ol class="steps" aria-label="3단계 중 3단계">
+        <li class="done">차량 선택</li><li class="done">출발 기록</li><li aria-current="step">도착 기록</li>
+      </ol>
+      <div class="stack">
+        <div class="vehicle-block">
+          <img class="car-thumb" src="../../web/public/cars/carnival.jpg" alt="" />
+          <div class="vehicle-id"><span class="vehicle-model">카니발</span><span class="vehicle-plate">12가 3456</span></div>
+        </div>
+        <section class="panel stack-md">
+          <button type="button" class="photo photo-shot" aria-label="도착 계기판 사진 크게 보기">
+            <span class="photo-ph">계기판 사진</span>
+            <span class="photo-expand"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M14 4h6v6M10 20H4v-6M20 4l-7 7M4 20l7-7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" /></svg></span>
+          </button>
+          <div class="field">
+            <label for="odo">도착 누적 주행거리</label>
+            <div class="input-unit input-unit-lg"><input id="odo" class="input input-reading" value="51,620" inputmode="numeric" aria-invalid="true" aria-describedby="odo-line" /><span>km</span></div>
+            <p class="field-error" id="odo-line">도착 누적 주행거리 51,620km가 출발 51,728km보다 작습니다.</p>
+          </div>
+        </section>
+        <section class="panel stack-md" aria-labelledby="s-end">
+          <h2 class="panel-title" id="s-end">도착 정보</h2>
+          <div class="field">
+            <label for="dest">도착지</label>
+            <div class="input-with-btn"><input id="dest" class="input" value="평택 고객사" /><button type="button" class="btn btn-secondary btn-sm"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="4" stroke="currentColor" stroke-width="2" /><path d="M12 2v3M12 19v3M2 12h3M19 12h3" stroke="currentColor" stroke-width="2" stroke-linecap="round" /></svg>현재 위치</button></div>
+          </div>
+          <div class="field">
+            <label for="end-at">도착 일시</label>
+            <input id="end-at" class="input" value="2026-12-19 11:40" />
+          </div>
+          <div class="field">
+            <label for="project">프로젝트</label>
+            <div class="select-wrap"><select id="project" class="input"><option selected>2026 하반기 영업 지원</option><option>신규 고객사 구축</option><option>사내 공통</option></select><svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" /></svg></div>
+          </div>
+          <div class="field">
+            <label for="doc">업무 문서번호 <span class="field-optional">(선택)</span></label>
+            <input id="doc" class="input" value="영업-2026-1219" />
+          </div>
+        </section>
+        <section class="panel stack-md" aria-labelledby="s-fuel">
+          <h2 class="panel-title" id="s-fuel">주유 <span class="field-optional">(선택)</span></h2>
+          <div class="grid-2">
+          <div class="field">
+            <label for="fuel-l">주유량</label>
+            <div class="input-unit"><input id="fuel-l" class="input" value="42.5" inputmode="decimal" /><span>ℓ</span></div>
+          </div>
+          <div class="field">
+            <label for="fuel-won">금액</label>
+            <div class="input-unit"><input id="fuel-won" class="input" value="71,400" inputmode="numeric" /><span>원</span></div>
+          </div>
+          </div>
+          <div class="field">
+            <span class="field-label" id="card-label">카드 구분</span>
+            <div class="tabs tabs-block" role="tablist" aria-labelledby="card-label">
+              <button type="button" role="tab" aria-selected="true">법인카드</button>
+              <button type="button" role="tab" aria-selected="false">개인카드</button>
+            </div>
+          </div>
+          <div class="field">
+            <span class="field-label">영수증</span>
+            <button type="button" class="btn btn-secondary btn-block">영수증 첨부</button>
+          </div>
+        </section>
+      </div>
+      <div class="action-bar"><div class="action-bar-inner">
+        <p class="action-hint" id="bar-why">도착 누적 주행거리를 고치면 저장할 수 있습니다.</p>
+        <button type="button" class="btn btn-primary btn-block" disabled aria-describedby="bar-why">도착 저장</button>
+        <button type="button" class="btn btn-tertiary btn-block">다시 찍기</button>
+      </div></div>
+    </main>
+  </body>
+</html>

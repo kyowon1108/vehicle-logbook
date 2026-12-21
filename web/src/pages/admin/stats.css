@@ -1,0 +1,59 @@
+/* 통계(목업 a6): 표 하나 */
+.ws-bar + .st-table {
+  margin-top: 16px;
+}
+.st-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  height: 24px;
+  margin-left: -4px;
+  padding: 0 4px;
+  border: 0;
+  border-radius: 6px;
+  background: none;
+  font: inherit;
+  color: var(--text-body);
+  cursor: pointer;
+}
+.st-toggle svg {
+  color: var(--text-muted);
+}
+.st-toggle b {
+  font-weight: 600;
+  color: var(--text-title);
+}
+.st-sub {
+  padding-left: 22px;
+}
+.st-model {
+  font-weight: 600;
+  color: var(--text-title);
+}
+.st-plate {
+  font-variant-numeric: tabular-nums;
+}
+.st-link {
+  height: 24px;
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  font-variant-numeric: tabular-nums;
+  color: var(--brand);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  cursor: pointer;
+}
+.st-fail {
+  margin-top: 16px;
+  font: 400 14px/20px var(--font);
+  color: var(--danger-fg);
+}
+.st-fail button {
+  border: 0;
+  background: none;
+  font: 600 14px/20px var(--font);
+  color: var(--brand);
+  cursor: pointer;
+}

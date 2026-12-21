@@ -1,0 +1,24 @@
+#!/bin/sh
+# Conventional Commits 형식 검사. 활성화: git config core.hooksPath .githooks
+msg_file="$1"
+first_line=$(grep -v '^#' "$msg_file" | sed '/^[[:space:]]*$/d' | head -n1)
+
+# merge / revert / fixup 커밋은 통과
+case "$first_line" in
+  Merge*|Revert*|fixup!*|squash!*) exit 0 ;;
+esac
+
+pattern='^(feat|fix|docs|style|refactor|test|chore|design|ci|build|perf)(\([a-z0-9._/-]+\))?!?: .+'
+if ! printf '%s' "$first_line" | grep -Eq "$pattern"; then
+  echo "✖ 커밋 메시지 형식이 맞지 않습니다: \"$first_line\"" >&2
+  echo "  형식: <type>(<scope>): <제목>" >&2
+  echo "  예시: feat(auth): 카카오 로그인 추가" >&2
+  echo "  type: feat fix docs style refactor test chore design ci build perf" >&2
+  exit 1
+fi
+
+len=$(printf '%s' "$first_line" | wc -m)
+if [ "$len" -gt 72 ]; then
+  echo "✖ 커밋 제목이 72자를 넘습니다 ($len자)." >&2
+  exit 1
+fi

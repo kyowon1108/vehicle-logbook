@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>관리자 · 예약 강제 취소</title>
+    <link rel="stylesheet" href="../../web/node_modules/pretendard/dist/web/variable/pretendardvariable-dynamic-subset.css" />
+    <link rel="stylesheet" href="../../web/src/styles/tokens.css" />
+    <link rel="stylesheet" href="../../web/src/styles/base.css" />
+    <link rel="stylesheet" href="../../web/src/styles/components.css" />
+    <link rel="stylesheet" href="../_kit/mock.css" />
+    <link rel="stylesheet" href="screen.css" />
+  </head>
+  <body>
+    <div class="topbar">
+      <div class="topbar-left">
+        <strong class="brand-name">차량 운행일지</strong>
+        <nav class="nav" aria-label="관리자 메뉴">
+          <a href="01-trips.html">운행 기록</a>
+          <a href="05-reservations.html" class="active" aria-current="page">예약</a>
+          <a href="04-vehicles.html">차량</a>
+          <a href="06-settings.html">설정</a>
+        </nav>
+      </div>
+      <span class="topbar-user">최서연 · P&amp;C팀</span>
+    </div>
+    <main class="page">
+      <div class="page-head"><h1 class="t-page">예약</h1></div>
+      <div class="toolbar">
+        <p class="summary">전체 10건 · 운행 중 2 · 예약됨 4 · 반납 완료 3 · 취소 1</p>
+        <div class="filters" role="group" aria-label="필터">
+          <span class="select-wrap"><select class="input" aria-label="차량"><option selected>차량 전체</option><option>카니발 · 12가 3456</option></select><svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" /></svg></span>
+          <span class="select-wrap"><select class="input" aria-label="상태"><option selected>상태 전체</option><option>예약됨</option><option>운행 중</option><option>반납 완료</option><option>취소</option></select><svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" /></svg></span>
+          <input class="input input-user" aria-label="예약자" placeholder="예약자 이름" />
+          <span class="range"><input class="input input-date is-set" aria-label="시작일" value="2026-12-19" />~<input class="input input-date is-set" aria-label="종료일" value="2026-12-20" /></span>
+          <div class="filters-end"><span class="tnum">필터 1개</span><button type="button" class="btn btn-text">초기화</button></div>
+        </div>
+      </div>
+      <section class="panel panel-table" aria-label="예약 목록">
+        <div class="table-wrap">
+          <table class="table">
+            <thead><tr><th>상태</th><th>차량</th><th>예약자</th><th>출발 ~ 반납 예정</th><th>목적지</th><th>비고</th><th class="col-action"><span class="sr-only">동작</span></th></tr></thead>
+            <tbody>
+            <tr tabindex="0">
+              <td><span class="badge badge-info">운행 중</span></td>
+              <td>쏘나타 · 90마 2345</td>
+              <td>강민서 <span class="cell-sub">영업2팀</span></td>
+              <td class="tnum">12/19 08:00 ~ 11:00</td>
+              <td>평택 고객사</td>
+              <td class="cell-reason"><span class="t-warning cell-note">반납 예정 시각 11:00이 지났습니다.</span></td>
+              <td class="col-action"></td>
+            </tr>
+            <tr tabindex="0">
+              <td><span class="badge badge-info">운행 중</span></td>
+              <td>싼타페 · 23라 4455</td>
+              <td>윤재호 <span class="cell-sub">설계팀</span></td>
+              <td class="tnum">12/19 10:30 ~ 15:00</td>
+              <td>화성 협력사</td>
+              <td class="cell-reason"><span class="cell-sub">—</span></td>
+              <td class="col-action"></td>
+            </tr>
+            <tr tabindex="0">
+              <td><span class="badge badge-neutral">예약됨</span></td>
+              <td>K5 · 34나 5678</td>
+              <td>이도윤 <span class="cell-sub">영업2팀</span></td>
+              <td class="tnum">12/19 13:30 ~ 16:00</td>
+              <td>판교 고객사</td>
+              <td class="cell-reason"><span class="cell-sub">—</span></td>
+              <td class="col-action"><button type="button" class="btn btn-secondary btn-sm" aria-label="이도윤님 예약 강제 취소">강제 취소</button></td>
+            </tr>
+            <tr tabindex="0">
+              <td><span class="badge badge-neutral">예약됨</span></td>
+              <td>카니발 · 12가 3456</td>
+              <td>김하늘 <span class="cell-sub">영업1팀</span></td>
+              <td class="tnum">12/19 14:00 ~ 18:00</td>
+              <td>평택 고객사</td>
+              <td class="cell-reason"><span class="cell-sub">—</span></td>
+              <td class="col-action"><button type="button" class="btn btn-secondary btn-sm" aria-label="김하늘님 예약 강제 취소">강제 취소</button></td>
+            </tr>
+            <tr tabindex="0">
+              <td><span class="badge badge-neutral">예약됨</span></td>
+              <td>아반떼 · 56다 7890</td>
+              <td>정민준 <span class="cell-sub">설계팀</span></td>
+              <td class="tnum">12/20 09:00 ~ 12:00</td>
+              <td>화성 협력사</td>
+              <td class="cell-reason"><span class="cell-sub">—</span></td>
+              <td class="col-action"><button type="button" class="btn btn-secondary btn-sm" aria-label="정민준님 예약 강제 취소">강제 취소</button></td>
+            </tr>
+            <tr tabindex="0">
+              <td><span class="badge badge-neutral">예약됨</span></td>
+              <td>그랜저 · 78라 1234</td>
+              <td>한유진 <span class="cell-sub">영업1팀</span></td>
+              <td class="tnum">12/20 13:00 ~ 17:30</td>
+              <td>수원 고객사</td>
+              <td class="cell-reason"><span class="cell-sub">—</span></td>
+              <td class="col-action"><button type="button" class="btn btn-secondary btn-sm" aria-label="한유진님 예약 강제 취소">강제 취소</button></td>
+            </tr>
+            <tr tabindex="0">
+              <td><span class="badge badge-success">반납 완료</span></td>
+              <td>그랜저 · 78라 1234</td>
+              <td>한유진 <span class="cell-sub">영업1팀</span></td>
+              <td class="tnum">12/19 08:30 ~ 11:00</td>
+              <td>평택 고객사</td>
+              <td class="cell-reason"><span class="cell-sub">—</span></td>
+              <td class="col-action"></td>
+            </tr>
+            <tr tabindex="0">
+              <td><span class="badge badge-success">반납 완료</span></td>
+              <td>K5 · 34나 5678</td>
+              <td>이도윤 <span class="cell-sub">영업2팀</span></td>
+              <td class="tnum">12/19 08:30 ~ 10:00</td>
+              <td>판교 고객사</td>
+              <td class="cell-reason"><span class="cell-sub">—</span></td>
+              <td class="col-action"></td>
+            </tr>
+            <tr tabindex="0">
+              <td><span class="badge badge-success">반납 완료</span></td>
+              <td>카니발 · 12가 3456</td>
+              <td>김하늘 <span class="cell-sub">영업1팀</span></td>
+              <td class="tnum">12/19 09:00 ~ 10:30</td>
+              <td>판교 고객사</td>
+              <td class="cell-reason"><span class="cell-sub">—</span></td>
+              <td class="col-action"></td>
+            </tr>
+            <tr tabindex="0" class="row-muted">
+              <td><span class="badge badge-neutral">취소</span></td>
+              <td>레이 · 45바 6789</td>
+              <td>서지민 <span class="cell-sub">경영지원팀</span></td>
+              <td class="tnum">12/19 15:00 ~ 16:00</td>
+              <td>시청</td>
+              <td class="cell-reason"><span class="cell-note">관리자 취소 · 차량 정비</span></td>
+              <td class="col-action"></td>
+            </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+    <div class="backdrop">
+      <div class="modal " role="dialog" aria-modal="true" aria-labelledby="m-rsv">
+        <div class="modal-head">
+          <h2 id="m-rsv">이도윤님의 예약을 취소하시겠습니까?</h2>
+        </div>
+        <div class="modal-body">
+          <div class="modal-target"><strong>K5 · 34나 5678</strong><span>12/19 13:30~16:00 · 판교 고객사</span></div>
+          <div class="field">
+            <label for="r-why">취소 사유</label>
+            <textarea id="r-why" class="input" aria-describedby="r-why-hint">차량 정기 점검 일정과 겹칩니다.</textarea>
+            <p class="field-hint" id="r-why-hint">이도윤님에게 사유가 함께 보입니다.</p>
+          </div>
+        </div>
+        <div class="modal-actions">
+          <button type="button" class="btn btn-secondary">닫기</button>
+          <button type="button" class="btn btn-danger">예약 취소</button>
+        </div>
+      </div>
+    </div>
+  </body>
+</html>

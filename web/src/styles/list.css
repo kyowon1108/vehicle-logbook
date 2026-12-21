@@ -1,0 +1,265 @@
+/* 목록 행 규격: docs/ui-conventions.md 8.1 */
+.lpanel {
+  background: var(--surface-soft);
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  overflow: hidden;
+}
+.lpanel + .lpanel,
+.lgroup + .lgroup {
+  margin-top: 12px;
+}
+.lrow {
+  --media-w: 56px;
+  --media-h: 42px;
+  display: grid;
+  /* 오른쪽 값·화살표 칸은 있을 때만 생긴다(빈 칸 간격 때문에 오른쪽 끝이 어긋나지 않게) */
+  grid-template-columns: var(--media-w) minmax(0, 1fr);
+  grid-auto-flow: column;
+  grid-auto-columns: auto;
+  align-items: center;
+  column-gap: 12px;
+  width: 100%;
+  min-height: 64px;
+  padding: 12px var(--row-pad-x, 20px);
+  position: relative;
+  background: transparent;
+  border: 0;
+  text-align: left;
+  font: inherit;
+  color: inherit;
+}
+.lrow-indent {
+  grid-template-columns: minmax(0, 1fr);
+  padding-left: calc(var(--row-pad-x, 20px) + var(--media-w) + 12px);
+}
+/* 구분선: 그림 칸 뒤에서 시작 */
+.lrow + .lrow::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  right: 0;
+  left: calc(var(--row-pad-x, 20px) + var(--media-w) + 12px);
+  border-top: 1px solid var(--line);
+}
+.lrow-link {
+  cursor: pointer;
+  transition: background-color 0.15s ease;
+}
+/* 눌림: 배경만 바뀜(0.15s). hover는 마우스가 있는 기기에만 */
+.lrow-link:active,
+.lrow.is-selected {
+  background: var(--blue-100);
+}
+@media (hover: hover) {
+  .lrow-link:hover {
+    background: var(--table-hover);
+  }
+  .lrow-link:active {
+    background: var(--blue-100);
+  }
+}
+.lrow-link:focus-visible {
+  outline: none;
+  box-shadow: inset 0 0 0 3px rgba(47, 111, 224, 0.3);
+}
+.lrow.is-cancelled {
+  opacity: 0.55;
+}
+.lrow.is-new {
+  background: var(--info-bg);
+}
+.lrow-media {
+  width: var(--media-w);
+  height: var(--media-h);
+  border-radius: var(--radius-control);
+  background: var(--white);
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+}
+.lrow-media img,
+.lrow-media .lrow-car {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+/* 차가 아닌 항목: 20px 아이콘을 칸 가운데 */
+.lrow-media svg {
+  width: 20px;
+  height: 20px;
+  color: var(--text-muted);
+}
+.lrow-main {
+  min-width: 0;
+}
+.lrow-title {
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+  min-width: 0;
+}
+.lrow-name {
+  font: 600 16px/24px var(--font);
+  color: var(--text-title);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.lrow-sub {
+  font: 400 14px/20px var(--font);
+  color: var(--text-muted);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.lrow-sub::before {
+  content: '· ';
+}
+.lrow-body {
+  font: 400 14px/20px var(--font);
+  color: var(--text-body);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.lrow-meta {
+  font: 400 14px/20px var(--font);
+  color: var(--text-muted);
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.lrow-end {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 4px;
+  text-align: right;
+}
+.lrow-value {
+  font: 600 16px/24px var(--font);
+  color: var(--text-title);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.lrow-value.tone-mismatch { color: var(--danger-fg); }
+.lrow-value.tone-check { color: var(--warning-fg); }
+.lrow-value.tone-info { color: var(--info-fg); }
+.lrow-value.tone-ok { color: var(--success-fg); }
+/* 단위는 숫자보다 한 단계 작게(ui-conventions 10.2) */
+.lrow-value small {
+  font: 400 14px/20px var(--font);
+  margin-left: 1px;
+}
+.lrow-trailing {
+  display: flex;
+  gap: 4px;
+}
+.lrow-trailing .btn {
+  min-height: 32px;
+  height: 32px;
+  padding: 0 12px;
+}
+.lrow-chevron {
+  font: 400 20px/1 var(--font);
+  color: var(--text-muted);
+}
+@media (min-width: 1024px) {
+  .lrow {
+    --media-w: 64px;
+    --media-h: 48px;
+    min-height: 56px;
+    padding: 12px var(--row-pad-x, 16px);
+  }
+  .lrow-indent {
+    padding-left: calc(var(--row-pad-x, 16px) + var(--media-w) + 12px);
+  }
+  .lrow + .lrow::before {
+    left: calc(var(--row-pad-x, 16px) + var(--media-w) + 12px);
+  }
+}
+
+/* 패널 안에 넣는 목록(이미 .panel 안): 테두리·바탕 없이 패널 폭에 붙인다(패널 안 패널 금지) */
+.lpanel-flush {
+  background: transparent;
+  border: 0;
+  border-radius: 0;
+}
+.panel > .lpanel-flush {
+  /* 패널 안쪽 여백과 행 여백을 같은 값으로: 제목 줄 오른쪽 링크와 행 오른쪽 값이 한 세로선(10.4) */
+  --row-pad-x: var(--card-padding);
+  margin: 0 calc(-1 * var(--card-padding));
+}
+/* 묶음 머리: 차 한 대 + 개수. 묶음 안 항목은 들여 씀 */
+.lgroup > .lrow:first-child .lrow-value {
+  color: var(--text-muted);
+  font-weight: 400;
+}
+.lgroup + .lgroup {
+  border-top: 1px solid var(--line);
+  margin-top: 0;
+}
+.lpanel > .lgroup + .lgroup {
+  margin-top: 0;
+}
+/* 묶음 안 항목 첫 줄은 할 일·내용(16/24 600) */
+.lrow-indent .lrow-name {
+  font-weight: 600;
+}
+/* 고르는 목록(차량 선택): 고른 행은 바탕 + 오른쪽 표시 */
+.lrow[aria-pressed='true'] {
+  background: var(--table-selected);
+}
+.lrow:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+/* 묶음과 한 행이 섞일 때도 경계선 */
+.lgroup + .lrow,
+.lrow + .lgroup {
+  border-top: 1px solid var(--line);
+}
+/* 셋째 줄을 두 줄(일시·사람 / 이유)로 쓸 때: 줄마다 한 줄, 넘치면 말줄임 */
+.lrow-meta:has(> .lrow-line) {
+  display: block;
+}
+.lrow-line {
+  display: block;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* 빈 화면 마스코트: ui-conventions 9.2 */
+.empty-mascot { display: grid; justify-items: center; gap: 8px; }
+.empty-mascot img { width: 96px; height: 96px; object-fit: contain; }
+@media (min-width: 1024px) { .empty-mascot img { width: 112px; height: 112px; } }
+
+/* 휴대폰: 묶음 안 항목을 그림 폭만큼 들여 쓰면 글자 칸이 너무 좁아져 경로·거리·이유가 잘린다.
+   들여쓰기는 16px만 두고(묶음은 머리 행과 구분선으로 보인다), 글은 자르지 않고 줄을 바꾼다. */
+@media (max-width: 639px) {
+  .lrow-indent {
+    padding-left: calc(var(--row-pad-x, 20px) + 16px);
+  }
+  .lgroup .lrow-indent + .lrow-indent::before,
+  .lgroup .lrow + .lrow-indent::before {
+    left: calc(var(--row-pad-x, 20px) + 16px);
+  }
+  .lrow-indent .lrow-name {
+    white-space: normal;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+  }
+  .lrow-indent .lrow-line {
+    white-space: normal;
+    word-break: keep-all;
+  }
+  .lrow-indent .lrow-line + .lrow-line {
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+  }
+}

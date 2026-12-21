@@ -1,0 +1,409 @@
+/* 내 기록(/my). 운전자 화면 틀(.drv)을 그대로 쓰고 이 화면에만 필요한 것만 둔다. 색·크기는 tokens.css 변수만. */
+
+.my {
+  word-break: keep-all;
+}
+.my-who {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+.my-who > div {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  min-width: 0;
+  flex-wrap: wrap;
+}
+.my-who-name {
+  font: 600 20px/28px var(--font);
+  color: var(--text-title);
+}
+.my-who-dept {
+  font: 400 16px/24px var(--font);
+  color: var(--text-muted);
+}
+.my-who .btn-link {
+  flex: none;
+}
+
+.my-controls {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 12px;
+}
+.my-controls .segmented {
+  min-width: 0;
+}
+.my-month {
+  width: 100%;
+}
+.my-month select.input {
+  width: 100%;
+}
+
+/* 합계: 패널 하나 안에 숫자 칸(패널 속 패널 아님) */
+.my-totals {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+  gap: 16px 24px;
+}
+.my-total {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+.my-total-label {
+  font: 500 14px/20px var(--font);
+  color: var(--text-muted);
+}
+.my-total-value {
+  font: 600 24px/32px var(--font);
+  color: var(--text-title);
+}
+.my-total-em {
+  color: var(--brand);
+}
+.my-total-sub {
+  font: 400 14px/20px var(--font);
+  color: var(--text-muted);
+}
+
+/* 목록 */
+.my-list-panel {
+  padding-top: 8px;
+  padding-bottom: 8px;
+}
+.my-loading {
+  justify-content: center;
+  padding: 24px 0;
+}
+.my-list {
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.my-trip {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 16px 0;
+  border-bottom: 1px solid var(--blue-200);
+}
+.my-trip:last-child {
+  border-bottom: 0;
+}
+.my-trip.is-cancelled {
+  opacity: 0.55;
+}
+.my-trip-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.my-trip-badges {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.my-trip-date {
+  font: 400 14px/20px var(--font);
+  color: var(--text-muted);
+}
+.my-trip-route {
+  font: 600 16px/24px var(--font);
+  color: var(--text-title);
+  overflow-wrap: anywhere;
+}
+.my-trip-line {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 12px;
+  font: 400 15px/22px var(--font);
+  color: var(--text-body);
+}
+.my-trip-car {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.my-trip-nums {
+  flex: none;
+  white-space: nowrap;
+}
+.my-trip-nums b {
+  font-weight: 600;
+  color: var(--text-title);
+}
+.my-trip-cost {
+  color: var(--text-body);
+}
+.my-trip-reason {
+  font: 400 14px/20px var(--font);
+}
+.my-export-hint {
+  text-align: right;
+}
+
+@media (min-width: 640px) {
+  .my-controls {
+    grid-template-columns: minmax(0, 1fr) minmax(160px, 220px);
+    align-items: center;
+  }
+}
+@media (min-width: 1024px) {
+  .my-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+    gap: 12px;
+    padding: 8px 0;
+  }
+  .my-trip,
+  .my-trip:last-child {
+    padding: 16px;
+    border: 1px solid var(--blue-200);
+    border-radius: var(--radius-control);
+    background: var(--input-bg);
+  }
+}
+@media (max-width: 639px) {
+  .my-export-hint {
+    text-align: left;
+  }
+}
+
+/* 운행 한 건 보기(/my/trips/:id). 읽기 전용, 한 번 스크롤 */
+.mt-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  min-width: 0;
+}
+.mt-sec {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  min-width: 0;
+}
+.mt-sec-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.mt-car {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+}
+.mt-car-text {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+.mt-car-model {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font: 600 18px/26px var(--font);
+  color: var(--text-title);
+}
+.mt-figures {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px 32px;
+}
+.mt-figures > div {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.mt-fig-label {
+  font: 500 14px/20px var(--font);
+  color: var(--text-muted);
+}
+.mt-fig {
+  font: 700 30px/38px var(--font);
+  color: var(--text-title);
+}
+.mt-fig small {
+  margin-left: 2px;
+  font: 600 18px/26px var(--font);
+}
+.mt-dl {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin: 0;
+}
+.mt-dl > div {
+  display: grid;
+  grid-template-columns: minmax(88px, 30%) minmax(0, 1fr);
+  gap: 12px;
+  align-items: baseline;
+}
+.mt-dl dt {
+  font: 400 14px/20px var(--font);
+  color: var(--text-muted);
+}
+.mt-dl dd {
+  margin: 0;
+  font: 400 16px/24px var(--font);
+  color: var(--text-body, inherit);
+  text-align: right;
+  overflow-wrap: anywhere;
+  min-width: 0;
+}
+.mt-diff {
+  font: 500 14px/20px var(--font);
+}
+.mt-checks {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.mt-checks li {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  font: 400 16px/24px var(--font);
+  overflow-wrap: anywhere;
+}
+.mt-checks .badge {
+  flex: none;
+}
+.mt-photos {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 24px;
+}
+.mt-photo-col {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  min-width: 0;
+}
+.mt-photo-btn {
+  display: block;
+  width: 100%;
+  padding: 0;
+  cursor: zoom-in;
+}
+.mt-photo-none {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--text-muted);
+  font: 500 14px/20px var(--font);
+}
+.mt-place {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 2px;
+}
+.mt-maplink {
+  font: 500 14px/20px var(--font);
+  color: var(--blue-600, currentColor);
+  text-decoration: underline;
+}
+.mt-fuel {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 16px;
+}
+.mt-receipt {
+  max-width: 240px;
+}
+.mt-fuel-text {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+}
+.mt-subhead {
+  margin-top: 8px;
+}
+.mt-cost {
+  padding-top: 12px;
+  border-top: 1px solid var(--blue-200);
+}
+.mt-cost-total dt,
+.mt-cost-total dd {
+  font: 600 18px/26px var(--font);
+  color: var(--text-title);
+}
+.mt-viewer {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  padding: 16px;
+  background: rgba(0, 0, 0, 0.85);
+}
+.mt-viewer-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  width: 100%;
+  max-width: 960px;
+  color: #fff;
+  font: 600 16px/24px var(--font);
+}
+.mt-viewer-stage {
+  position: relative;
+  width: 100%;
+  max-width: 960px;
+  height: calc(100vh - 96px);
+}
+.mt-viewer img {
+  max-width: 100%;
+  max-height: calc(100vh - 96px);
+  object-fit: contain;
+}
+@media (min-width: 768px) {
+  .mt-photos {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .mt-fuel {
+    grid-template-columns: 240px minmax(0, 1fr);
+  }
+}
+
+/* 내 기록 행의 이유 줄: 두 줄까지 보이고 전체는 상세 화면에서 */
+.my .lrow-line.my-reason {
+  display: -webkit-box;
+  white-space: normal;
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+}
+.mt-car-media {
+  flex: none;
+  width: 96px;
+  height: 64px;
+  overflow: hidden;
+}
+.mt-plate {
+  font: 400 14px/20px var(--font);
+  color: var(--text-muted);
+}

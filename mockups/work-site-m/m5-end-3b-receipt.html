@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>M5-3b 도착 · 영수증 확인</title>
+    <link rel="stylesheet" href="../../web/node_modules/pretendard/dist/web/variable/pretendardvariable-dynamic-subset.css" />
+    <link rel="stylesheet" href="../../web/src/styles/tokens.css" />
+    <link rel="stylesheet" href="../../web/src/styles/base.css" />
+    <link rel="stylesheet" href="m.css" />
+  </head>
+  <body>
+    <main class="m has-bar">
+      <header class="appbar">
+        <button type="button" class="icon-btn" aria-label="뒤로"><svg class="ic" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg></button>
+        <h1>도착</h1><span class="step-no">3/3</span>
+      </header>
+      <div class="steps" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i></div>
+      <p class="q-sub num">영수증 1/2</p>
+      <p class="q">읽은 값이 맞나요?</p>
+      <div class="rcp-one" style="margin-top:16px">
+        <div class="rcp-photo">영수증 사진</div>
+        <div class="fields">
+          <div class="field"><span class="label">주유량</span><span class="input">42.6<span class="unit">L</span></span></div>
+          <div class="field"><span class="label">금액</span><span class="input">76,700<span class="unit">원</span></span></div>
+        </div>
+      </div>
+      <div style="margin-top:16px"><div class="field"><span class="label">카드</span><div class="seg"><button class="on">법인카드</button><button>개인카드</button></div></div></div>
+      <div style="margin-top:16px;text-align:center"><button type="button" class="btn-text muted">삭제</button></div>
+    </main>
+    <div class="bar"><button type="button" class="btn btn-primary btn-block">다음 영수증</button></div>
+  </body>
+</html>

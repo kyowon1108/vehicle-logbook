@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>빈 시간 보기</title>
+    <link rel="stylesheet" href="../../web/node_modules/pretendard/dist/web/variable/pretendardvariable-dynamic-subset.css" />
+    <link rel="stylesheet" href="../../web/src/styles/tokens.css" />
+    <link rel="stylesheet" href="../../web/src/styles/base.css" />
+    <link rel="stylesheet" href="../../web/src/styles/components.css" />
+    <link rel="stylesheet" href="../_kit/mock.css" />
+    <link rel="stylesheet" href="screen.css" />
+  </head>
+  <body>
+    <div class="topbar rsv-topbar">
+      <span class="brand">법인차량 운행일지</span>
+      <nav class="nav" aria-label="주 메뉴">
+        <a href="../hackathon-employee/01-my-trips.html">운행 기록</a>
+        <a href="../hackathon-employee/03-personal-expense.html">개인차량 정산</a>
+        <a href="01-list.html" class="active" aria-current="page">예약</a>
+      </nav>
+      <div class="topbar-right"><span class="topbar-user">김하늘 · 영업1팀</span></div>
+    </div>
+    <main class="mobile rsv bar-2">
+      <header class="appbar">
+        <button type="button" class="appbar-back" aria-label="뒤로"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M15 5l-7 7 7 7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" /></svg></button>
+        <h1>빈 시간 보기</h1>
+      </header>
+      <div class="section-head page-head only-desktop">
+        <div class="head-title"><a class="back-link" href="01-list.html" aria-label="예약 목록으로"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M15 5l-7 7 7 7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" /></svg></a><h1 class="t-page">빈 시간 보기</h1></div>
+        
+      </div>
+      <section class="panel stack" aria-labelledby="s-tl">
+        <div class="tl-head">
+          <div class="date-nav">
+            <button type="button" class="icon-btn" aria-label="전날"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M15 5l-7 7 7 7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" /></svg></button>
+            <input class="input" value="2026-12-22 (화)" aria-label="날짜" readonly />
+            <button type="button" class="icon-btn" aria-label="다음 날"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M9 5l7 7-7 7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" /></svg></button>
+          </div>
+          <div class="actions only-desktop picked-wrap">
+            <p class="picked-line">K5 · 56다 7890 · 12/22 11:00~15:00</p>
+            <a class="btn btn-primary" href="03-new.html">이 시간으로 예약</a>
+          </div>
+        </div>
+        <div class="legend" aria-hidden="true">
+          <span><i></i>예약됨</span><span><i class="free"></i>비어 있음 · 눌러서 고르기</span><span><i class="picked"></i>고른 시간</span>
+        </div>
+        <h2 class="sr-only" id="s-tl">12/22 차량별 예약</h2>
+        <div class="tl">
+            <div class="tl-row axis" aria-hidden="true">
+              <div class="tl-label"></div>
+              <div class="tl-main"><div class="tl-axis" aria-hidden="true"><span style="--h:0">8</span><span style="--h:2">10</span><span style="--h:4">12</span><span style="--h:6">14</span><span style="--h:8">16</span><span style="--h:10">18</span><span style="--h:12">20</span></div></div>
+            </div>
+            <div class="tl-row">
+              <div class="tl-label"><img class="car-thumb" src="../../web/public/cars/carnival.jpg" alt="" /><span class="tl-veh">카니발<span class="plate">12가 3456</span></span></div>
+              <div class="tl-main">
+                <div class="tl-axis" aria-hidden="true"><span style="--h:0">8</span><span style="--h:2">10</span><span style="--h:4">12</span><span style="--h:6">14</span><span style="--h:8">16</span><span style="--h:10">18</span><span style="--h:12">20</span></div>
+                <div class="tl-track"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><button type="button" class="tl-free" style="--s:0;--e:1" aria-pressed="false" aria-label="08:00~09:00 비어 있음"></button><span class="tl-block" style="--s:1;--e:10"><span class="tl-name">정민아</span><span class="tl-time">09:00~18:00</span></span><button type="button" class="tl-free" style="--s:10;--e:12" aria-pressed="false" aria-label="18:00~20:00 비어 있음"></button></div>
+                <p class="tl-list"><b>정민아</b> 09:00~18:00</p>
+              </div>
+            </div>
+            <div class="tl-row">
+              <div class="tl-label"><img class="car-thumb" src="../../web/public/cars/k5.jpg" alt="" /><span class="tl-veh">K5<span class="plate">56다 7890</span></span></div>
+              <div class="tl-main">
+                <div class="tl-axis" aria-hidden="true"><span style="--h:0">8</span><span style="--h:2">10</span><span style="--h:4">12</span><span style="--h:6">14</span><span style="--h:8">16</span><span style="--h:10">18</span><span style="--h:12">20</span></div>
+                <div class="tl-track"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><button type="button" class="tl-free" style="--s:0;--e:1" aria-pressed="false" aria-label="08:00~09:00 비어 있음"></button><span class="tl-block" style="--s:1;--e:3"><span class="tl-name">박지훈</span><span class="tl-time">09:00~11:00</span></span><button type="button" class="tl-free" style="--s:3;--e:7" aria-pressed="true" aria-label="11:00~15:00 비어 있음">11:00~15:00</button><span class="tl-block" style="--s:7;--e:10"><span class="tl-name">이서준</span><span class="tl-time">15:00~18:00</span></span><button type="button" class="tl-free" style="--s:10;--e:12" aria-pressed="false" aria-label="18:00~20:00 비어 있음"></button></div>
+                <p class="tl-list"><b>박지훈</b> 09:00~11:00 · <b>이서준</b> 15:00~18:00</p>
+              </div>
+            </div>
+            <div class="tl-row">
+              <div class="tl-label"><img class="car-thumb" src="../../web/public/cars/avante.jpg" alt="" /><span class="tl-veh">아반떼<span class="plate">34나 1209</span></span></div>
+              <div class="tl-main">
+                <div class="tl-axis" aria-hidden="true"><span style="--h:0">8</span><span style="--h:2">10</span><span style="--h:4">12</span><span style="--h:6">14</span><span style="--h:8">16</span><span style="--h:10">18</span><span style="--h:12">20</span></div>
+                <div class="tl-track"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><button type="button" class="tl-free" style="--s:0;--e:5" aria-pressed="false" aria-label="08:00~13:00 비어 있음"></button><span class="tl-block" style="--s:5;--e:9"><span class="tl-name">최유진</span><span class="tl-time">13:00~17:00</span></span><button type="button" class="tl-free" style="--s:9;--e:12" aria-pressed="false" aria-label="17:00~20:00 비어 있음"></button></div>
+                <p class="tl-list"><b>최유진</b> 13:00~17:00</p>
+              </div>
+            </div>
+            <div class="tl-row">
+              <div class="tl-label"><img class="car-thumb" src="../../web/public/cars/grandeur.jpg" alt="" /><span class="tl-veh">그랜저<span class="plate">23라 4471</span></span></div>
+              <div class="tl-main">
+                <div class="tl-axis" aria-hidden="true"><span style="--h:0">8</span><span style="--h:2">10</span><span style="--h:4">12</span><span style="--h:6">14</span><span style="--h:8">16</span><span style="--h:10">18</span><span style="--h:12">20</span></div>
+                <div class="tl-track"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><button type="button" class="tl-free" style="--s:0;--e:12" aria-pressed="false" aria-label="08:00~20:00 비어 있음"></button></div>
+                <p class="tl-list">하루 종일 비어 있습니다</p>
+              </div>
+            </div>
+        </div>
+      </section>
+      <div class="action-bar"><div class="action-bar-inner">
+        <p class="picked-line">K5 · 56다 7890<small>12/22 11:00~15:00 · 4시간</small></p>
+        <a class="btn btn-primary btn-block" href="03-new.html">이 시간으로 예약</a>
+      </div></div>
+    </main>
+  </body>
+</html>

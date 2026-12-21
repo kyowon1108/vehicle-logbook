@@ -1,0 +1,917 @@
+/* v2 관리자 목업 전용. 바탕은 실제 화면의 web/src/styles/admin.css·list.css(머리에서 함께 불러옴).
+   여기에는 v2에서 새로 생긴 자리만 더한다. 색·크기는 tokens.css 변수만 쓴다. */
+
+/* ── 공통 ── */
+.cell-line {
+  display: block;
+  margin-top: 2px;
+  font: 400 13px/18px var(--font);
+  color: var(--text-muted);
+  white-space: nowrap;
+}
+.table td.cell-reason .cell-sub {
+  color: var(--text-muted);
+}
+.choice-text {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  word-break: keep-all;
+}
+.fields-3 {
+  display: grid;
+  grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr) minmax(0, 1fr);
+  gap: 8px;
+}
+.fields-3 .select-wrap,
+.fields-3 .select-wrap select.input {
+  width: 100%;
+  min-width: 0;
+}
+.fields-3 select.input {
+  padding-left: 10px;
+  padding-right: 28px;
+  font: 400 14px/20px var(--font);
+}
+.fields-3 .select-wrap > svg {
+  right: 8px;
+}
+.notes {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.notes .field-hint,
+.notes .field-warn {
+  margin-top: 0;
+}
+.k-muted {
+  font: 400 14px/20px var(--font);
+  color: var(--text-muted);
+}
+
+/* ── SCR-A03 엑셀 받기: 넓힌 창, 왼쪽 범위 / 오른쪽 미리 보기 ── */
+.modal.modal-export {
+  max-width: 1080px;
+  display: flex;
+  flex-direction: column;
+  max-height: 92dvh;
+  overflow: hidden;
+  padding: 28px 32px 24px;
+}
+.modal-export .modal-head {
+  flex: none;
+  margin-bottom: 12px;
+}
+.modal-export .modal-foot {
+  flex: none;
+  margin-top: 16px;
+  padding-top: 16px;
+  border-top: 1px solid var(--blue-200);
+}
+.modal-export .modal-foot .field-warn {
+  margin: 0;
+}
+.export-body {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+.export-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 380px) minmax(0, 1fr);
+  gap: 0;
+  align-items: stretch;
+}
+.export-range {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding-right: 28px;
+}
+.export-range .choice {
+  min-height: 0;
+  padding: 10px 14px;
+}
+.export-range .choice-list {
+  gap: 6px;
+}
+.export-preview {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  min-width: 0;
+  padding-left: 28px;
+  border-left: 1px solid var(--blue-200);
+}
+.export-preview > h3 {
+  font: 600 18px/26px var(--font);
+}
+.export-stats {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px 20px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid var(--blue-200);
+}
+.export-stats .stat + .stat {
+  padding-left: 20px;
+}
+.export-stats .stat-value small {
+  margin-left: 2px;
+  font: 500 16px/24px var(--font);
+  color: var(--text-muted);
+}
+.preview-block {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+}
+.preview-block h4 {
+  margin: 0;
+  font: 600 15px/22px var(--font);
+  color: var(--text-title);
+}
+.preview-table-wrap {
+  overflow-x: auto;
+  border: 1px solid var(--blue-200);
+  border-radius: var(--radius-control);
+}
+.preview-table {
+  width: 100%;
+  border-collapse: collapse;
+  font: 400 14px/20px var(--font);
+  font-variant-numeric: tabular-nums;
+}
+.preview-table th,
+.preview-table td {
+  padding: 7px 10px;
+  border-bottom: 1px solid var(--blue-200);
+  text-align: left;
+  white-space: nowrap;
+}
+.preview-table th {
+  background: var(--table-head);
+  font-weight: 600;
+  color: var(--text-title);
+}
+.preview-table tbody tr:last-child td {
+  border-bottom: 0;
+}
+.preview-table .num {
+  text-align: right;
+}
+.preview-table .more-row td {
+  color: var(--text-muted);
+  text-align: center;
+}
+.preview-table td .cell-line {
+  margin-top: 0;
+}
+.preview-table.sheet-table td:last-child {
+  white-space: normal;
+  word-break: keep-all;
+}
+.file-name {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.file-name strong {
+  font: 600 15px/22px var(--font);
+  color: var(--text-title);
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
+}
+.sheet-groups {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 6px 16px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: grp;
+  font: 400 14px/20px var(--font);
+  color: var(--text-body);
+}
+.sheet-groups li {
+  counter-increment: grp;
+  display: flex;
+  gap: 6px;
+  white-space: nowrap;
+}
+.sheet-groups li::before {
+  content: counter(grp);
+  min-width: 14px;
+  color: var(--text-muted);
+  font-variant-numeric: tabular-nums;
+}
+.sheet-groups b {
+  font-weight: 600;
+  color: var(--text-title);
+}
+.export-empty {
+  padding: 48px 0;
+  text-align: center;
+  color: var(--text-muted);
+}
+@media (max-width: 899px) {
+  .export-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 20px;
+  }
+  .export-range {
+    padding-right: 0;
+  }
+  .export-preview {
+    padding-left: 0;
+    padding-top: 20px;
+    border-left: 0;
+    border-top: 1px solid var(--blue-200);
+  }
+}
+@media (max-width: 639px) {
+  .modal.modal-export {
+    padding: 20px 20px 16px;
+    max-height: 94dvh;
+  }
+  .export-stats {
+    gap: 8px;
+  }
+  .export-stats .stat + .stat {
+    padding-left: 10px;
+    border-left: 1px solid var(--blue-200);
+  }
+  .export-stats .stat-value {
+    font: 600 20px/28px var(--font);
+  }
+  .export-stats .stat-value small {
+    font-size: 13px;
+  }
+  .sheet-groups {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .fields-3 {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .modal-export .modal-foot {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .modal-export .modal-foot .modal-actions {
+    justify-content: flex-end;
+  }
+}
+
+/* ── SCR-A02 운행 상세 ── */
+.odo-label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.photo-col .field > label.odo-label {
+  font: 500 14px/20px var(--font);
+  color: var(--text-muted);
+}
+.odo-label .badge {
+  padding: 0 8px;
+  font: 600 13px/20px var(--font);
+}
+.policy-line {
+  font: 400 14px/20px var(--font);
+  color: var(--text-muted);
+  word-break: keep-all;
+}
+.route-list {
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font: 400 15px/22px var(--font);
+  color: var(--text-title);
+}
+.route-list li {
+  display: grid;
+  grid-template-columns: 96px minmax(0, 1fr);
+  gap: 16px;
+  align-items: center;
+  padding: 8px 16px;
+}
+.route-list li + li {
+  border-top: 1px solid var(--blue-200);
+}
+.route-list .gap-k {
+  font: 400 14px/20px var(--font);
+  color: var(--text-muted);
+}
+.detail .table-compact {
+  font: 400 15px/22px var(--font);
+}
+.detail .table-compact th:first-child,
+.detail .table-compact td:first-child {
+  padding-left: 16px;
+}
+.detail .table-compact th:last-child,
+.detail .table-compact td:last-child {
+  padding-right: 16px;
+}
+.detail .table-wrap {
+  max-height: none;
+}
+.close-form {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.closed-by {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+/* web/src/components/OdoPhoto.css에서 옮김: 사진 위 읽은 자리 */
+.odo-box {
+  position: absolute;
+  box-sizing: border-box;
+  border: 2px solid var(--danger-button);
+  border-radius: 4px;
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.7);
+  pointer-events: none;
+}
+.odo-box-label {
+  position: absolute;
+  left: -2px;
+  bottom: calc(100% + 4px);
+  padding: 2px 6px;
+  border-radius: 4px;
+  background: var(--danger-button);
+  color: var(--white);
+  font: 600 12px/16px var(--font);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.photo-ph.has-box {
+  position: relative;
+}
+
+/* ── SCR-A07 판독 품질 ── */
+.q-filters {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 12px;
+}
+.q-filters .stats-range {
+  margin-left: 4px;
+}
+.q-mid {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  gap: 16px;
+  margin-top: 12px;
+}
+.q-mid > .panel {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 20px 24px;
+}
+.q-mid h2,
+.q-panel-title {
+  font: 600 18px/26px var(--font);
+}
+.entry-pair {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px 24px;
+}
+.entry-pair .stat + .stat {
+  border-left: 1px solid var(--blue-200);
+  padding-left: 24px;
+}
+.kind-table {
+  width: 100%;
+  border-collapse: collapse;
+  font: 400 15px/22px var(--font);
+  font-variant-numeric: tabular-nums;
+}
+.kind-table th,
+.kind-table td {
+  padding: 6px 8px;
+  border-bottom: 1px solid var(--blue-200);
+  text-align: right;
+  white-space: nowrap;
+}
+.kind-table th:first-child,
+.kind-table td:first-child {
+  padding-left: 0;
+  text-align: left;
+}
+.kind-table th:last-child,
+.kind-table td:last-child {
+  padding-right: 0;
+}
+.kind-table thead th {
+  font: 500 14px/20px var(--font);
+  color: var(--text-muted);
+}
+.kind-table tbody td:first-child {
+  font-weight: 500;
+  color: var(--text-title);
+}
+.kind-table tbody tr:last-child td {
+  border-bottom: 0;
+}
+.kind-table .nw {
+  white-space: nowrap;
+}
+.q-lines {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font: 400 14px/20px var(--font);
+  color: var(--text-body);
+  font-variant-numeric: tabular-nums;
+}
+.q-lines b {
+  font-weight: 500;
+  color: var(--text-muted);
+  margin-right: 6px;
+}
+.admin-fill > .q-calls {
+  margin-top: 12px;
+}
+.q-calls .panel-bar h2,
+.q-groups .panel-bar h2 {
+  font: 600 18px/26px var(--font);
+}
+.q-calls .panel-bar,
+.q-groups .panel-bar {
+  padding: 14px 24px;
+}
+.q-calls .table th:nth-child(5),
+.q-calls .table td:nth-child(5) {
+  padding-left: 28px;
+}
+.q-calls .table td,
+.q-calls .table th {
+  font-size: 15px;
+  line-height: 22px;
+  padding-top: 9px;
+  padding-bottom: 9px;
+}
+.thumb {
+  flex: none;
+  width: 48px;
+  height: 36px;
+  border: 1px solid var(--blue-200);
+  border-radius: 6px;
+  background: var(--blue-100);
+}
+.cell-photo {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+}
+.cell-photo .cell-two {
+  display: flex;
+  flex-direction: column;
+}
+.cell-photo .cell-two .cell-line {
+  margin-top: 0;
+}
+.t-strong-warn {
+  font-weight: 600;
+  color: var(--warning-fg);
+}
+.q-groups .table td,
+.q-groups .table th {
+  font-size: 15px;
+  line-height: 22px;
+}
+.ratio {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 6px;
+}
+.ratio .cell-line {
+  display: inline;
+  margin: 0;
+}
+.q-empty {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.call-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+  gap: 24px;
+  align-items: start;
+}
+.call-grid .photo {
+  width: 100%;
+}
+.call-kv {
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+}
+.call-kv > div {
+  display: grid;
+  grid-template-columns: 88px minmax(0, 1fr);
+  gap: 12px;
+  padding: 8px 0;
+  border-bottom: 1px solid var(--blue-200);
+}
+.call-kv > div:last-child {
+  border-bottom: 0;
+}
+.call-kv dt {
+  font: 400 14px/22px var(--font);
+  color: var(--text-muted);
+}
+.call-kv dd {
+  margin: 0;
+  font: 500 15px/22px var(--font);
+  color: var(--text-title);
+  font-variant-numeric: tabular-nums;
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}
+.call-kv .call-value {
+  font: 600 20px/28px var(--font);
+}
+.t-strong-danger {
+  font-weight: 600;
+  color: var(--danger-fg);
+}
+.stat-value .stat-note {
+  display: block;
+  padding: 6px 0 2px;
+  font: 500 16px/24px var(--font);
+  color: var(--text-muted);
+}
+.admin-fill > .q-groups {
+  margin-top: 12px;
+}
+.q-calls .cell-two {
+  display: flex;
+  flex-direction: column;
+}
+.q-calls td .cell-line,
+.q-groups td .cell-line {
+  margin-top: 0;
+}
+.q-groups td.num .cell-line {
+  text-align: right;
+}
+.modal.modal-call {
+  max-width: 880px;
+}
+@media (max-width: 1023px) {
+  .q-mid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+@media (max-width: 767px) {
+  .call-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+@media (max-width: 639px) {
+  .entry-pair .stat + .stat {
+    padding-left: 16px;
+  }
+  .q-mid > .panel {
+    padding: 16px 20px;
+  }
+  .kind-table {
+    font-size: 14px;
+  }
+  .kind-table th,
+  .kind-table td {
+    padding: 6px 4px;
+  }
+  .kind-table thead th {
+    white-space: normal;
+    word-break: keep-all;
+    vertical-align: bottom;
+    font-size: 13px;
+    line-height: 18px;
+  }
+  .q-cards {
+    padding: 0 20px 4px;
+  }
+}
+
+/* ── SCR-A08 설정 ── */
+.settings-head .head-actions {
+  margin-left: auto;
+}
+.settings-group {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.settings .tabs-block {
+  max-width: 420px;
+}
+.settings .tabs-block button {
+  min-height: 38px;
+  font: 600 14px/20px var(--font);
+}
+.settings .field-hint + .field-hint {
+  margin-top: 0;
+}
+.policy-desc {
+  margin: 4px 0 0;
+  font: 400 15px/22px var(--font);
+  color: var(--text-body);
+  word-break: keep-all;
+}
+.policy-desc + .field-hint {
+  margin-top: 0;
+}
+.input-unit-narrow {
+  max-width: 200px;
+}
+.input-unit-narrow > .input {
+  padding-right: 56px;
+}
+
+/* ── 엑셀 파일 모양(03f) ── */
+.xl-page {
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 24px 20px 48px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+.xl-page > header p {
+  margin-top: 4px;
+  font: 400 15px/22px var(--font);
+  color: var(--text-muted);
+}
+.xl-win {
+  overflow: hidden;
+  border: 1px solid var(--blue-200);
+  border-radius: var(--radius-control);
+  background: var(--white);
+}
+.xl-title {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 8px 14px;
+  background: var(--surface-soft);
+  border-bottom: 1px solid var(--blue-200);
+  font: 600 14px/20px var(--font);
+  color: var(--text-title);
+}
+.xl-title span {
+  font-weight: 400;
+  color: var(--text-muted);
+}
+.xl-formula {
+  display: flex;
+  gap: 0;
+  border-bottom: 1px solid var(--blue-200);
+  font: 400 13px/26px var(--font);
+  color: var(--text-body);
+  font-variant-numeric: tabular-nums;
+}
+.xl-formula b {
+  flex: none;
+  width: 72px;
+  padding: 0 10px;
+  border-right: 1px solid var(--blue-200);
+  font-weight: 500;
+  color: var(--text-muted);
+}
+.xl-formula span {
+  padding: 0 10px;
+}
+.xl-scroll {
+  overflow-x: auto;
+}
+.xl {
+  border-collapse: collapse;
+  table-layout: fixed;
+  font: 400 13px/18px var(--font);
+  font-variant-numeric: tabular-nums;
+  color: var(--text-title);
+}
+.xl th,
+.xl td {
+  height: 26px;
+  padding: 3px 6px;
+  border: 1px solid var(--blue-200);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: clip;
+  vertical-align: top;
+}
+.xl .xl-col th,
+.xl .xl-rn {
+  background: var(--surface-soft);
+  color: var(--text-muted);
+  font-weight: 400;
+  text-align: center;
+}
+.xl .xl-rn {
+  width: 36px;
+}
+.xl .xl-head td {
+  background: var(--blue-100);
+  font-weight: 600;
+  white-space: normal;
+  word-break: keep-all;
+  vertical-align: bottom;
+  position: relative;
+  padding-right: 18px;
+}
+/* 자동 필터 단추: 네모 + 아래 세모 */
+.xl .xl-head td::before {
+  content: '';
+  position: absolute;
+  right: 3px;
+  bottom: 5px;
+  width: 11px;
+  height: 11px;
+  border: 1px solid var(--blue-300);
+  border-radius: 2px;
+  background: var(--white);
+}
+.xl .xl-head td::after {
+  content: '';
+  position: absolute;
+  right: 6px;
+  bottom: 9px;
+  border-left: 3px solid transparent;
+  border-right: 3px solid transparent;
+  border-top: 4px solid var(--text-muted);
+}
+.xl .xl-head.no-filter td::before,
+.xl .xl-head.no-filter td::after {
+  display: none;
+}
+.xl .xl-head.no-filter td {
+  padding-right: 6px;
+}
+.xl .xl-sum td {
+  background: var(--surface-soft);
+  font-weight: 600;
+}
+.xl .xl-freeze td,
+.xl .xl-freeze th {
+  border-bottom: 2px solid var(--blue-300);
+}
+.xl .r {
+  text-align: right;
+}
+.xl .c {
+  text-align: center;
+}
+.xl .wrap {
+  white-space: normal;
+  word-break: keep-all;
+}
+.xl .muted {
+  color: var(--text-muted);
+}
+.xl .warn {
+  color: var(--warning-fg);
+}
+.xl .danger {
+  color: var(--danger-fg);
+}
+.xl tr.xl-tall td {
+  height: auto;
+}
+.xl-tabs {
+  display: flex;
+  align-items: stretch;
+  gap: 0;
+  border-top: 1px solid var(--blue-200);
+  background: var(--surface-soft);
+  font: 500 13px/20px var(--font);
+}
+.xl-tabs span {
+  padding: 6px 16px;
+  border-right: 1px solid var(--blue-200);
+  color: var(--text-muted);
+}
+.xl-tabs span.on {
+  background: var(--white);
+  color: var(--brand);
+  font-weight: 700;
+}
+.xl-note {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin: 0;
+  padding: 0 0 0 18px;
+  font: 400 14px/20px var(--font);
+  color: var(--text-body);
+  word-break: keep-all;
+}
+.xl-map {
+  display: grid;
+  grid-template-columns: repeat(9, minmax(0, auto));
+  gap: 0;
+  overflow-x: auto;
+  border: 1px solid var(--blue-200);
+  border-radius: var(--radius-control);
+  background: var(--white);
+}
+.xl-map section {
+  min-width: 112px;
+  border-right: 1px solid var(--blue-200);
+}
+.xl-map section:last-child {
+  border-right: 0;
+}
+.xl-map h3 {
+  padding: 6px 10px;
+  background: var(--blue-100);
+  font: 600 13px/18px var(--font);
+  white-space: nowrap;
+}
+.xl-map ol {
+  margin: 0;
+  padding: 6px 10px 8px;
+  list-style: none;
+  font: 400 13px/20px var(--font);
+  color: var(--text-body);
+}
+.xl-map li {
+  display: flex;
+  gap: 6px;
+  white-space: nowrap;
+}
+.xl-map li i {
+  min-width: 22px;
+  font-style: normal;
+  color: var(--text-muted);
+  font-variant-numeric: tabular-nums;
+}
+.xl-map li em {
+  font-style: normal;
+  font-weight: 600;
+  color: var(--brand);
+}
+
+/* ── SCR-A01 운행 목록 ── */
+.summary .nw {
+  white-space: nowrap;
+}
+/* 휴대폰 카드: v2 판정 이유는 길어서 두 줄까지 보인다(실제 화면은 한 줄) */
+.lrow-line.lrow-reason {
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  white-space: normal;
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}
+.lrow-line.lrow-dates {
+  white-space: normal;
+  overflow: visible;
+  text-overflow: clip;
+}
+.lrow-meta:has(> .lrow-reason) {
+  display: block;
+}
+
+/* 상세 머리 정보가 여섯·일곱 칸으로 늘어 세 칸씩 놓는다(일시가 날짜·시각 사이에서 끊기지 않게) */
+@media (min-width: 768px) {
+  .detail .meta {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+.detail .meta dd.tnum {
+  white-space: nowrap;
+}
+/* OdoPhoto.css: 읽은 자리가 오른쪽 아래라 회전 단추를 위로 */
+.photo.has-odo-box .photo-tools {
+  top: 8px;
+  bottom: auto;
+}
+
+/* 한국어 줄바꿈: 단어 중간에서 끊지 않는다 */
+body {
+  word-break: keep-all;
+  overflow-wrap: break-word;
+}

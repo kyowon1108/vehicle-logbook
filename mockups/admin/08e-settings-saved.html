@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>관리자 · 설정(저장함)</title>
+    <link rel="stylesheet" href="../../web/node_modules/pretendard/dist/web/variable/pretendardvariable-dynamic-subset.css" />
+    <link rel="stylesheet" href="../../web/src/styles/tokens.css" />
+    <link rel="stylesheet" href="../../web/src/styles/base.css" />
+    <link rel="stylesheet" href="../../web/src/styles/components.css" />
+    <link rel="stylesheet" href="../../web/src/styles/admin.css" />
+    <link rel="stylesheet" href="../../web/src/styles/list.css" />
+    <link rel="stylesheet" href="../_kit/mock.css" />
+    <link rel="stylesheet" href="screen.css" />
+  </head>
+  <body>
+    <div class="admin-shell">
+      <aside class="admin-side" aria-label="관리자">
+        <a href="01-trips.html" class="side-brand" title="차량 운행일지 · 관리자"><span class="side-brand-full">차량 운행일지 <span class="side-brand-sub">· 관리자</span></span><span class="side-brand-short" aria-hidden="true">운행<br />일지</span></a>
+        <nav class="side-nav" aria-label="관리자 메뉴">
+          <a href="01-trips.html" class="side-link" title="운행 기록"><svg class="side-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 5h14M5 12h14M5 19h9" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" /></svg><span class="side-label">운행 기록</span><span class="side-short" aria-hidden="true">운행</span></a>
+          <a href="#" class="side-link" title="차량"><svg class="side-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 16V11l2-5h10l2 5v5M5 16h14M5 16v2M19 16v2M8 13h.01M16 13h.01" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" /></svg><span class="side-label">차량</span><span class="side-short" aria-hidden="true">차량</span></a>
+          <a href="#" class="side-link" title="예약"><svg class="side-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 7h16v13H4zM4 11h16M8 3v4M16 3v4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" /></svg><span class="side-label">예약</span><span class="side-short" aria-hidden="true">예약</span></a>
+          <a href="#" class="side-link" title="정비"><svg class="side-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M14.5 5.5a4 4 0 0 0 4.9 4.9L20 11l-9 9-3-3 9-9 .6.6M4 20l3-3" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" /></svg><span class="side-label">정비</span><span class="side-short" aria-hidden="true">정비</span><span class="nav-count side-count nav-count-warning" aria-hidden="true">2</span><span class="sr-only">, 확인할 알림 2건</span></a>
+          <a href="#" class="side-link" title="통계"><svg class="side-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 20V10M12 20V4M19 20v-7" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" /></svg><span class="side-label">통계</span><span class="side-short" aria-hidden="true">통계</span></a>
+          <a href="07-quality.html" class="side-link" title="품질"><svg class="side-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM8 12l3 3 5-6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" /></svg><span class="side-label">품질</span><span class="side-short" aria-hidden="true">품질</span></a>
+          <a href="08-settings.html" class="side-link active" aria-current="page" title="설정"><svg class="side-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 9a3 3 0 1 0 0 6 3 3 0 0 0 0-6zM12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M5.6 18.4l2.1-2.1M16.3 7.7l2.1-2.1" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" /></svg><span class="side-label">설정</span><span class="side-short" aria-hidden="true">설정</span></a>
+        </nav>
+        <div class="side-foot">
+          <span class="side-user"><span class="side-user-name">최서연</span><span class="side-user-team">P&amp;C팀</span></span>
+          <a href="#" class="side-out">직원 화면으로</a>
+        </div>
+      </aside>
+      <header class="admin-topbar">
+        <button type="button" class="icon-btn" aria-label="메뉴 열기" aria-expanded="false"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="2" stroke-linecap="round" /></svg></button>
+        <a href="01-trips.html" class="brand-name">차량 운행일지 · 관리자</a>
+        <a href="#" class="admin-topbar-alert">정비<span class="nav-count nav-count-warning">2</span></a>
+      </header>
+      <main class="page admin-main">
+        <div class="settings-wrap">
+          <div class="page-head settings-head">
+            <h1 class="t-page">설정</h1>
+            <div class="head-actions"><button type="button" class="btn btn-primary" disabled>저장</button></div>
+          </div>
+
+          <section class="panel settings stack-sm" aria-labelledby="h-photo">
+            <h2 class="t-section" id="h-photo">출발 사진</h2>
+            <div class="field settings-group">
+              <span class="field-label" id="policy-label">출발 사진 정책</span>
+              <div class="tabs tabs-block" role="radiogroup" aria-labelledby="policy-label"><button type="button" role="radio" aria-checked="true" aria-selected="true">항상</button><button type="button" role="radio" aria-checked="false" aria-selected="false">조건부</button><button type="button" role="radio" aria-checked="false" aria-selected="false">최소</button></div>
+              <p class="policy-desc">출발할 때마다 계기판 사진을 받습니다. 기록 없이 쓴 거리가 다음 사용자에게 섞이지 않습니다.</p>
+              
+            </div>
+
+          </section>
+
+          <section class="panel settings stack-sm" aria-labelledby="h-rule">
+            <h2 class="t-section" id="h-rule">판정 기준</h2>
+            <div class="field">
+              <label for="long">하루 장거리 기준</label>
+              <div class="input-unit input-unit-wide input-unit-narrow"><input id="long" class="input num" inputmode="numeric" value="600" aria-describedby="long-hint" /><span>km</span></div>
+              <p class="field-hint" id="long-hint">며칠짜리 운행은 운행 일수를 곱해 판정합니다. 기본 600km</p>
+            </div>
+            <div class="field">
+              <label for="due">정리 기한</label>
+              <div class="input-unit input-unit-wide input-unit-narrow"><input id="due" class="input num" inputmode="numeric" value="3" aria-describedby="due-hint" /><span>일</span></div>
+              <p class="field-hint" id="due-hint">도착 뒤 이 날 수가 지나도 도착지가 비어 있으면 확인 필요로 표시합니다. 기본 3일</p>
+            </div>
+          </section>
+
+          <section class="panel settings stack-sm" aria-labelledby="h-fuel">
+            <h2 class="t-section" id="h-fuel">유류 단가</h2>
+            <div class="field">
+              <label for="fuel">개인차량 유류 단가</label>
+              <div class="input-unit input-unit-wide input-unit-narrow"><input id="fuel" class="input num" inputmode="numeric" value="190" aria-describedby="fuel-hint" /><span>원/km</span></div>
+              <p class="field-hint" id="fuel-hint">개인차량 경비 정산서의 기준 단가로 들어갑니다. 기본 190원/km</p>
+            </div>
+          </section>
+
+          <section class="panel settings stack-sm" aria-labelledby="h-erp">
+            <h2 class="t-section" id="h-erp">회사 ERP</h2>
+            <p class="row" role="status"><span class="t-label t-muted">연결 안 됨(가짜 데이터)</span></p>
+            <p class="field-hint">사원·차량·프로젝트·비용 계정을 ERP에서 가져옵니다. 차량은 10분마다 다시 맞춥니다.</p>
+          </section>
+        </div>
+      </main>
+    </div>
+    <div class="toast toast-web" role="status">설정을 저장했습니다</div>
+  </body>
+</html>

@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>개인차량 기록 · 도로 거리와 다름</title>
+    <link rel="stylesheet" href="../../web/node_modules/pretendard/dist/web/variable/pretendardvariable-dynamic-subset.css" />
+    <link rel="stylesheet" href="../../web/src/styles/tokens.css" />
+    <link rel="stylesheet" href="../../web/src/styles/base.css" />
+    <link rel="stylesheet" href="../../web/src/styles/components.css" />
+    <link rel="stylesheet" href="../_kit/mock.css" />
+    <link rel="stylesheet" href="screen.css" />
+  </head>
+  <body>
+    <div class="topbar v2-topbar">
+      <span class="brand">법인차량 운행일지</span>
+      <nav class="nav" aria-label="주 메뉴"><a href="#" class="active" aria-current="page">홈</a><a href="#">예약</a><a href="#">내 기록</a></nav>
+      <span class="topbar-user">김하늘 · 영업1팀</span>
+    </div>
+    <main class="mobile v2 bar-sum">
+      <header class="appbar">
+        <button type="button" class="appbar-back" aria-label="뒤로"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M15 5l-7 7 7 7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" /></svg></button>
+        <h1>개인차량 기록</h1>
+      </header>
+      <div class="cols">
+        <div class="stack">
+        <div class="vehicle-block">
+          <img class="car-thumb" src="../../web/public/cars/avante.jpg" alt="" />
+          <div class="vehicle-id"><span class="vehicle-model">아반떼<span class="badge badge-neutral">개인차량</span></span><span class="vehicle-plate">34나 5678</span></div>
+        </div>
+        <section class="panel stack-md" aria-labelledby="s-route">
+          <div class="panel-head"><h2 class="panel-title" id="s-route">구간 만들기</h2></div>
+          <div class="field">
+            <label for="r-from">출발지</label>
+            <input id="r-from" class="input" value="본사" placeholder="예: 본사" />
+          </div>
+          <div class="field">
+            <label for="r-to">도착지</label>
+            <input id="r-to" class="input" value="평택 고객사" placeholder="예: 평택 고객사" />
+          </div>
+          <div class="field">
+            <label for="r-km">편도 거리</label>
+            <div class="input-unit"><input id="r-km" class="input" value="85" placeholder="" inputmode="numeric" aria-describedby="r-km-line" /><span>km</span></div>
+            <p class="field-warn" id="r-km-line">도로 거리 약 58km와 27km 차이가 납니다. 편도 거리를 확인해 주세요.</p>
+          </div>
+        </section>
+        <section class="panel stack-sm" aria-labelledby="s-days">
+          <div class="panel-head"><h2 class="panel-title" id="s-days">다녀온 날<span class="count">9일</span></h2></div>
+          <div class="cal">
+            <div class="cal-head">
+              <button type="button" class="icon-btn" aria-label="이전 달"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M15 5l-7 7 7 7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" /></svg></button>
+              <strong class="cal-month">2026년 12월</strong>
+              <button type="button" class="icon-btn" aria-label="다음 달"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M9 5l7 7-7 7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" /></svg></button>
+            </div>
+            <div class="cal-week" aria-hidden="true"><span>일</span><span>월</span><span>화</span><span>수</span><span>목</span><span>금</span><span>토</span></div>
+            <div class="cal-grid" role="group" aria-label="다녀온 날 고르기">
+              <span aria-hidden="true"></span><span aria-hidden="true"></span><button type="button" class="cal-day" aria-pressed="true" aria-label="12월 1일 화요일, 고름">1</button><button type="button" class="cal-day" aria-pressed="true" aria-label="12월 2일 수요일, 고름">2</button><button type="button" class="cal-day has-rec" aria-pressed="false" aria-label="12월 3일 목요일, 기록 있음">3</button><button type="button" class="cal-day" aria-pressed="true" aria-label="12월 4일 금요일, 고름">4</button><button type="button" class="cal-day" aria-pressed="false" aria-label="12월 5일 토요일">5</button>
+              <button type="button" class="cal-day" aria-pressed="false" aria-label="12월 6일 일요일">6</button><button type="button" class="cal-day" aria-pressed="true" aria-label="12월 7일 월요일, 고름">7</button><button type="button" class="cal-day has-rec" aria-pressed="false" aria-label="12월 8일 화요일, 기록 있음">8</button><button type="button" class="cal-day" aria-pressed="true" aria-label="12월 9일 수요일, 고름">9</button><button type="button" class="cal-day" aria-pressed="true" aria-label="12월 10일 목요일, 고름">10</button><button type="button" class="cal-day has-rec" aria-pressed="false" aria-label="12월 11일 금요일, 기록 있음">11</button><button type="button" class="cal-day" aria-pressed="false" aria-label="12월 12일 토요일">12</button>
+              <button type="button" class="cal-day" aria-pressed="false" aria-label="12월 13일 일요일">13</button><button type="button" class="cal-day" aria-pressed="true" aria-label="12월 14일 월요일, 고름">14</button><button type="button" class="cal-day has-rec" aria-pressed="false" aria-label="12월 15일 화요일, 기록 있음">15</button><button type="button" class="cal-day" aria-pressed="true" aria-label="12월 16일 수요일, 고름">16</button><button type="button" class="cal-day has-rec" aria-pressed="false" aria-label="12월 17일 목요일, 기록 있음">17</button><button type="button" class="cal-day is-today" aria-pressed="true" aria-label="12월 18일 금요일, 오늘, 고름">18</button><button type="button" class="cal-day" aria-pressed="false" aria-label="12월 19일 토요일">19</button>
+              <button type="button" class="cal-day" aria-pressed="false" aria-label="12월 20일 일요일">20</button><button type="button" class="cal-day" aria-pressed="false" aria-label="12월 21일 월요일">21</button><button type="button" class="cal-day" aria-pressed="false" aria-label="12월 22일 화요일">22</button><button type="button" class="cal-day" aria-pressed="false" aria-label="12월 23일 수요일">23</button><button type="button" class="cal-day" aria-pressed="false" aria-label="12월 24일 목요일">24</button><button type="button" class="cal-day" aria-pressed="false" aria-label="12월 25일 금요일">25</button><button type="button" class="cal-day" aria-pressed="false" aria-label="12월 26일 토요일">26</button>
+              <button type="button" class="cal-day" aria-pressed="false" aria-label="12월 27일 일요일">27</button><button type="button" class="cal-day" aria-pressed="false" aria-label="12월 28일 월요일">28</button><button type="button" class="cal-day" aria-pressed="false" aria-label="12월 29일 화요일">29</button><button type="button" class="cal-day" aria-pressed="false" aria-label="12월 30일 수요일">30</button><button type="button" class="cal-day" aria-pressed="false" aria-label="12월 31일 목요일">31</button><span aria-hidden="true"></span><span aria-hidden="true"></span>
+            </div>
+          </div>
+          <p class="cal-legend" aria-hidden="true"><span><i class="lg-picked"></i>고른 날</span><span><i class="lg-rec"></i>기록 있는 날</span><span><i class="lg-today"></i>오늘</span></p>
+        </section>
+        </div>
+        <div class="stack">
+        <section class="panel stack-md" aria-labelledby="s-info">
+          <h2 class="panel-title" id="s-info">운행 정보</h2>
+          <div class="field">
+            <span class="field-label" id="trip-kind">왕복 여부</span>
+            <div class="tabs tabs-block" role="radiogroup" aria-labelledby="trip-kind"><button type="button" role="radio" aria-checked="true">왕복</button><button type="button" role="radio" aria-checked="false">편도</button></div>
+          </div>
+          <div class="grid-2">
+            <div class="field"><label for="t-from">출발 시각</label><input id="t-from" class="input" value="09:00" /></div>
+            <div class="field"><label for="t-to">도착 시각</label><input id="t-to" class="input" value="18:00" /></div>
+          </div>
+          <div class="field"><label for="co">업체</label><input id="co" class="input" value="" /></div>
+          <div class="field"><label for="project">프로젝트</label><div class="select-wrap"><select id="project" class="input"><option selected>2026 하반기 영업 지원</option><option>신규 고객사 구축</option><option>사내 공통</option></select><svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" /></svg></div></div>
+          <div class="grid-2">
+            <div class="field"><label for="toll">통행료 <span class="field-optional">(선택)</span></label><div class="input-unit"><input id="toll" class="input" value="" inputmode="numeric" /><span>원</span></div></div>
+            <div class="field"><label for="park">주차비 <span class="field-optional">(선택)</span></label><div class="input-unit"><input id="park" class="input" value="" inputmode="numeric" /><span>원</span></div></div>
+          </div>
+        </section>
+        <section class="panel stack-md" aria-labelledby="s-cost">
+          <h2 class="panel-title" id="s-cost">예상 정산</h2>
+          <dl class="kv">
+            <dt>하루 거리 <span class="kv-sub">편도 85km × 2</span></dt><dd>170km</dd>
+            <dt>유류비 <span class="kv-sub">190원 × 1,530km</span></dt><dd>290,700원</dd>
+          </dl>
+          <dl class="cost-sum"><dt>정산 금액</dt><dd>290,700원</dd></dl>
+          <p class="field-hint">지금 단가로 계산한 예상값입니다. 엑셀을 만들 때의 단가가 들어갑니다.</p>
+        </section>
+        </div>
+      </div>
+      <div class="action-bar"><div class="action-bar-inner">
+        <p class="bar-sum-line"><span>총 거리</span><strong>1,530km</strong></p>
+        <button type="button" class="btn btn-primary btn-block">9일 저장</button>
+      </div></div>
+    </main>
+  </body>
+</html>

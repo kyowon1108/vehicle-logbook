@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>홈 · 운행 중</title>
+    <link rel="stylesheet" href="../../web/node_modules/pretendard/dist/web/variable/pretendardvariable-dynamic-subset.css" />
+    <link rel="stylesheet" href="../../web/src/styles/tokens.css" />
+    <link rel="stylesheet" href="../../web/src/styles/base.css" />
+    <link rel="stylesheet" href="../../web/src/styles/components.css" />
+    <link rel="stylesheet" href="../_kit/mock.css" />
+    <link rel="stylesheet" href="screen.css" />
+  </head>
+  <body>
+    <main class="mobile">
+      <header class="appbar">
+        <h1>운행 기록</h1>
+        <span class="appbar-user">김하늘 · 영업1팀</span>
+      </header>
+      <div class="stack">
+        <section class="panel stack-md" aria-labelledby="s-trip">
+          <img class="car-hero" src="../../web/public/cars/carnival.jpg" alt="" />
+          <div class="vehicle-block">
+            <div class="vehicle-id"><h2 class="vehicle-model" id="s-trip">카니발</h2><span class="vehicle-plate">12가 3456</span></div>
+            <span class="badge badge-info">운행 중</span>
+          </div>
+          <dl class="kv">
+            <dt>출발</dt><dd>본사 · 09:10</dd>
+            <dt>출발 누적 주행거리</dt><dd class="kv-strong">51,728km</dd>
+          </dl>
+        </section>
+        <section class="panel stack-md" aria-labelledby="s-recent">
+          <div class="row-between"><h2 class="panel-title" id="s-recent">최근 운행</h2><a class="btn btn-tertiary btn-sm" href="#">전체 보기</a></div>
+          <ul class="trip-list">
+            <li class="trip-row">
+              <div class="trip-main"><span class="trip-when">12/18 14:05</span><span class="trip-car">카니발 · 12가 3456</span><span class="trip-route">본사 → 수원 협력사</span></div>
+              <div class="trip-side"><span class="trip-dist">96<small>km</small></span></div>
+            </li>
+            <li class="trip-row">
+              <div class="trip-main"><span class="trip-when">12/17 09:30</span><span class="trip-car">K5 · 56다 7890</span><span class="trip-route">본사 → 판교 고객사</span></div>
+              <div class="trip-side"><span class="trip-dist">41<small>km</small></span><span class="badge badge-warning">확인 필요</span></div>
+            </li>
+          </ul>
+        </section>
+      </div>
+      <div class="action-bar"><div class="action-bar-inner">
+        <button type="button" class="btn btn-primary btn-block">도착 기록</button>
+        <button type="button" class="btn btn-tertiary btn-block">운행 취소</button>
+      </div></div>
+    </main>
+  </body>
+</html>

@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>예약</title>
+    <link rel="stylesheet" href="../../web/node_modules/pretendard/dist/web/variable/pretendardvariable-dynamic-subset.css" />
+    <link rel="stylesheet" href="../../web/src/styles/tokens.css" />
+    <link rel="stylesheet" href="../../web/src/styles/base.css" />
+    <link rel="stylesheet" href="../../web/src/styles/components.css" />
+    <link rel="stylesheet" href="../_kit/mock.css" />
+    <link rel="stylesheet" href="screen.css" />
+  </head>
+  <body>
+    <div class="topbar">
+      <span class="brand">법인차량 운행일지</span>
+      <nav class="nav" aria-label="주 메뉴"><a href="01-my-trips.html">운행 기록</a><a href="03-personal-expense.html">개인차량 정산</a><a href="04-reservations.html" class="active" aria-current="page">예약</a></nav>
+      <span class="topbar-user">김하늘 · 영업1팀</span>
+    </div>
+    <main class="page">
+      <div class="page-head">
+        <div class="head-title"><h1 class="t-page">예약</h1></div>
+        <div class="head-actions"><a class="btn btn-primary" href="../hackathon-reserve/02-availability.html">예약하기</a></div>
+      </div>
+      <section class="panel stack-sm" aria-label="내 예약">
+        <div class="panel-head">
+          <div class="tabs" role="tablist" aria-label="예약 구분"><button type="button" role="tab" aria-selected="false">예정 3</button><button type="button" role="tab" aria-selected="false">지난 예약 3</button><button type="button" role="tab" aria-selected="true">전체 6</button></div>
+          <a class="btn btn-secondary btn-sm hide-mobile" href="../hackathon-reserve/02-availability.html">빈 시간 보기</a>
+        </div>
+        <div class="table-wrap">
+          <table class="table table-sticky">
+            <thead>
+              <tr><th scope="col">상태</th><th scope="col">기간</th><th scope="col">차량</th><th scope="col">목적</th><th scope="col">행선지</th><th scope="col">프로젝트</th></tr>
+            </thead>
+            <tbody>
+              <tr tabindex="0">
+                <td><span class="badge badge-info">운행 중</span></td>
+                <td class="date cell-strong">12/19 09:00~12:00</td>
+                <td>카니발 · 12가 3456</td>
+                <td>일반업무</td>
+                <td>평택 고객사</td>
+                <td>P-2411 평택 물류센터 증설</td>
+              </tr>
+              <tr tabindex="0">
+                <td><span class="badge badge-neutral">예약됨</span></td>
+                <td class="date cell-strong">12/22 11:00~15:00</td>
+                <td>K5 · 56다 7890</td>
+                <td>일반업무</td>
+                <td>강남 고객사</td>
+                <td>P-2412 강남 사옥 리뉴얼</td>
+              </tr>
+              <tr tabindex="0">
+                <td><span class="badge badge-neutral">예약됨</span></td>
+                <td class="date cell-strong">12/24 08:30~19:00</td>
+                <td>아반떼 · 34나 1209</td>
+                <td>출퇴근</td>
+                <td>자택</td>
+                <td>—</td>
+              </tr>
+              <tr tabindex="0">
+                <td><span class="badge badge-success">반납 완료</span></td>
+                <td class="date cell-strong">12/18 14:00~17:30</td>
+                <td>K5 · 56다 7890</td>
+                <td>일반업무</td>
+                <td>수원 협력사</td>
+                <td>—</td>
+              </tr>
+              <tr tabindex="0">
+                <td><span class="badge badge-neutral">취소</span></td>
+                <td class="date cell-strong">12/17 10:00~12:00</td>
+                <td>카니발 · 12가 3456</td>
+                <td>일반업무</td>
+                <td>판교 고객사</td>
+                <td>—</td>
+              </tr>
+              <tr tabindex="0">
+                <td><span class="badge badge-success">반납 완료</span></td>
+                <td class="date cell-strong">12/16 09:00~18:00</td>
+                <td>카니발 · 12가 3456</td>
+                <td>일반업무</td>
+                <td>평택 고객사</td>
+                <td>P-2411 평택 물류센터 증설</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <ul class="cards">
+              <li><a class="card-item" href="../hackathon-reserve/05-detail.html">
+                <span class="card-top"><span class="badge badge-info">운행 중</span>일반업무</span>
+                <span class="card-title">12/19 09:00~12:00</span>
+                <span class="card-route">카니발 · 12가 3456 · 평택 고객사</span>
+              </a></li>
+              <li><a class="card-item" href="../hackathon-reserve/05-detail.html">
+                <span class="card-top"><span class="badge badge-neutral">예약됨</span>일반업무</span>
+                <span class="card-title">12/22 11:00~15:00</span>
+                <span class="card-route">K5 · 56다 7890 · 강남 고객사</span>
+              </a></li>
+              <li><a class="card-item" href="../hackathon-reserve/05-detail.html">
+                <span class="card-top"><span class="badge badge-neutral">예약됨</span>출퇴근</span>
+                <span class="card-title">12/24 08:30~19:00</span>
+                <span class="card-route">아반떼 · 34나 1209 · 자택</span>
+              </a></li>
+              <li><a class="card-item" href="../hackathon-reserve/05-detail.html">
+                <span class="card-top"><span class="badge badge-success">반납 완료</span>일반업무</span>
+                <span class="card-title">12/18 14:00~17:30</span>
+                <span class="card-route">K5 · 56다 7890 · 수원 협력사</span>
+              </a></li>
+              <li><a class="card-item" href="../hackathon-reserve/05-detail.html">
+                <span class="card-top"><span class="badge badge-neutral">취소</span>일반업무</span>
+                <span class="card-title">12/17 10:00~12:00</span>
+                <span class="card-route">카니발 · 12가 3456 · 판교 고객사</span>
+              </a></li>
+              <li><a class="card-item" href="../hackathon-reserve/05-detail.html">
+                <span class="card-top"><span class="badge badge-success">반납 완료</span>일반업무</span>
+                <span class="card-title">12/16 09:00~18:00</span>
+                <span class="card-route">카니발 · 12가 3456 · 평택 고객사</span>
+              </a></li>
+        </ul>
+      </section>
+    </main>
+  </body>
+</html>
